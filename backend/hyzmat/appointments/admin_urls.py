@@ -1,0 +1,69 @@
+from django.urls import path
+
+from .admin_views import (
+    AdminAppointmentBranchListView,
+    AdminAppointmentCalendarView,
+    AdminAppointmentCancelView,
+    AdminAppointmentDetailView,
+    AdminAppointmentListView,
+    AdminAppointmentProviderDetailView,
+    AdminAppointmentProviderListView,
+    AdminAppointmentRescheduleView,
+    AdminAppointmentResourceListView,
+    AdminAppointmentRevisionListView,
+    AdminAppointmentServiceListView,
+)
+
+urlpatterns = [
+    path(
+        "appointment-providers",
+        AdminAppointmentProviderListView.as_view(),
+        name="admin-appointment-providers",
+    ),
+    path(
+        "appointment-providers/<uuid:provider_id>",
+        AdminAppointmentProviderDetailView.as_view(),
+        name="admin-appointment-provider",
+    ),
+    path(
+        "appointment-branches",
+        AdminAppointmentBranchListView.as_view(),
+        name="admin-appointment-branches",
+    ),
+    path(
+        "appointment-services",
+        AdminAppointmentServiceListView.as_view(),
+        name="admin-appointment-services",
+    ),
+    path(
+        "appointment-resources",
+        AdminAppointmentResourceListView.as_view(),
+        name="admin-appointment-resources",
+    ),
+    path(
+        "appointment-calendar",
+        AdminAppointmentCalendarView.as_view(),
+        name="admin-appointment-calendar",
+    ),
+    path("appointments", AdminAppointmentListView.as_view(), name="admin-appointments"),
+    path(
+        "appointments/<uuid:booking_id>",
+        AdminAppointmentDetailView.as_view(),
+        name="admin-appointment",
+    ),
+    path(
+        "appointments/<uuid:booking_id>/revisions",
+        AdminAppointmentRevisionListView.as_view(),
+        name="admin-appointment-revisions",
+    ),
+    path(
+        "appointments/<uuid:booking_id>/cancel",
+        AdminAppointmentCancelView.as_view(),
+        name="admin-appointment-cancel",
+    ),
+    path(
+        "appointments/<uuid:booking_id>/reschedule",
+        AdminAppointmentRescheduleView.as_view(),
+        name="admin-appointment-reschedule",
+    ),
+]

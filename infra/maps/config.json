@@ -1,0 +1,41 @@
+{
+  "options": {
+    "paths": {
+      "root": "/data",
+      "fonts": "fonts",
+      "styles": "styles",
+      "mbtiles": "."
+    },
+    "frontPage": false,
+    "serveAllFonts": false,
+    "serveAllStyles": false,
+    "serveStaticMaps": false,
+    "allowRemoteMarkerIcons": false,
+    "minRendererPoolSizes": [
+      1
+    ],
+    "maxRendererPoolSizes": [
+      4
+    ],
+    "maxScaleFactor": 1,
+    "maxSize": 512
+  },
+  "styles": {
+    "hyzmat": {
+      "style": "hyzmat.json",
+      "serve_rendered": true,
+      "tilejson": {
+        "format": "png",
+        "bounds": [
+          52,
+          35,
+          67,
+          43
+        ],
+        "minzoom": 5,
+        "maxzoom": 18,
+        "attribution": "\u00a9 OpenStreetMap contributors \u00b7 \u00a9 OpenMapTiles"
+      }
+    }
+  }
+}

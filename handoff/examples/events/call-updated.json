@@ -1,0 +1,9 @@
+{
+  "event_id": "11110000-0000-4000-8000-000000000007",
+  "type": "call.updated",
+  "schema_version": 1,
+  "entity_id": "11110000-0000-4000-8000-000000000008",
+  "entity_version": 1,
+  "occurred_at": "2026-11-13T21:32:00Z",
+  "payload": {"conversation_id": "11110000-0000-4000-8000-000000000009"}
+}

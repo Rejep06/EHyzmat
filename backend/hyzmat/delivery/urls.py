@@ -1,0 +1,71 @@
+from django.urls import path
+
+from . import views
+
+urlpatterns = [
+    path(
+        "delivery-orders/<uuid:order_id>/proof-codes",
+        views.DeliveryProofCodesView.as_view(),
+        name="delivery-proof-codes",
+    ),
+    path(
+        "delivery-orders/<uuid:order_id>/pickup-proof",
+        views.DeliveryPickupProofView.as_view(),
+        name="delivery-pickup-proof",
+    ),
+    path(
+        "delivery-orders/<uuid:order_id>/handover-proof",
+        views.DeliveryHandoverProofView.as_view(),
+        name="delivery-handover-proof",
+    ),
+    path(
+        "delivery-orders/<uuid:order_id>/return-proof",
+        views.DeliveryReturnProofView.as_view(),
+        name="delivery-return-proof",
+    ),
+    path(
+        "delivery-orders/<uuid:order_id>/proofs",
+        views.DeliveryConfirmationsView.as_view(),
+        name="delivery-confirmations",
+    ),
+    path(
+        "delivery-orders/<uuid:order_id>/alternative-proofs",
+        views.DeliveryAlternativeProofsView.as_view(),
+        name="delivery-alternative-proofs",
+    ),
+    path(
+        "delivery-orders/<uuid:order_id>/alternative-proofs/<uuid:alternative_id>/review",
+        views.DeliveryAlternativeReviewView.as_view(),
+        name="delivery-alternative-review",
+    ),
+    path(
+        "delivery-orders/<uuid:order_id>/in-transit",
+        views.DeliveryInTransitView.as_view(),
+        name="delivery-in-transit",
+    ),
+    path(
+        "delivery-orders/<uuid:order_id>/contact-attempts",
+        views.DeliveryContactAttemptsView.as_view(),
+        name="delivery-contact-attempts",
+    ),
+    path(
+        "delivery-orders/<uuid:order_id>/recipient-unavailable",
+        views.DeliveryRecipientUnavailableView.as_view(),
+        name="delivery-recipient-unavailable",
+    ),
+    path(
+        "delivery-orders/<uuid:order_id>/return-request",
+        views.DeliveryReturnRequestView.as_view(),
+        name="delivery-return-request",
+    ),
+    path(
+        "delivery-orders/<uuid:order_id>/amend-agreement",
+        views.DeliveryAmendAgreementView.as_view(),
+        name="delivery-amend-agreement",
+    ),
+    path(
+        "delivery-orders/<uuid:order_id>/incidents",
+        views.DeliveryIncidentsView.as_view(),
+        name="delivery-incidents",
+    ),
+]

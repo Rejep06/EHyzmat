@@ -1,0 +1,9 @@
+{
+  "event_id": "11110000-0000-4000-8000-000000000006",
+  "type": "order.published",
+  "schema_version": 1,
+  "entity_id": "11110000-0000-4000-8000-000000000003",
+  "entity_version": 2,
+  "occurred_at": "2026-11-13T21:31:00Z",
+  "payload": {}
+}

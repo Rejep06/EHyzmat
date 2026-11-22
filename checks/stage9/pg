@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+home=${HYZMAT_STAGE9_HOME:?}
+root="$home"/postgres
+runtime=${HYZMAT_STAGE9_TEST_ROOT:-$home}
+tool=$1
+shift
+exec bwrap --ro-bind "$root" / --ro-bind "$home/pg-passwd" /etc/passwd --dev /dev --proc /proc --bind "$runtime" /data --setenv HOME /data --setenv LD_LIBRARY_PATH /usr/local/lib -- "/usr/lib/postgresql/17/bin/$tool" "$@"

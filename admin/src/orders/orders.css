@@ -1,0 +1,10 @@
+.order-id { font-family: ui-monospace, monospace; font-size: .83rem; overflow-wrap: anywhere; }
+.order-filters { max-width: none; }
+.order-detail[hidden] { display: none; }
+.order-form fieldset { min-width: 0; display: grid; gap: 12px; border: 0; padding: 0; margin: 0; }
+.order-history { display: grid; gap: 0; list-style: none; margin: 0; padding: 0; }
+.order-history > li { display: grid; gap: 5px; padding: 12px 0; border-block-start: 1px solid var(--border); overflow-wrap: anywhere; }
+.order-history > li:first-child { border-block-start: 0; }
+.order-history small, .order-history time { color: var(--muted); }
+.order-history .op-facts { margin-block-start: 5px; }
+.order-all { display: block; margin-block-start: 12px; width: fit-content; }

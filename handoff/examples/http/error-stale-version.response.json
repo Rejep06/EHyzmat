@@ -1,0 +1,9 @@
+{
+  "error": {
+    "code": "STALE_VERSION",
+    "message": "Версия заказа изменилась.",
+    "fields": {"status_version": 3},
+    "request_id": "11110000-0000-4000-8000-000000000005",
+    "retryable": false
+  }
+}

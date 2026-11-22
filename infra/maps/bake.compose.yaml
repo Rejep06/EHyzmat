@@ -1,0 +1,14 @@
+# Optional operation, no host port. All PNGs come from your own renderer.
+services:
+  map-bake:
+    profiles: [maintenance]
+    image: ${HYZMAT_PYTHON_IMAGE:?Pin Python image}
+    user: "${HYZMAT_BAKE_UID:-0}:${HYZMAT_BAKE_GID:-0}"
+    working_dir: /tools/maps
+    entrypoint: [python, bake_png_mbtiles.py]
+    volumes:
+      - ../maps:/tools/maps:ro
+      - ../geo:/tools/geo:ro
+      - ${HYZMAT_MAP_RELEASE_DIR:?Set map release}:/output
+    networks: [private]
+    security_opt: [no-new-privileges:true]

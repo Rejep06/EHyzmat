@@ -1,0 +1,230 @@
+test_bounding_box_is_only_a_guard (test_geo_adapters.CoordinatesTest.test_bounding_box_is_only_a_guard) ... ok
+test_coordinate_order (test_geo_adapters.CoordinatesTest.test_coordinate_order) ... ok
+test_haversine_identity_and_symmetry (test_geo_adapters.CoordinatesTest.test_haversine_identity_and_symmetry) ... ok
+test_invalid_numbers (test_geo_adapters.CoordinatesTest.test_invalid_numbers) ... ok
+test_invalid_place_does_not_crash (test_geo_adapters.NominatimContractTest.test_invalid_place_does_not_crash) ... ok
+test_invalid_search_shape (test_geo_adapters.NominatimContractTest.test_invalid_search_shape) ... ok
+test_query_validation (test_geo_adapters.NominatimContractTest.test_query_validation) ... ok
+test_reverse_near_border_never_returns_foreign_address (test_geo_adapters.NominatimContractTest.test_reverse_near_border_never_returns_foreign_address) ... ok
+test_search_limits_country_language_and_results (test_geo_adapters.NominatimContractTest.test_search_limits_country_language_and_results) ... ok
+test_distance_duration_must_be_finite_nonnegative_numbers (test_geo_adapters.OSRMContractTest.test_distance_duration_must_be_finite_nonnegative_numbers) ... ok
+test_invalid_geometries (test_geo_adapters.OSRMContractTest.test_invalid_geometries) ... ok
+test_no_route_and_no_segment_are_not_fallbacks (test_geo_adapters.OSRMContractTest.test_no_route_and_no_segment_are_not_fallbacks) ... ok
+test_outside_guard_never_calls_provider (test_geo_adapters.OSRMContractTest.test_outside_guard_never_calls_provider) ... ok
+test_route_fields_units_and_coordinate_order (test_geo_adapters.OSRMContractTest.test_route_fields_units_and_coordinate_order) ... ok
+test_route_outside_coarse_guard_rejected (test_geo_adapters.OSRMContractTest.test_route_outside_coarse_guard_rejected) ... ok
+test_routing_has_direction (test_geo_adapters.OSRMContractTest.test_routing_has_direction) ... ok
+test_snapping_radius_is_enforced_even_for_bad_provider (test_geo_adapters.OSRMContractTest.test_snapping_radius_is_enforced_even_for_bad_provider) ... ok
+test_timeout_does_not_create_a_straight_line_route (test_geo_adapters.OSRMContractTest.test_timeout_does_not_create_a_straight_line_route) ... ok
+test_tracking_can_omit_geometry (test_geo_adapters.OSRMContractTest.test_tracking_can_omit_geometry) ... ok
+test_two_waypoints_required (test_geo_adapters.OSRMContractTest.test_two_waypoints_required) ... ok
+test_unexpected_responses (test_geo_adapters.OSRMContractTest.test_unexpected_responses) ... ok
+test_invalid_json_nonfinite_or_html (test_geo_adapters.TransportTest.test_invalid_json_nonfinite_or_html) ... ok
+test_oversized_response (test_geo_adapters.TransportTest.test_oversized_response) ... ok
+test_real_loopback_transport_and_redirect_blocking (test_geo_adapters.TransportTest.test_real_loopback_transport_and_redirect_blocking) ... ok
+test_request_is_bounded_and_carries_idempotency (test_geo_adapters.TransportTest.test_request_is_bounded_and_carries_idempotency) ... ok
+test_duplicate_headers_and_chains_are_not_trusted (test_geo_adapters.TrustedProxyTest.test_duplicate_headers_and_chains_are_not_trusted) ... ok
+test_malformed_peer_is_safe (test_geo_adapters.TrustedProxyTest.test_malformed_peer_is_safe) ... ok
+test_trusted_proxy_sets_secure_scheme_and_real_ip (test_geo_adapters.TrustedProxyTest.test_trusted_proxy_sets_secure_scheme_and_real_ip) ... ok
+test_untrusted_peer_cannot_spoof_scheme_or_client_ip (test_geo_adapters.TrustedProxyTest.test_untrusted_peer_cannot_spoof_scheme_or_client_ip) ... ok
+test_websocket_scheme (test_geo_adapters.TrustedProxyTest.test_websocket_scheme) ... ok
+test_production_sms_needs_tls (test_geo_adapters.URLTest.test_production_sms_needs_tls) ... ok
+test_public_demos_are_not_allowed (test_geo_adapters.URLTest.test_public_demos_are_not_allowed) ... ok
+test_reject_unsafe_urls (test_geo_adapters.URLTest.test_reject_unsafe_urls) ... ok
+test_valid_internal_and_tls_urls (test_geo_adapters.URLTest.test_valid_internal_and_tls_urls) ... ok
+test_conflict_fails_and_removes_partial_file (test_mbtiles_merge.MergeTests.test_conflict_fails_and_removes_partial_file) ... ok
+test_merge_disjoint (test_mbtiles_merge.MergeTests.test_merge_disjoint) ... ok
+test_no_overwrite (test_mbtiles_merge.MergeTests.test_no_overwrite) ... ok
+test_same_duplicate_deduplicated (test_mbtiles_merge.MergeTests.test_same_duplicate_deduplicated) ... ok
+test_vector_not_accepted (test_mbtiles_merge.MergeTests.test_vector_not_accepted) ... ok
+test_complete_fixture_passes_structure_only (test_release_gate.GateTests.test_complete_fixture_passes_structure_only) ... ok
+test_evidence_tampering_rejected (test_release_gate.GateTests.test_evidence_tampering_rejected) ... ok
+test_missing_check_fails (test_release_gate.GateTests.test_missing_check_fails) ... ok
+test_other_release_rejected (test_release_gate.GateTests.test_other_release_rejected) ... ok
+test_path_escape_rejected (test_release_gate.GateTests.test_path_escape_rejected) ... ok
+test_stale_or_future_review_rejected (test_release_gate.GateTests.test_stale_or_future_review_rejected) ... ok
+test_unreviewed_gate_fails (test_release_gate.GateTests.test_unreviewed_gate_fails) ... ok
+test_existing_public_child_rejected (test_secure_volume.VolumeTests.test_existing_public_child_rejected) ... ok
+test_missing_mount_not_created (test_secure_volume.VolumeTests.test_missing_mount_not_created) ... ok
+test_namespace_and_relative_path_rejected (test_secure_volume.VolumeTests.test_namespace_and_relative_path_rejected) ... ok
+test_private_namespaces (test_secure_volume.VolumeTests.test_private_namespaces) ... ok
+test_public_permissions_rejected (test_secure_volume.VolumeTests.test_public_permissions_rejected) ... ok
+test_symlink_namespace_rejected (test_secure_volume.VolumeTests.test_symlink_namespace_rejected) ... ok
+test_symlink_root_rejected (test_secure_volume.VolumeTests.test_symlink_root_rejected) ... ok
+test_wrong_owner_rejected (test_secure_volume.VolumeTests.test_wrong_owner_rejected) ... ok
+test_default_price_example (test_taxi_pricing.FareTests.test_default_price_example) ... ok
+test_distance_limits (test_taxi_pricing.FareTests.test_distance_limits) ... ok
+test_driver_and_customer_same_offer_bounds (test_taxi_pricing.FareTests.test_driver_and_customer_same_offer_bounds) ... ok
+test_duration_limit (test_taxi_pricing.FareTests.test_duration_limit) ... ok
+test_exact_ceiling (test_taxi_pricing.FareTests.test_exact_ceiling) ... ok
+test_fractional_metrics_round_up (test_taxi_pricing.FareTests.test_fractional_metrics_round_up) ... ok
+test_invalid_metrics (test_taxi_pricing.FareTests.test_invalid_metrics) ... ok
+test_invalid_policy_bounds (test_taxi_pricing.FareTests.test_invalid_policy_bounds) ... ok
+test_minimum_and_rounding (test_taxi_pricing.FareTests.test_minimum_and_rounding) ... ok
+test_money_and_policy_must_be_integers (test_taxi_pricing.FareTests.test_money_and_policy_must_be_integers) ... ok
+test_never_clamp_expensive_route_to_maximum (test_taxi_pricing.FareTests.test_never_clamp_expensive_route_to_maximum) ... ok
+test_randomized_invariants (test_taxi_pricing.FareTests.test_randomized_invariants) ... ok
+test_coordinates_required (test_taxi_pricing.RouteBindingTests.test_coordinates_required) ... ok
+test_direction_bound (test_taxi_pricing.RouteBindingTests.test_direction_bound) ... ok
+test_labels_can_change_but_route_cannot (test_taxi_pricing.RouteBindingTests.test_labels_can_change_but_route_cannot) ... ok
+test_modes (test_taxi_pricing.RouteBindingTests.test_modes) ... ok
+test_scope_bound (test_taxi_pricing.RouteBindingTests.test_scope_bound) ... ok
+test_six_decimal_stability (test_taxi_pricing.RouteBindingTests.test_six_decimal_stability) ... ok
+test_bounds (test_tiles.TilesTest.test_bounds) ... ok
+test_conditional_get (test_tiles.TilesTest.test_conditional_get) ... ok
+test_get_png (test_tiles.TilesTest.test_get_png) ... ok
+test_head (test_tiles.TilesTest.test_head) ... ok
+test_missing_tile (test_tiles.TilesTest.test_missing_tile) ... ok
+test_no_arbitrary_paths (test_tiles.TilesTest.test_no_arbitrary_paths) ... ok
+test_reject_non_png (test_tiles.TilesTest.test_reject_non_png) ... ok
+test_vector_file_rejected (test_tiles.TilesTest.test_vector_file_rejected) ... ok
+test_xyz_to_tms (test_tiles.TilesTest.test_xyz_to_tms) ... ok
+
+----------------------------------------------------------------------
+Ran 81 tests in 1.172s
+
+OK
+Taxi checkout contract copies match.
+Geo contract and TypeScript types are current.
+TAP version 13
+# Subtest: coordinates parse decimal comma and whitespace
+ok 1 - coordinates parse decimal comma and whitespace
+  ---
+  duration_ms: 1.465967
+  type: 'test'
+  ...
+# Subtest: blank coordinates are not zero
+ok 2 - blank coordinates are not zero
+  ---
+  duration_ms: 0.159271
+  type: 'test'
+  ...
+# Subtest: reject NaN, Infinity, exponent and code
+ok 3 - reject NaN, Infinity, exponent and code
+  ---
+  duration_ms: 0.16477
+  type: 'test'
+  ...
+# Subtest: reject coordinates outside coarse TM box and reversed coordinate order
+ok 4 - reject coordinates outside coarse TM box and reversed coordinate order
+  ---
+  duration_ms: 0.158059
+  type: 'test'
+  ...
+# Subtest: projection round trip at several zoom levels
+ok 5 - projection round trip at several zoom levels
+  ---
+  duration_ms: 0.251761
+  type: 'test'
+  ...
+# Subtest: fit cities into viewport
+ok 6 - fit cities into viewport
+  ---
+  duration_ms: 1.101165
+  type: 'test'
+  ...
+# Subtest: empty or nonfinite route geometry cannot fit
+ok 7 - empty or nonfinite route geometry cannot fit
+  ---
+  duration_ms: 0.149095
+  type: 'test'
+  ...
+# Subtest: large allowed geometry does not overflow call stack
+ok 8 - large allowed geometry does not overflow call stack
+  ---
+  duration_ms: 22.781176
+  type: 'test'
+  ...
+# Subtest: only same origin tile templates accepted
+ok 9 - only same origin tile templates accepted
+  ---
+  duration_ms: 0.530933
+  type: 'test'
+  ...
+# Subtest: tile indexes and zoom must be within bounds
+ok 10 - tile indexes and zoom must be within bounds
+  ---
+  duration_ms: 1.100174
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 78.713783
+TAP version 13
+# Subtest: money parser exact, both decimal separators
+ok 1 - money parser exact, both decimal separators
+  ---
+  duration_ms: 1.425807
+  type: 'test'
+  ...
+# Subtest: minor money formatting has two digits
+ok 2 - minor money formatting has two digits
+  ---
+  duration_ms: 0.207334
+  type: 'test'
+  ...
+# Subtest: timers based on server time plus elapsed, never device wall-clock
+ok 3 - timers based on server time plus elapsed, never device wall-clock
+  ---
+  duration_ms: 0.172611
+  type: 'test'
+  ...
+# Subtest: defaults come from server quote
+ok 4 - defaults come from server quote
+  ---
+  duration_ms: 1.289491
+  type: 'test'
+  ...
+# Subtest: client can change price and choose STANDARD
+ok 5 - client can change price and choose STANDARD
+  ---
+  duration_ms: 0.229938
+  type: 'test'
+  ...
+# Subtest: invalid price or mode never sends booking
+ok 6 - invalid price or mode never sends booking
+  ---
+  duration_ms: 0.246402
+  type: 'test'
+  ...
+# Subtest: expired quote cannot prepare a new booking
+ok 7 - expired quote cannot prepare a new booking
+  ---
+  duration_ms: 0.161454
+  type: 'test'
+  ...
+# Subtest: captured route does not change with the map input
+ok 8 - captured route does not change with the map input
+  ---
+  duration_ms: 0.258481
+  type: 'test'
+  ...
+# Subtest: lost response retries the original body and key even after quote expires
+ok 9 - lost response retries the original body and key even after quote expires
+  ---
+  duration_ms: 1.417003
+  type: 'test'
+  ...
+# Subtest: offer selection repeats exact offer version and key
+ok 10 - offer selection repeats exact offer version and key
+  ---
+  duration_ms: 0.74004
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 66.36282
+7 TS/TSX files transpiled without syntax diagnostics. NOT a React build or complete typecheck.
+Offline checks passed. Full Django/PostGIS/Redis, UI, Docker and local field acceptance are NOT implied.

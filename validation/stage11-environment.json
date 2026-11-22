@@ -1,0 +1,21 @@
+{
+  "python_available": "3.13.5",
+  "python_required": "3.12.14",
+  "node_available": "v22.16.0",
+  "available_modules": {
+    "django": false,
+    "rest_framework": false,
+    "psycopg": false,
+    "ruff": false
+  },
+  "available_commands": {
+    "docker": false,
+    "psql": false,
+    "ruff": false,
+    "uv": true,
+    "tsc": true
+  },
+  "full_backend": "NOT_RUN",
+  "react_build": "NOT_RUN",
+  "production_compose": "NOT_RUN"
+}

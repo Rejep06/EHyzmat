@@ -1,0 +1,15 @@
+.billing-tabs a { border: 1px solid transparent; padding: 6px 9px; border-radius: 7px; text-decoration: none; }
+.billing-tabs a.active { background: var(--accent-bg); border-color: var(--border); font-weight: 650; }
+.billing-private-stack[hidden] { display: none; }
+.billing-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.billing-list > li { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: 12px; border-block-end: 1px solid var(--border); padding-block: 12px; overflow-wrap: anywhere; }
+.billing-list > li:last-child { border-block-end: 0; }
+.billing-facts-gap { margin-block: 14px; }
+.billing-form fieldset { display: grid; gap: 12px; padding: 0; margin: 0; border: 0; min-width: 0; }
+.billing-form fieldset .button { width: fit-content; }
+.billing-form .billing-confirm { display: flex; align-items: flex-start; gap: 9px; font-weight: 450; }
+.billing-form .billing-confirm input { margin-top: 5px; }
+.billing-private-id { font-family: ui-monospace, monospace; font-size: .84rem; overflow-wrap: anywhere; }
+@media (max-width: 520px) { .billing-list > li { grid-template-columns: 1fr; gap: 5px; } }
+
+.billing-history-table table { min-width: 560px; }

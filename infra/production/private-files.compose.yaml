@@ -1,0 +1,36 @@
+# Optional pilot backend: private filesystem KYC/CV and scanned PostgreSQL image blobs.
+# The encrypted host directory MUST exist, be UID 10001, mode 0700, and be backed up.
+x-private-env: &private-env
+  HYZMAT_PRIVATE_FILES_BACKEND: private_volume
+  HYZMAT_PRIVATE_IMAGES_BACKEND: postgres
+  HYZMAT_PRIVATE_VOLUME_ROOT: /var/lib/hyzmat/private
+  HYZMAT_PRIVATE_FILES_CLAMD_HOST: clamav
+  HYZMAT_PRIVATE_FILES_CLAMD_PORT: "3310"
+services:
+  api:
+    environment: *private-env
+    volumes:
+      - ${HYZMAT_PRIVATE_HOST_DIR:?Set the encrypted private volume directory}:/var/lib/hyzmat/private
+    depends_on:
+      clamav: {condition: service_healthy}
+  worker:
+    environment: *private-env
+    volumes:
+      - ${HYZMAT_PRIVATE_HOST_DIR:?Set the encrypted private volume directory}:/var/lib/hyzmat/private
+    depends_on:
+      clamav: {condition: service_healthy}
+  clamav:
+    image: ${HYZMAT_CLAMAV_IMAGE:?Set a reviewed official ClamAV image digest}
+    volumes:
+      - signatures:/var/lib/clamav
+    # No published port. INSTREAM only, no access to the private documents volume.
+    networks: [private, scanner_updates]
+    restart: unless-stopped
+    # Use the official image's built-in ClamD health-check. Verify it for your pinned digest.
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+volumes:
+  signatures:
+networks:
+  scanner_updates:

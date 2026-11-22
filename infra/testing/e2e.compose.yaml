@@ -1,0 +1,10 @@
+# Disposable DB/cache only. Ports are allocated on loopback by Docker, no fixed lab collision.
+services:
+  db:
+    ports:
+      - "127.0.0.1::5432"
+  redis:
+    ports:
+      - "127.0.0.1::6379"
+  api:
+    ports: !reset []

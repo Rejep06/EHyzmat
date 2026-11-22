@@ -1,0 +1,226 @@
+{
+  "specification_version": "1.1",
+  "stage": 8,
+  "current": {
+    "http_errors": {
+      "BAD_REQUEST": 400,
+      "DELIVERY_PROOF_INVALID_OR_EXPIRED": 400,
+      "EVIDENCE_FILE_REJECTED": 400,
+      "INVALID_INPUT": 400,
+      "OTP_INVALID_OR_EXPIRED": 400,
+      "ADMIN_LOGIN_INVALID": 401,
+      "AUTH_REQUIRED": 401,
+      "PAYMENT_SIGNATURE_INVALID": 401,
+      "ADMIN_REAUTH_REQUIRED": 403,
+      "CATEGORY_NOT_APPROVED": 403,
+      "EMPLOYER_VERIFICATION_REQUIRED": 403,
+      "ENTITLEMENT_REQUIRED": 403,
+      "CSRF_FAILED": 403,
+      "FORBIDDEN_SCOPE": 403,
+      "VERIFICATION_REQUIRED": 403,
+      "NOT_FOUND": 404,
+      "METHOD_NOT_ALLOWED": 405,
+      "NOT_ACCEPTABLE": 406,
+      "AGREEMENT_NOT_ACCEPTED": 409,
+      "ALREADY_APPLIED": 409,
+      "APPEAL_WINDOW_CLOSED": 409,
+      "CALENDAR_CONFLICT": 409,
+      "CATEGORY_MANAGER_EXISTS": 409,
+      "CONFLICT": 409,
+      "EXECUTOR_BUSY": 409,
+      "EVIDENCE_LIMIT_REACHED": 409,
+      "IDEMPOTENCY_CONFLICT": 409,
+      "INVALID_TRANSITION": 409,
+      "OFFER_EXPIRED": 409,
+      "ORDER_ALREADY_ASSIGNED": 409,
+      "PAYMENT_DETAILS_MISMATCH": 409,
+      "PAYMENT_REFERENCE_CONFLICT": 409,
+      "PHONE_UNAVAILABLE": 409,
+      "PROTECTION_NOT_CONFIRMED": 409,
+      "REGION_NOT_LAUNCHED": 409,
+      "REVIEW_ALREADY_SUBMITTED": 409,
+      "SLOT_UNAVAILABLE": 409,
+      "UPLOAD_EXPIRED": 409,
+      "VACANCY_CLOSED": 409,
+      "WORKFLOW_UNAVAILABLE": 409,
+      "STALE_VERSION": 412,
+      "PAYLOAD_TOO_LARGE": 413,
+      "UNSUPPORTED_MEDIA_TYPE": 415,
+      "PRECONDITION_REQUIRED": 428,
+      "RATE_LIMITED": 429,
+      "INTERNAL_ERROR": 500,
+      "PROVIDER_UNAVAILABLE": 503,
+      "SERVICE_UNAVAILABLE": 503
+    },
+    "capability_codes": [
+      "orders.create",
+      "executor.orders.accept",
+      "executor.standard.access",
+      "chat.use",
+      "calls.use",
+      "claims.create",
+      "billing.purchase"
+    ],
+    "capability_denial_reasons": [
+      "ACCOUNT_RESTRICTED",
+      "VERIFICATION_REQUIRED",
+      "CATEGORY_NOT_APPROVED",
+      "FEATURE_UNAVAILABLE",
+      "BILLING_DISABLED",
+      "ENTITLEMENT_REQUIRED",
+      "PROTECTION_NOT_CONFIRMED",
+      "REGION_NOT_LAUNCHED"
+    ],
+    "effective_flags_endpoint": "/api/v1/app-config",
+    "order_workflows": [
+      "APPOINTMENT", "DELIVERY", "HOME_SERVICE", "TAXI"
+    ],
+    "home_service_assignment_modes": [
+      "DIRECT",
+      "FIRST_AVAILABLE"
+    ],
+    "home_service_completion_outcomes": [
+      "CLIENT_CONFIRMED",
+      "CLIENT_REPORTED_PROBLEM",
+      "AUTO_CLOSED_NO_RESPONSE"
+    ],
+    "taxi_assignment_modes": ["DIRECT", "FIRST_AVAILABLE", "BIDDING"],
+    "taxi_trip_outcomes": ["TRIP_COMPLETED", "EARLY_END"],
+    "taxi_offer_statuses": ["OPEN", "SELECTED", "CLOSED"],
+    "taxi_tracking_statuses": ["OFFLINE", "ONLINE", "BUSY"],
+    "delivery_assignment_modes": ["DIRECT", "FIRST_AVAILABLE"],
+    "delivery_phases": [
+      "WAITING_PICKUP", "PICKED_UP", "IN_TRANSIT", "RECIPIENT_UNAVAILABLE",
+      "RETURNING", "DELIVERED", "RETURNED"
+    ],
+    "delivery_outcomes": ["DELIVERED", "RETURNED"],
+    "delivery_proof_stages": ["PICKUP", "HANDOVER", "RETURN"],
+    "delivery_proof_methods": ["CODE", "ALTERNATIVE"],
+    "appointment_assignment_mode": "DIRECT",
+    "appointment_booking_statuses": [
+      "CONFIRMED", "CHECKED_IN", "IN_SERVICE", "COMPLETED", "CANCELLED", "NO_SHOW"
+    ],
+    "appointment_revision_marker": "RESCHEDULED",
+    "independent_domains": ["JOBS"],
+    "job_actor_capabilities": ["EMPLOYER", "JOB_SEEKER"],
+    "employer_statuses": ["DRAFT", "PENDING_REVIEW", "NEEDS_INFORMATION", "VERIFIED", "REJECTED", "SUSPENDED"],
+    "vacancy_statuses": ["DRAFT", "PENDING_REVIEW", "PUBLISHED", "PAUSED", "REJECTED", "CLOSED", "EXPIRED"],
+    "job_application_statuses": ["SUBMITTED", "VIEWED", "SHORTLISTED", "INTERVIEW", "REJECTED", "WITHDRAWN", "HIRED"],
+    "call_statuses": ["INVITE", "RINGING", "ACCEPTED", "CONNECTED", "ENDED", "MISSED", "FAILED"],
+    "complaint_targets": ["ORDER", "CATEGORY", "ACCOUNT", "VACANCY", "JOB_APPLICATION"],
+    "complaint_statuses": [
+      "SUBMITTED", "TRIAGE", "AWAITING_PARTIES", "IN_REVIEW", "RESOLUTION_PROPOSED",
+      "RESOLVED", "REJECTED", "APPEALED"
+    ],
+    "sanction_types": [
+      "WARNING", "CATEGORY_PAUSE", "NEW_ORDERS_PAUSE", "TEMPORARY_ACCOUNT_RESTRICTION",
+      "PERMANENT_RESTRICTION"
+    ],
+    "remedial_visit_statuses": ["PROPOSED", "ACCEPTED", "DECLINED", "CANCELLED", "COMPLETED", "EXPIRED"],
+    "plan_codes": ["CLIENT_FREE", "CLIENT_PRO", "EXECUTOR_STANDARD", "EXECUTOR_PRO"],
+    "billing_policy_states": [
+      "DRAFT", "PREVIEWED", "SCHEDULED", "ACTIVE", "REVERTED", "CANCELLED", "BLOCKED"
+    ],
+    "payment_intent_statuses": ["PENDING", "EXPIRED", "CONFIRMED", "PARTIALLY_REFUNDED", "REFUNDED"],
+    "insurance_coverage_states": ["NOT_CONFIRMED", "PENDING", "CONFIRMED", "HISTORICAL", "TEST_ONLY"],
+    "protection_claim_statuses": [
+      "FILED", "REFERRED", "APPROVED", "REJECTED", "PAID", "APPEALED", "APPEAL_REFERRED"
+    ],
+    "call_signaling_contract": "call-signals.json",
+    "event_contract": "events.json"
+  },
+  "planned": {
+    "locales": ["ru", "tk"],
+    "currencies": ["TMT"],
+    "role_codes": [
+      "SUPER_ADMIN", "REGIONAL_MANAGER", "CATEGORY_MANAGER", "SUPPORT",
+      "MODERATOR", "FINANCE_VIEWER", "INSURANCE_OPERATOR", "CLIENT", "EXECUTOR"
+    ],
+    "job_actor_capabilities": ["EMPLOYER", "JOB_SEEKER"],
+    "order_workflows": ["TAXI", "DELIVERY", "HOME_SERVICE", "APPOINTMENT"],
+    "independent_domains": ["JOBS"],
+    "assignment_mechanisms": ["DIRECT", "FIRST_AVAILABLE", "BIDDING"],
+    "pricing_models": ["FIXED", "NEGOTIATED", "DIAGNOSTIC_THEN_QUOTE"],
+    "statuses": {
+      "order": [
+        "DRAFT", "SEARCHING", "NEGOTIATING", "ASSIGNED", "EN_ROUTE", "ARRIVED",
+        "IN_PROGRESS", "AWAITING_CONFIRMATION", "COMPLETED", "CANCELLED", "EXPIRED"
+      ],
+      "delivery_detail": [
+        "WAITING_PICKUP", "PICKED_UP", "IN_TRANSIT", "RECIPIENT_UNAVAILABLE",
+        "RETURNING", "DELIVERED", "RETURNED"
+      ],
+      "appointment_booking": [
+        "CONFIRMED", "CHECKED_IN", "IN_SERVICE", "COMPLETED", "CANCELLED", "NO_SHOW"
+      ],
+      "appointment_booking_revision_marker": ["RESCHEDULED"],
+      "vacancy": ["DRAFT", "PENDING_REVIEW", "PUBLISHED", "PAUSED", "REJECTED", "CLOSED", "EXPIRED"],
+      "job_application": ["SUBMITTED", "VIEWED", "SHORTLISTED", "INTERVIEW", "REJECTED", "WITHDRAWN", "HIRED"],
+      "executor_verification_case": ["DRAFT", "SUBMITTED", "UNDER_REVIEW", "APPROVED", "REJECTED", "NEEDS_INFORMATION"],
+      "category_proposal": ["DRAFT", "SUBMITTED", "IN_REVIEW", "NEEDS_INFORMATION", "APPROVED", "REJECTED"],
+      "call_session": ["INVITE", "RINGING", "ACCEPTED", "CONNECTED", "ENDED", "MISSED", "FAILED"],
+      "complaint_case": [
+        "SUBMITTED", "TRIAGE", "AWAITING_PARTIES", "IN_REVIEW", "RESOLUTION_PROPOSED",
+        "RESOLVED", "REJECTED", "APPEALED"
+      ]
+    },
+    "specified_outcomes": {
+      "home_service": ["AUTO_CLOSED_NO_RESPONSE"]
+    },
+    "restriction_kinds": [
+      "WARNING", "CATEGORY_PAUSE", "NEW_ORDERS_PAUSE", "TEMPORARY_ACCOUNT_RESTRICTION", "PERMANENT_RESTRICTION"
+    ],
+    "plan_codes": ["CLIENT_FREE", "CLIENT_PRO", "EXECUTOR_STANDARD", "EXECUTOR_PRO"],
+    "capability_codes": [
+      "orders.create", "executor.orders.accept", "chat.use", "calls.use", "claims.create", "billing.purchase"
+    ],
+    "feature_flags": {
+      "platform_subscription_sales_enabled": {"launch_default": false},
+      "executor_paid_access_enforced": {"launch_default": false},
+      "client_pro_catalog_enabled": {"launch_default": false},
+      "executor_pro_catalog_enabled": {"launch_default": false},
+      "insurance_new_enrollment_enabled": {"launch_default": false},
+      "paid_priority_matching_enabled": {"launch_default": false, "enablement_forbidden_in_v1_1": true},
+      "appointment_booking_enabled": {"launch_default": true},
+      "job_board_enabled": {"launch_default": true},
+      "job_new_postings_enabled": {"launch_default": true},
+      "job_paid_postings_enforced": {"launch_default": false, "enablement_forbidden_in_v1_1": true},
+      "job_paid_promotions_enabled": {"launch_default": false, "enablement_forbidden_in_v1_1": true},
+      "audio_calls_enabled": {"launch_default": true, "requires_ready_media_environment": true}
+    },
+    "http_errors": {
+      "AUTH_REQUIRED": 401,
+      "OTP_INVALID_OR_EXPIRED": 400,
+      "RATE_LIMITED": 429,
+      "FORBIDDEN_SCOPE": 403,
+      "VERIFICATION_REQUIRED": 403,
+      "CATEGORY_NOT_APPROVED": 403,
+      "REGION_NOT_LAUNCHED": 409,
+      "EXECUTOR_BUSY": 409,
+      "ENTITLEMENT_REQUIRED": 403,
+      "SLOT_UNAVAILABLE": 409,
+      "CALENDAR_CONFLICT": 409,
+      "VACANCY_CLOSED": 409,
+      "ALREADY_APPLIED": 409,
+      "EMPLOYER_VERIFICATION_REQUIRED": 403,
+      "APPLICATION_ACCESS_DENIED": 403,
+      "ORDER_ALREADY_ASSIGNED": 409,
+      "STALE_VERSION": 412,
+      "OFFER_EXPIRED": 409,
+      "AGREEMENT_NOT_ACCEPTED": 409,
+      "INVALID_TRANSITION": 409,
+      "IDEMPOTENCY_CONFLICT": 409,
+      "PROVIDER_UNAVAILABLE": 503,
+      "PROTECTION_NOT_CONFIRMED": 409
+    }
+  },
+  "design_decisions": {
+    "implementation_scope": "The planned registry reserves product vocabulary. Runtime endpoints and HTTP response schemas are published in openapi.yaml. Launch defaults apply only when the corresponding features are implemented and operational.",
+    "appointment_mechanism": "BOOK_SLOT is the booking command for a DIRECT assignment in the APPOINTMENT workflow.",
+    "appointment_reschedule": "RESCHEDULED is a historical revision marker. A successful reschedule leaves a confirmed active booking, with a new reservation and booking revision.",
+    "vacancy_more_information": "NEEDS_INFORMATION belongs to the moderation case. A vacancy awaiting clarification retains PENDING_REVIEW until the review resolves.",
+    "job_application_conflict": "An authorized replay with the same idempotency key and payload returns the original logical result. A distinct duplicate application can return ALREADY_APPLIED.",
+    "application_access_error": "APPLICATION_ACCESS_DENIED may be returned when the application exists within a context the caller is allowed to know. Use 404 for otherwise hidden resources.",
+    "version_precondition": "STALE_VERSION denotes a failed explicit precondition on the current version of the target resource. Invalid workflow transitions use INVALID_TRANSITION."
+  }
+}

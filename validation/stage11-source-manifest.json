@@ -1,0 +1,3211 @@
+{
+  "release": "Hyzmat Stage 11 — Backend + Admin + Taxi Checkout",
+  "created_at": "2026-11-17T18:18:47.388626+00:00",
+  "status": "INTEGRATION_CANDIDATE_NOT_APPROVED_FOR_PUBLIC_PRODUCTION",
+  "basis": {
+    "file": "Hyzmat_Stage10_Candidate_Backend_Admin_Geo.zip",
+    "sha256": "e701168cca512d4560ded35053ddd816bf898eb8c141420024125c2c003f4432"
+  },
+  "verification": {
+    "offline_tests": {
+      "status": "PASS",
+      "total": 101,
+      "python": 81,
+      "node": 20,
+      "log": "validation/stage11-offline.log"
+    },
+    "pure_typescript_strict_check": "PASS",
+    "tsx_syntax_only_check": {
+      "status": "PASS",
+      "files": 7
+    },
+    "python_compileall": "PASS",
+    "contract_sync": "PASS",
+    "new_django_integration_tests": {
+      "count": 19,
+      "status": "NOT_RUN"
+    },
+    "full_backend_django_postgis_redis": "NOT_RUN",
+    "full_admin_typecheck_lint_build_e2e": "NOT_RUN",
+    "ruff_check_and_format": "NOT_RUN",
+    "docker_tls_private_volume_clamav": "NOT_RUN",
+    "actual_osrm_graph_tiles_local_road_acceptance": "NOT_RUN",
+    "sms_mobile_push_local_networks": "NOT_RUN",
+    "load_security_backup_restore_operations_acceptance": "NOT_RUN"
+  },
+  "compatibility": {
+    "database_migration": "taxi.0003_pricing_quotes",
+    "main_openapi_version": "0.11.0 (unchanged from supplied basis)",
+    "additive_contract": "contracts/taxi-checkout-openapi.json",
+    "production_taxi_quote_required": true,
+    "legacy_client_update_required": true,
+    "mobile_application_sources_present": false,
+    "real_push_provider_and_token_lifecycle_implemented": false
+  },
+  "operator_guide": "docs/production/PRODUCTION_STEPS_RU.md",
+  "validation_report": "docs/production/VALIDATION_RU.md",
+  "manifest_scope": "All regular release files except this self-referential manifest; excludes .git, caches and generated builds. Hashes prove file integrity, not production fitness.",
+  "file_count_excluding_manifest": 790,
+  "files": {
+    ".dockerignore": {
+      "sha256": "b57a36f87081966c690ac9a5b55663a30658c7be1e1d0bf3e5ad0cfbfa03e737",
+      "size_bytes": 209
+    },
+    ".github/workflows/backend.yml": {
+      "sha256": "5022af8deb5fec89e935c9378b20bf2dc5c2640a8e44af6e4bee5ac49633fffe",
+      "size_bytes": 3671
+    },
+    ".github/workflows/stage11-offline.yml": {
+      "sha256": "ab6bd41af80afee10b9d7273d8f8598d4c0b268dba91ab0289d06a1f2755fd98",
+      "size_bytes": 1407
+    },
+    ".gitignore": {
+      "sha256": "ceb0eab21d2e709988cefa320cea5cffdb777e85d2087955502ddf06d2d1618d",
+      "size_bytes": 225
+    },
+    "README.md": {
+      "sha256": "137405740a5a9bf25df7dde88cccb900c9e6c1a218efab1869eb495f237abbc7",
+      "size_bytes": 23700
+    },
+    "START_HERE_RU.md": {
+      "sha256": "85a8b6ff9ca3895578342414acf510833c4ffca5cfde0d6fbee196d012684cb9",
+      "size_bytes": 5088
+    },
+    "admin/.env.example": {
+      "sha256": "bc739c8df52705c6ef309b781c1c4f9413cc2da6049a738da6870440dd3dd425",
+      "size_bytes": 488
+    },
+    "admin/.gitignore": {
+      "sha256": "8362f797d5d1d555030aef7671524514315ff7a6d786402e54ef0c61da5db4d4",
+      "size_bytes": 92
+    },
+    "admin/README.md": {
+      "sha256": "c517bd26c850bac07773b472d10fd3ca497489358554664a9bde66ecc908d4c2",
+      "size_bytes": 1071
+    },
+    "admin/eslint.config.js": {
+      "sha256": "ccfb8cd2e6cda5126419a7b812606b050754380092230ef72c90c1d3316d83e4",
+      "size_bytes": 588
+    },
+    "admin/index.html": {
+      "sha256": "50b25c39fb6f07e7f110480db985281f21bb3a646ab3bdfc2560b28f0b259fdb",
+      "size_bytes": 414
+    },
+    "admin/package-lock.json": {
+      "sha256": "51fd150496d6d48ac1f940e30b39f1ccd0402104de9c16715cb5d173a13f5a4d",
+      "size_bytes": 169308
+    },
+    "admin/package.json": {
+      "sha256": "5a0ebb7a2f0cdbe9b4974cda94220c4fe865407e491d1f6692a3e0bf53193172",
+      "size_bytes": 1671
+    },
+    "admin/playwright.config.ts": {
+      "sha256": "e592b7cb97a2b816ace6ec9db77808672732cbb3a45ce3c1b61b47f1af1c52d4",
+      "size_bytes": 1207
+    },
+    "admin/public/favicon.svg": {
+      "sha256": "b0a6fd9f07ea1628fc6b3106e0a8bfb8727e0240b7406e0e22d28a20250e7ad8",
+      "size_bytes": 234
+    },
+    "admin/scripts/generate-geo.mjs": {
+      "sha256": "3a0f1aa31c0bd37bf18c6bd686c807e9fb0a1f88d89c22a7a6e2f18e6aff07ce",
+      "size_bytes": 2484
+    },
+    "admin/src/App.tsx": {
+      "sha256": "d48fd789af24611821394b92580818db66b5d098985710eca9a0485252ee271a",
+      "size_bytes": 18308
+    },
+    "admin/src/api/http.test.ts": {
+      "sha256": "2b58b733c4a7b6212ed3df1a6efe979da7137c6b72e373d3cc45afec7dc60cfa",
+      "size_bytes": 4362
+    },
+    "admin/src/api/http.ts": {
+      "sha256": "1e91c302d8967e9f110e881a188488cbb46f2e85d8a13b68505bbf957f23520d",
+      "size_bytes": 9033
+    },
+    "admin/src/api/schema.ts": {
+      "sha256": "65fc107841cb95881bf213f81c304930a236d50bb86781c9dc4acef2928c9f82",
+      "size_bytes": 1491542
+    },
+    "admin/src/appointments/AppointmentsWorkspace.tsx": {
+      "sha256": "89c423edca8a46be4e88d0ca81425c67223b5bd643c10cc2e216e44c01c98d2e",
+      "size_bytes": 2063
+    },
+    "admin/src/appointments/appointment-booking.tsx": {
+      "sha256": "e0f7a9c78d4271ceafbb4660803acd47ff7f2ac783759cdc16858e0273b55479",
+      "size_bytes": 15021
+    },
+    "admin/src/appointments/appointment-filters.tsx": {
+      "sha256": "7510fb136a01a480a8bc5aba2544b1d46199ed445889a74b191c977a5594e1a2",
+      "size_bytes": 7607
+    },
+    "admin/src/appointments/appointment-lists.tsx": {
+      "sha256": "4f4f8ade511fc9df42ccabf517e869b40cb172234dc42ea2c7ff4a4e953868b7",
+      "size_bytes": 12303
+    },
+    "admin/src/appointments/appointment-model.test.ts": {
+      "sha256": "6228bb06bfa6b40f24f488d415de55b21bda8740034ff7f44a5b55541b2aab12",
+      "size_bytes": 969
+    },
+    "admin/src/appointments/appointment-model.ts": {
+      "sha256": "e8f3aea8d97ea8da916dffe4fd44df0fd259b1cfe8d6297fb237eaca24833aee",
+      "size_bytes": 2652
+    },
+    "admin/src/appointments/appointment-ui.tsx": {
+      "sha256": "8a7f2b7b35a2742ee24acf3b98293412fe702044c07a79bacbcb39112f00ac9d",
+      "size_bytes": 2973
+    },
+    "admin/src/appointments/appointments.css": {
+      "sha256": "07d40510d2e76ee1279ef9f864ad0359dc12b835be063b0bbda51ea753200f7e",
+      "size_bytes": 796
+    },
+    "admin/src/auth/LoginPage.tsx": {
+      "sha256": "5796e0ad2b558cf2f30bbfc2d4f9b1c7bd818c216d74bb0540993a91d93caa76",
+      "size_bytes": 3386
+    },
+    "admin/src/auth/StepUpDialog.tsx": {
+      "sha256": "e24a17900b7b08f202aef6117596836676ecbbc2698622b97171b39bd7cb7d6a",
+      "size_bytes": 2518
+    },
+    "admin/src/auth/auth-form.tsx": {
+      "sha256": "0355bca37c62415cd2d9ac996830a48302d23f338e9e4a9a94dcbe20549eb47e",
+      "size_bytes": 3652
+    },
+    "admin/src/auth/effective-access.tsx": {
+      "sha256": "a48dd773961ad0417fdba7983d554a486fa8644cd1c9afea66146828989295ef",
+      "size_bytes": 3506
+    },
+    "admin/src/auth/session.test.tsx": {
+      "sha256": "a6e88195e1d40c776e184ed9b2c12adf3e9bd3268227134181b676697a96844a",
+      "size_bytes": 2680
+    },
+    "admin/src/auth/session.tsx": {
+      "sha256": "7bf147cafb5c3b60326a521347adbe45785f966e2a794a2eb9c1664e13999819",
+      "size_bytes": 11642
+    },
+    "admin/src/billing/BillingRoutes.tsx": {
+      "sha256": "050e3cc7a6d372270db08e14a2fb9f09beb15e600753cfa1d22d2e365f6fb16f",
+      "size_bytes": 2873
+    },
+    "admin/src/billing/billing-model.test.ts": {
+      "sha256": "011be622bb9e4ed99e61116b16a81ef0a1473385de42d502c8171171af41120d",
+      "size_bytes": 1161
+    },
+    "admin/src/billing/billing-model.ts": {
+      "sha256": "938c9de54486f372957128778b692835b495de789f12abc296a9ebdf66a85db9",
+      "size_bytes": 3921
+    },
+    "admin/src/billing/billing-shared.tsx": {
+      "sha256": "721bbbd3fd54133485eb1307100dae1f342facfbe0130315c865e6ba0c94beb4",
+      "size_bytes": 8728
+    },
+    "admin/src/billing/billing.css": {
+      "sha256": "fbdba905defe2f14566ab2ea935ddb2d836a4b2c6d9d4b201e91013d76b4be2d",
+      "size_bytes": 1227
+    },
+    "admin/src/billing/grants.tsx": {
+      "sha256": "5ef1f8f381ac21b3ffd7e2163da4f70cee1c74e9b37b6cf53807c587b3d6986f",
+      "size_bytes": 8918
+    },
+    "admin/src/billing/history.tsx": {
+      "sha256": "3661f46773bf82543d7103e717c403a2f549b5a00b98c098e17cf58bce7c2005",
+      "size_bytes": 18521
+    },
+    "admin/src/billing/overview.tsx": {
+      "sha256": "8fbe7c7d0f65127fb41ea13a93003439b464fd142b015f35fd78b40999c1d496",
+      "size_bytes": 14943
+    },
+    "admin/src/billing/plans.tsx": {
+      "sha256": "a6008a769e549c5f85668dabd42275dc518d4a3e6e48d8a20951cf1cc1c5d490",
+      "size_bytes": 12505
+    },
+    "admin/src/billing/policies.tsx": {
+      "sha256": "258d6fc0251f5fab2d5e1ef740782bdc551ef886e97a9a59f2452a980fd29ebb",
+      "size_bytes": 13608
+    },
+    "admin/src/catalog/CatalogRoutes.tsx": {
+      "sha256": "b89b15fcb463f827af73a9dbb6920d48bdc1bfe45e0dfc959c0c96ce5d92014c",
+      "size_bytes": 2863
+    },
+    "admin/src/catalog/availability.tsx": {
+      "sha256": "39c570e908ca85f751025d6394c41b1936f0689ee3af6a1ff8630bb56f2e7581",
+      "size_bytes": 6878
+    },
+    "admin/src/catalog/catalog-api.ts": {
+      "sha256": "760978e74f11f8b8c11b09f934e0ba7143ca1384579490a27b6248be92737483",
+      "size_bytes": 6931
+    },
+    "admin/src/catalog/catalog-ui.tsx": {
+      "sha256": "23c5fae851a1909ea99e68498920d0db2286ba57cced49b6d597c518931e4e06",
+      "size_bytes": 7660
+    },
+    "admin/src/catalog/catalog.css": {
+      "sha256": "d939ad6fd09d12a2eb2e0e8056d9827eb666f267ac7146a793f439688a74a9fc",
+      "size_bytes": 1978
+    },
+    "admin/src/catalog/delivery-policies.tsx": {
+      "sha256": "a183468e3780a7ded85ba9c5c924084b5f7b99e6d26fde3db2d7599b940e413f",
+      "size_bytes": 8826
+    },
+    "admin/src/catalog/entities.tsx": {
+      "sha256": "bc15ae49a81cce6853c1c81ed7a91adf964c89eedee29fbef6712a56fdcc0f81",
+      "size_bytes": 14942
+    },
+    "admin/src/catalog/proposals.tsx": {
+      "sha256": "e42dc728a5c939762f5c3c67000d3da699e589c8c1bc79908722a73d9ec41fd4",
+      "size_bytes": 9386
+    },
+    "admin/src/catalog/rule-schema.test.ts": {
+      "sha256": "6cd26e659e48a607f18f59a170810fb0c70be9f0450299906f79dda8963eee76",
+      "size_bytes": 1491
+    },
+    "admin/src/catalog/rule-schema.ts": {
+      "sha256": "ed86fc92219f28187af41eb80da9e82f838e6b78bba0d0f27275389a18aca276",
+      "size_bytes": 2944
+    },
+    "admin/src/catalog/rules.tsx": {
+      "sha256": "dec62342c42035a2c9ce31191fd56ea55e546cf69f2d6d1667fec978e75cc69b",
+      "size_bytes": 19449
+    },
+    "admin/src/catalog/taxi-pricing-model.ts": {
+      "sha256": "138a3b03d673dd4aaea8bd13a0daec09417b0bfdcc5612dfa2efd070b8230dc9",
+      "size_bytes": 2301
+    },
+    "admin/src/catalog/taxi-pricing.tsx": {
+      "sha256": "abf9212ab95533fa2cf6fd34eaa41b9da69ef151d1ba3e0ae64accdb916af4a9",
+      "size_bytes": 9228
+    },
+    "admin/src/complaints/ComplaintActions.tsx": {
+      "sha256": "4b389ccd08f6c642a32f602d553614f90ceee3540561f484cd7ed6d50a49e036",
+      "size_bytes": 15270
+    },
+    "admin/src/complaints/ComplaintEvidence.tsx": {
+      "sha256": "02dd33236cd1502e4a7adbf34bc419f57739d6c4935c5e2853cb92fc11e0cf1f",
+      "size_bytes": 17678
+    },
+    "admin/src/complaints/ComplaintsPage.tsx": {
+      "sha256": "fe1d226e2a60eea0554061d72487ddd03dc32af762cee3486bac5d7f397e17f6",
+      "size_bytes": 32850
+    },
+    "admin/src/complaints/PrivateAccess.tsx": {
+      "sha256": "5ccbea17e82d43666097981c1d46fefeac1a845195c8edb405b689963539a9d1",
+      "size_bytes": 3792
+    },
+    "admin/src/complaints/api.ts": {
+      "sha256": "d9c55e27759df9fce25fb3677da419b228624a14707632afc46b04808cdaf60f",
+      "size_bytes": 4911
+    },
+    "admin/src/complaints/complaints.css": {
+      "sha256": "7b06879f7761903475d2084a994ad7dc68b6575e2a28dcb64eb7985401b90c02",
+      "size_bytes": 4000
+    },
+    "admin/src/complaints/labels.ts": {
+      "sha256": "06bcd92996ff76d55d1a8979aa2d5e9ac176e416a3df9c183ef0a13ff8f423dc",
+      "size_bytes": 3731
+    },
+    "admin/src/finance/Calculations.tsx": {
+      "sha256": "7556959c8cc11ac20709241431f84427d666aae11e8f8a0ada3efc0fcf9b4ea9",
+      "size_bytes": 10815
+    },
+    "admin/src/finance/FinanceWorkspace.tsx": {
+      "sha256": "44b8f1a378035e1216fc70a21a8e14aebe8ef0b26e7b14afc6524dcb59256b92",
+      "size_bytes": 5318
+    },
+    "admin/src/finance/Reports.tsx": {
+      "sha256": "aa5afee095024f4e2171853a4dbdfa45cd68ed59992c16a310347fa41311a45e",
+      "size_bytes": 9359
+    },
+    "admin/src/finance/Rules.tsx": {
+      "sha256": "f46a2bbe411be2aef81d2471056155a3fab9f418e9f5a72ddb8e37b161175aa4",
+      "size_bytes": 13178
+    },
+    "admin/src/finance/Settlements.tsx": {
+      "sha256": "9d6064efa916fd72192b04a450c2f776df4cafa3155ad8627305124006381db7",
+      "size_bytes": 11139
+    },
+    "admin/src/finance/finance.css": {
+      "sha256": "c07b31478f564904b86780ec1357e05c2936ed0e6c6b51c75fb4b15d7adf0327",
+      "size_bytes": 2126
+    },
+    "admin/src/finance/model.test.ts": {
+      "sha256": "e0bafd54bf7eea966f7e44264beb936b723d8314d6402ea428ecbe93ee4adce2",
+      "size_bytes": 2493
+    },
+    "admin/src/finance/model.ts": {
+      "sha256": "06ba2540b7bfb9e9e7a5be7716cc9bd514ccdc6f901bbe7dd0dd8ac26b54500f",
+      "size_bytes": 4303
+    },
+    "admin/src/finance/presentation.tsx": {
+      "sha256": "25d6e9dfb6a580b7846b4fbd2574f0f18bdea1754f39d60d19ea6ddc9082d17c",
+      "size_bytes": 3754
+    },
+    "admin/src/geo/GeoWorkspace.tsx": {
+      "sha256": "ef132009338d376689c0eed9a5a25b70ff5409613ee21a11022c2c257e8ad035",
+      "size_bytes": 11078
+    },
+    "admin/src/geo/RasterMap.tsx": {
+      "sha256": "267db6c341f73581a7978dc85fc1ad4e97bbd2af6b3c8908cb1c4fbf977cdbaf",
+      "size_bytes": 4791
+    },
+    "admin/src/geo/contract.ts": {
+      "sha256": "02890441918e31f16a5ac4bc92d6a8c53de3cf0f5b4dc5f90530b7d017eb4330",
+      "size_bytes": 1760
+    },
+    "admin/src/geo/geo.css": {
+      "sha256": "28c5bd91b93f180785252f45612df54435f5e09d5c462532288d9a6b271faa87",
+      "size_bytes": 2150
+    },
+    "admin/src/geo/model.ts": {
+      "sha256": "0ed6e5fff5d1d108b29cc1af5ee4603981f4a4695c8725c1b8a49d4136b982c1",
+      "size_bytes": 2669
+    },
+    "admin/src/i18n.tsx": {
+      "sha256": "fe49643fdce6ad5b946ba2e480f64f22997ef4744b46aa2c82633127c1085e96",
+      "size_bytes": 1266
+    },
+    "admin/src/insurance/InsuranceClaims.tsx": {
+      "sha256": "f190efdf0c3277f34dd873f8c9eb4310cbaab9265a09855b42d2134e032554fa",
+      "size_bytes": 16374
+    },
+    "admin/src/insurance/InsuranceForm.tsx": {
+      "sha256": "d894acf5d887eaf1ab0a56b0b9e6a5a5debeef758c169b3cd776b4f83355a258",
+      "size_bytes": 6160
+    },
+    "admin/src/insurance/InsuranceRegisters.tsx": {
+      "sha256": "525b55a7b92dbf586dae9076582d598fee0abe0222b64e2e495ff56de41d93ff",
+      "size_bytes": 9242
+    },
+    "admin/src/insurance/InsuranceRegistry.tsx": {
+      "sha256": "ad1471b4c4bb4af8d5d04428845466e9ddd29b1eceb4a97c5a9e8661bf9aa4b5",
+      "size_bytes": 10268
+    },
+    "admin/src/insurance/InsuranceWorkspace.tsx": {
+      "sha256": "4bceddccf6f8876f05c43840de52de823b73d9bfad6281c8305d97368523b84c",
+      "size_bytes": 5362
+    },
+    "admin/src/insurance/contract.test.ts": {
+      "sha256": "0714096a824e414d3c2dd80be4f18f4de3ee643c7684aabc9e85b3834c2f0f12",
+      "size_bytes": 2847
+    },
+    "admin/src/insurance/contract.ts": {
+      "sha256": "ba10231da951343fa3e9d022afdc1c4b245cd3dd43ddf9bf31ba913949d5fe45",
+      "size_bytes": 7257
+    },
+    "admin/src/insurance/insurance.css": {
+      "sha256": "929aa8df218967a40630c926a06e2f166848eae8133a65b603cd01fd55c7001c",
+      "size_bytes": 1214
+    },
+    "admin/src/jobs/JobAccessFields.tsx": {
+      "sha256": "c9479d03abfc2ab9338503bac321678a5fdc92a18c116a836edbb672c7df5fa6",
+      "size_bytes": 1184
+    },
+    "admin/src/jobs/JobDecisionForm.tsx": {
+      "sha256": "b02cd547c3a679166218091be0aab4ec5f8d363e7a985c7a7e43ec8b53d015fa",
+      "size_bytes": 8160
+    },
+    "admin/src/jobs/JobsApplications.tsx": {
+      "sha256": "303d085f07a80b027d9c6abf578b2e4f6bec94e53916c1d381066b19e15b950f",
+      "size_bytes": 10811
+    },
+    "admin/src/jobs/JobsExports.tsx": {
+      "sha256": "18aa5afcd693553cced95566c3d0db7533b0facc298803962392eac2302b9582",
+      "size_bytes": 14210
+    },
+    "admin/src/jobs/JobsModeration.tsx": {
+      "sha256": "1f0841d84d0690c5f00fb0cead0aed60e3f608fcbd5ebb4247c2d77e00a7dee9",
+      "size_bytes": 22189
+    },
+    "admin/src/jobs/JobsResume.tsx": {
+      "sha256": "61b582ea4c638f28fd7bca778ac70e30f1a7ce2c843a5eadb20dd4f0d0f2cd04",
+      "size_bytes": 6059
+    },
+    "admin/src/jobs/JobsWorkspace.tsx": {
+      "sha256": "c0ea6d75bee9c0cd990c316b6c9d7f4f6d5ba6f374d28fc998bedfe5cb47302b",
+      "size_bytes": 4735
+    },
+    "admin/src/jobs/jobs-moderation.test.ts": {
+      "sha256": "14efc1733d063056a5a230accc1f8cbdfb3df222f448eb4852ac0d0df9747066",
+      "size_bytes": 2067
+    },
+    "admin/src/jobs/jobs-queries.ts": {
+      "sha256": "d8a5a8ce42e35a292fbe4ffbce4f716f3418423b9a1b8b18eb40738d2ff306c8",
+      "size_bytes": 4260
+    },
+    "admin/src/jobs/jobs.css": {
+      "sha256": "650241523660bc3d911b2aad23ca8ab87b7f11f35eeb52e7e3a90ad7d4909d97",
+      "size_bytes": 3816
+    },
+    "admin/src/jobs/labels.ts": {
+      "sha256": "0b957af88fe0536ba2be7b274eecfabf5ff1f7065665088b40b801b08d079fe8",
+      "size_bytes": 4086
+    },
+    "admin/src/jobs/privateJobs.test.ts": {
+      "sha256": "a5f54643e8b86000879b6e86e5c36dd9782c249b79e359323962f09343e8910f",
+      "size_bytes": 2561
+    },
+    "admin/src/jobs/privateJobs.test.tsx": {
+      "sha256": "7aa58df924d3677d4578792abbb1c68c2af71e3e61711e39143a4aee3857407b",
+      "size_bytes": 8971
+    },
+    "admin/src/jobs/privateJobs.ts": {
+      "sha256": "27b9265daa5e13091adbcac3ecb12f49e5e6fe6e9701aaf10e18bac01cdce453",
+      "size_bytes": 5845
+    },
+    "admin/src/main.tsx": {
+      "sha256": "42d49270c0c66845858850df006f8775a9724521694158f0461bb2efae625a04",
+      "size_bytes": 715
+    },
+    "admin/src/operations/AccessWorkspace.tsx": {
+      "sha256": "c9b4eb7c2e8beb0b4283a621c897d2bf47f0bdb1a139e3dd9ccd866a029ee5e2",
+      "size_bytes": 3174
+    },
+    "admin/src/operations/AuditWorkspace.tsx": {
+      "sha256": "a9a7c9b8f620bb4b5b539f4bafe03975beb9ace26c9b816089be9f5d388cb0fd",
+      "size_bytes": 11920
+    },
+    "admin/src/operations/OperationsWorkspace.tsx": {
+      "sha256": "9ace444971afa9dbe690cc15227f8df9947a64670f1977c4ef07ea122aeb43ea",
+      "size_bytes": 14359
+    },
+    "admin/src/operations/operations-workspace.css": {
+      "sha256": "d1ad20353b5e4d3fea0b014e22b17c02905052a6a9c7034199dcb7561c407887",
+      "size_bytes": 1281
+    },
+    "admin/src/operations/probes.test.ts": {
+      "sha256": "f63d50ef038fccb2415fdc62ff19b4b13cf9807298de835631e295dfc4a10f76",
+      "size_bytes": 1982
+    },
+    "admin/src/operations/probes.ts": {
+      "sha256": "8fb5c2ed28f0346627ea12e54ffee33cd780e7bd5bf80d33dbf3ead10c9f40d2",
+      "size_bytes": 1839
+    },
+    "admin/src/orders/OrderActions.tsx": {
+      "sha256": "9db0d0a58f6a52ad6ca6ecd6b716b93fdb8df1b1e6dc0f5424b3f106fbcbb6c1",
+      "size_bytes": 13162
+    },
+    "admin/src/orders/OrderHistory.tsx": {
+      "sha256": "9b9b0d7e9d3aae6180e49984ca22dd12c575ab41502c8b48da9a3a71609d7605",
+      "size_bytes": 6702
+    },
+    "admin/src/orders/OrdersWorkspace.tsx": {
+      "sha256": "310d63038d77d98c6afa64d103c9e9dbe05d60f8d8009c4e2f1ea10ff5e5a459",
+      "size_bytes": 13004
+    },
+    "admin/src/orders/TaxiCheckoutPanel.tsx": {
+      "sha256": "dc640dc822dc69206e4e385cfc10b9031c2b299eb46ad8b426caa23cbc8a6a99",
+      "size_bytes": 3889
+    },
+    "admin/src/orders/model.test.ts": {
+      "sha256": "9efb7612fad7cfaf0a9145732746b798a7d5f2f9b8bd76cad4fa0cd25f030091",
+      "size_bytes": 1258
+    },
+    "admin/src/orders/model.ts": {
+      "sha256": "e610ffb8c9a93a9b6698bcc724d33fdc3bd9ab220ccf85498241e65367d83c59",
+      "size_bytes": 6085
+    },
+    "admin/src/orders/order-navigation.ts": {
+      "sha256": "ea412318906bb7bb873d81057083e80fe5ce5cfd3a4fcda7171022f8b039d5e6",
+      "size_bytes": 543
+    },
+    "admin/src/orders/orders.css": {
+      "sha256": "c03d7e43f1e51dbedd7a9801cfadcbc5e47db6e8e96d713133305a5bd2c47025",
+      "size_bytes": 748
+    },
+    "admin/src/payments/PaymentRecords.tsx": {
+      "sha256": "1fb33c1f093f7ac80dad444bd56e91423caf930c17d8c9fdf31746d24ca8c64b",
+      "size_bytes": 10037
+    },
+    "admin/src/payments/PaymentsRoutes.tsx": {
+      "sha256": "421e997c449ea6e80503280d06f0bd6cab67fcaa4a0ca57c7fcff263348c9514",
+      "size_bytes": 19813
+    },
+    "admin/src/payments/payment-model.test.ts": {
+      "sha256": "e7d1043e0d9bc523325353d88bb55749f1af4f79be47c2a1be87c7b32598ab36",
+      "size_bytes": 2248
+    },
+    "admin/src/payments/payment-model.ts": {
+      "sha256": "670d082461286af16bf47e47848e5721af081c20ab1b712a55a4831e968a4760",
+      "size_bytes": 1656
+    },
+    "admin/src/payments/payments.css": {
+      "sha256": "c1badc2e1f1ff2e861e7aac87a4a27fed6af34413d54993a3381467d8a69a5e0",
+      "size_bytes": 841
+    },
+    "admin/src/payments/usePaymentProjection.ts": {
+      "sha256": "dd7a5d47bcdc4dc5d63c784fd2c7e129886953e301b45378b7fde4130f85d6a4",
+      "size_bytes": 2621
+    },
+    "admin/src/people/PeopleWorkspace.tsx": {
+      "sha256": "e52ac1bdf9e34c524a686b1b8c86852a5af92ff2783a706d747739bbc3817031",
+      "size_bytes": 15721
+    },
+    "admin/src/safety/SafetyWorkspace.tsx": {
+      "sha256": "b1d31bff5ae55f783fb3b83c27d6feedf1e965b35cb373667376f65153bc6ed0",
+      "size_bytes": 38911
+    },
+    "admin/src/shared/AuditedProjection.tsx": {
+      "sha256": "c5111a6e16705c03c1796d3bc143e02a9fa1153937c4e8499f557b3b3555085c",
+      "size_bytes": 4159
+    },
+    "admin/src/shared/money.ts": {
+      "sha256": "52b72ab4db7d066d670c8e44bae7830a414d2223fb553748ba23c45d47f53c86",
+      "size_bytes": 194
+    },
+    "admin/src/shared/operations.css": {
+      "sha256": "e01baf53ddde13d8c3acd968f6e0cadb08829567a3ff953437e89893b02a3bcd",
+      "size_bytes": 2568
+    },
+    "admin/src/shared/operations.tsx": {
+      "sha256": "b33581a5a9504c6bc34389c2fc7564e9d370e6f1c0378f715a95fdb1212c6923",
+      "size_bytes": 8354
+    },
+    "admin/src/shared/workspace-pages.tsx": {
+      "sha256": "02ee7969e1de044ede4badb18feef174cfae3c20e9f3183f5dbadf692d3a87de",
+      "size_bytes": 5113
+    },
+    "admin/src/styles.css": {
+      "sha256": "ffb071c44b8c05e372645ee20234626a97747cd4dc8b824b5b7a6a69ea4e9c34",
+      "size_bytes": 8563
+    },
+    "admin/src/territory/api.ts": {
+      "sha256": "ab8eb6ebbbc4d81ebcf110b9db297f08a870b23f63f79aba3099f08762b68797",
+      "size_bytes": 3787
+    },
+    "admin/src/territory/availability.tsx": {
+      "sha256": "742964e93b40727dcee33fa97dbc43880235aa95907225a31050528c23ec370f",
+      "size_bytes": 4610
+    },
+    "admin/src/territory/geography.tsx": {
+      "sha256": "d40a6d7cbabcf805097d386f48acc4c705fa2922acbf4f19c5ca58530eb39441",
+      "size_bytes": 17287
+    },
+    "admin/src/territory/grants.tsx": {
+      "sha256": "f17dc737cf99ddd7e476958dffd802b211c2f57d0b604fd20e84f2914265c35f",
+      "size_bytes": 19710
+    },
+    "admin/src/territory/permission-labels.ts": {
+      "sha256": "1924d1731bf0fbb6c8bda080e2794cfa7137e4bb1b7533b5e29e96b89627ff99",
+      "size_bytes": 2538
+    },
+    "admin/src/territory/territory.css": {
+      "sha256": "2b62d0a062c2925658705e1f30861c175f6d82b2abd4d6a1eb7ff2ff67b3c2ee",
+      "size_bytes": 3360
+    },
+    "admin/src/territory/territory.ts": {
+      "sha256": "1c953ec4c0cb6b4a26a8c6dd101cde03f78fe2c753e545cd62883ff88c9ba8cb",
+      "size_bytes": 108
+    },
+    "admin/src/territory/ui.tsx": {
+      "sha256": "753d34eb2d604bc7835c2f5161dbb38e19d0a684daa4c54ab6200593db765122",
+      "size_bytes": 3379
+    },
+    "admin/src/territory/validation.test.ts": {
+      "sha256": "702e6c8302ea36f29b492658e7cd1fa0d48596f6262a6d396ac3cce2c70feb76",
+      "size_bytes": 3785
+    },
+    "admin/src/territory/validation.ts": {
+      "sha256": "aa6fc80c52fc1f264d06d9a56ca920ecb67352e6771a4464264254e6f2e26b52",
+      "size_bytes": 7464
+    },
+    "admin/src/users/decision.test.ts": {
+      "sha256": "cc699418e0fbff2fe0c41f95027eae9498a6361143de7bbc628aac49e5b57562",
+      "size_bytes": 3004
+    },
+    "admin/src/users/decision.ts": {
+      "sha256": "67b7a7bd1f5c2c0c22bbb0194abd7690d643bf2fea098c17a6880232276241fd",
+      "size_bytes": 2551
+    },
+    "admin/src/users/verification-api.ts": {
+      "sha256": "ad5fea39f2f4a3373c9b8f43cb0da64e6cb40b49065f04c1d1462e40fdc3f818",
+      "size_bytes": 4283
+    },
+    "admin/src/users/verification-case.tsx": {
+      "sha256": "d6a7c09977535655c22d1f8383a8aefb8cb5aba11363a36be9130efc4576db6c",
+      "size_bytes": 21375
+    },
+    "admin/src/users/verification-decision.tsx": {
+      "sha256": "1ba8210c40e73354310206ce62d3919967a0c601104d0ae466455e1fe997e28e",
+      "size_bytes": 7482
+    },
+    "admin/src/users/verification-documents.tsx": {
+      "sha256": "fe2417207b87bfc7c5867ee968685d3cacbcb4c8c66aa188579916366812a73d",
+      "size_bytes": 8056
+    },
+    "admin/src/users/verification-history.tsx": {
+      "sha256": "f3f7f3c2405444d5255c4ac70016ae97a7fb4d418706a8c7d11ce3a0ac339f3f",
+      "size_bytes": 5767
+    },
+    "admin/src/users/verification-list.tsx": {
+      "sha256": "223336e222f80191ad2b6a587ccdbe2ceff60f782376f0418004326cbf3ebee7",
+      "size_bytes": 12557
+    },
+    "admin/src/users/verification-presentation.tsx": {
+      "sha256": "674babdf4471bb6cdfa62312a1bc6a244aade629f87ebc80c2473f20c9daf91a",
+      "size_bytes": 3538
+    },
+    "admin/src/users/verification.css": {
+      "sha256": "4f36934a03194b5d6b4c8f99747d0aa9da2fdba01f08085a8d69ef65feb1033b",
+      "size_bytes": 9911
+    },
+    "admin/src/users/verification.tsx": {
+      "sha256": "7f0e2dfcbf9f03898bcd6a0d241c9606540df0abf0c38e80bd52063b95712f89",
+      "size_bytes": 110
+    },
+    "admin/src/vite-env.d.ts": {
+      "sha256": "1ebeabbf9f8622ac4ea447a35efa79c67a530a462ae5537e970789b2122ca2b8",
+      "size_bytes": 54
+    },
+    "admin/tests/e2e/a1.spec.ts": {
+      "sha256": "757f4097173f938ee45011cf48a079b0ecae3c1f5ec799853a3003532ab90614",
+      "size_bytes": 18909
+    },
+    "admin/tests/e2e/a2-territory.spec.ts": {
+      "sha256": "0623ba6daa0fe666d051f5d77a629831e7b00fcdbc6c209a3d482138212b9d28",
+      "size_bytes": 11622
+    },
+    "admin/tests/e2e/a4-complaints.spec.ts": {
+      "sha256": "d739b17c50f39889f208890eaad5ce101d779918e465098a384ea7dc970b8f53",
+      "size_bytes": 14258
+    },
+    "admin/tests/e2e/a5-finance.spec.ts": {
+      "sha256": "08f6f27317c89368a5a3145f1f05040eb307c57e09d9239372c6084ed34a3c12",
+      "size_bytes": 8934
+    },
+    "admin/tests/e2e/a5-insurance.spec.ts": {
+      "sha256": "fc4144274031310e9b8868e70f333bae4aed5ce5f206a354956c57b8ca10696e",
+      "size_bytes": 12904
+    },
+    "admin/tests/e2e/billing.spec.ts": {
+      "sha256": "edf3d91eb473cadecdc9095dde4ea644cf0caae499b5c3ef9d08303fde24cbdf",
+      "size_bytes": 12210
+    },
+    "admin/tests/e2e/catalog.spec.ts": {
+      "sha256": "9c9811c4b592982c46e8679faf9ea2c906e4d786b2034d9c4adbc5c265dc1aa5",
+      "size_bytes": 13863
+    },
+    "admin/tests/e2e/control_backend.py": {
+      "sha256": "74fff7da575d6bcb0d380afe204c12e0d4984e816ee9a6baa49287c271bbea8f",
+      "size_bytes": 3362
+    },
+    "admin/tests/e2e/jobs.spec.ts": {
+      "sha256": "bba57d34f3690cc7df226a2af773a3df952e0c1e00271a768ff3c8c1c7c09959",
+      "size_bytes": 17627
+    },
+    "admin/tests/e2e/operations.spec.ts": {
+      "sha256": "03bf54d75c99766d0a532b133cb818e669d747d9790e1131828f255895b7d93e",
+      "size_bytes": 9150
+    },
+    "admin/tests/e2e/payments.spec.ts": {
+      "sha256": "72c2df11876fb868728d3c1f8c58e2ca5de3aef6c85ff36cb6efaba9f58ed15e",
+      "size_bytes": 10235
+    },
+    "admin/tests/e2e/safety.spec.ts": {
+      "sha256": "3cd3f3be4e2d6f785ada5ec9e5283b9562b78305dea884f76b9ddaaf1a55cc02",
+      "size_bytes": 9023
+    },
+    "admin/tests/e2e/stage9x-appointments.spec.ts": {
+      "sha256": "08c4321ad8dabb100b7e26f04ef72f497271794db167057bfb035d3f86e628f0",
+      "size_bytes": 9137
+    },
+    "admin/tests/e2e/stage9x-billing-history.spec.ts": {
+      "sha256": "f61d90fab01253e8206ddb97acbe323fa8cfb35ab7b6ecd174715707d056cc23",
+      "size_bytes": 4088
+    },
+    "admin/tests/e2e/stage9x-orders.spec.ts": {
+      "sha256": "8af695066ca942c47f3e9be2fe9815cceef5a6d0be5b35222293ea857c726a47",
+      "size_bytes": 9513
+    },
+    "admin/tests/e2e/stage9x-people.spec.ts": {
+      "sha256": "84f31c3ced213b8df62fd98db22d4d96ff7637b4ce6fd6d780cd9067643c817e",
+      "size_bytes": 6065
+    },
+    "admin/tests/e2e/support.ts": {
+      "sha256": "f708d30db5f80c6d447ecde18c2301d72e09976ff7822eaaa2eaa2ff36810be3",
+      "size_bytes": 6753
+    },
+    "admin/tests/integration/seed_a2_a4.py": {
+      "sha256": "14421f188cdf19d93cc9379834f5606a3428f07a4699fd8ab727bc88e57b12ff",
+      "size_bytes": 19277
+    },
+    "admin/tests/integration/seed_a5_a6.py": {
+      "sha256": "bb4be6ec0403ed9483bdf3d3cba5b9ccaf6aab1c5c4cf580f4c83f021f62d950",
+      "size_bytes": 10577
+    },
+    "admin/tests/integration/seed_a5_insurance.py": {
+      "sha256": "db2a5c9b6306846056d0b6e941e77cea30ee327bec08f57ab6ea7a2f7394a7b3",
+      "size_bytes": 13662
+    },
+    "admin/tests/integration/seed_backend.py": {
+      "sha256": "8d95ed74e244105e0df7418ecb16131a033eb7a5c396c6786669b5aa1562f13a",
+      "size_bytes": 11706
+    },
+    "admin/tests/integration/seed_stage9x.py": {
+      "sha256": "ddf4ba3403d91abc3a380233053a829de7af836a013da242851964b2bc975e18",
+      "size_bytes": 16910
+    },
+    "admin/tests/integration/seed_stage9x_appointments.py": {
+      "sha256": "623262a033e818d76f767d647d6a0e317b2ace87c4438aafbca60ac30dadfed3",
+      "size_bytes": 6469
+    },
+    "admin/tests/integration/smoke_a2_a4.py": {
+      "sha256": "b7592b722d0717e7d56c9b63503a61cde9715f52d8839ba5f3df1646c8d027fc",
+      "size_bytes": 24195
+    },
+    "admin/tests/integration/smoke_a5_a6.py": {
+      "sha256": "cb3c5ee36c705613e7dfad0e64e32d6ee1cfbfbe08b564da2b4ed171ab5030a7",
+      "size_bytes": 20143
+    },
+    "admin/tests/integration/smoke_http.py": {
+      "sha256": "aa3ad78be357aaa4d514203fe3b162b073a45eb41056bf863f7f5e8df25b1106",
+      "size_bytes": 9152
+    },
+    "admin/tests/integration/smoke_stage9x.py": {
+      "sha256": "57843824bc8d284870cb4a6444048c7f0778ea412c155af0dab6c272a4b347db",
+      "size_bytes": 20119
+    },
+    "admin/tests/setup.ts": {
+      "sha256": "e20f6c79ce7842f29f0dd93957e8230a5cbb3b5f6ee691fef96d4f393b964cb3",
+      "size_bytes": 146
+    },
+    "admin/tsconfig.json": {
+      "sha256": "8b545804a6f3b8f491883336dcd6d278b8cb08a9d99b3952a11213324c805491",
+      "size_bytes": 532
+    },
+    "admin/vite.config.ts": {
+      "sha256": "4b68ec3c0ff8f66558cfa4e50ad30e78454f86100e799fa5dcc1b12900c7d0d7",
+      "size_bytes": 2438
+    },
+    "backend/.dockerignore": {
+      "sha256": "e6fe6c7698a74482eed30e17c5dba25f8b521a0665a993408f84c48807eac541",
+      "size_bytes": 76
+    },
+    "backend/.python-version": {
+      "sha256": "f50159fad3f4319868eb38717b91d55843c41e9803014c8de05e116a6d0bcfdc",
+      "size_bytes": 8
+    },
+    "backend/hyzmat/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/access_control/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/access_control/access_reason.py": {
+      "sha256": "815ee61942585a089b13fad4e9ed71d9e7b1341f9a4d639c3c4a583efbd1d307",
+      "size_bytes": 1070
+    },
+    "backend/hyzmat/access_control/admin_access_views.py": {
+      "sha256": "4f51964892ae7e07d2bb2e2817d03d50764c2b9f408a0a79b8dda54974999c1e",
+      "size_bytes": 3779
+    },
+    "backend/hyzmat/access_control/admin_registry.py": {
+      "sha256": "7e737b6693dc1ccf5df852a973c18e588d7c59a3f4b96387f52b2e6a66d278a2",
+      "size_bytes": 11735
+    },
+    "backend/hyzmat/access_control/admin_scope.py": {
+      "sha256": "ac43cca3f2a3c3a3447c4182b1bdbc1d712ce483ae107add2558a937b2396f3f",
+      "size_bytes": 5228
+    },
+    "backend/hyzmat/access_control/apps.py": {
+      "sha256": "de48ae2c01f5966481e4009e7dfd0140848b24e5771215a127844e67a7cd6e4a",
+      "size_bytes": 174
+    },
+    "backend/hyzmat/access_control/authentication.py": {
+      "sha256": "e3fea4cad66135228bbf3170bcd4fce6173ed02456cd11894b66a21963089f84",
+      "size_bytes": 2488
+    },
+    "backend/hyzmat/access_control/authorization.py": {
+      "sha256": "0c61d3daa3c07738c2db57f71a62c4b19d75dfa7b302c1b37b42f560e8c7b4b5",
+      "size_bytes": 4707
+    },
+    "backend/hyzmat/access_control/credentials.py": {
+      "sha256": "39719e42376afc2bd618d173d5c50019ad1a6fe6c437dc59fd4d3be15e9b393c",
+      "size_bytes": 4039
+    },
+    "backend/hyzmat/access_control/grants.py": {
+      "sha256": "27e3590509d6f83ac7b637775e86f056e3fadfa13581296b71c52bd86664b088",
+      "size_bytes": 6410
+    },
+    "backend/hyzmat/access_control/management/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/access_control/management/commands/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/access_control/management/commands/configure_admin_access.py": {
+      "sha256": "8c6050aba9a17bac01ecefb0d5e78f7c9462b62e69a5b476f683b5a9b1398b99",
+      "size_bytes": 5601
+    },
+    "backend/hyzmat/access_control/migrations/0001_initial.py": {
+      "sha256": "f64921384904f07f0029681da0d7033e5a629e490c9a210cd2fb97001cae352e",
+      "size_bytes": 14143
+    },
+    "backend/hyzmat/access_control/migrations/0002_stage7_sanctions.py": {
+      "sha256": "8cd4f695ab558133600e2ba4a23040f8d21283de9502863954f87ea29e937341",
+      "size_bytes": 11881
+    },
+    "backend/hyzmat/access_control/migrations/0003_stage8_permissions.py": {
+      "sha256": "c3c4ccc54db01cd49d74c325570dd452e4533581b65d70bff648d2a13dc0c951",
+      "size_bytes": 4096
+    },
+    "backend/hyzmat/access_control/migrations/0004_manual_otp_permission.py": {
+      "sha256": "f886f59266452e7a1fa172743b012515cfd0fe9cfff8ee9607c421bae2c01670",
+      "size_bytes": 2990
+    },
+    "backend/hyzmat/access_control/migrations/0005_admin_api_permissions.py": {
+      "sha256": "1fad1e8189db9febd7a975f4579489e410b942a5c0e91b25007249192960c013",
+      "size_bytes": 5440
+    },
+    "backend/hyzmat/access_control/migrations/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/access_control/mobile_urls.py": {
+      "sha256": "1f846253f9f9211a92a08bc6ccbb05bbe3888c9bb6b842ca6e4e588dc9b0122f",
+      "size_bytes": 538
+    },
+    "backend/hyzmat/access_control/models.py": {
+      "sha256": "36471024c76933ff5aa838cd79d945ab4edd92cbad2accb79561169bd880f8a1",
+      "size_bytes": 14847
+    },
+    "backend/hyzmat/access_control/sanction_policy.py": {
+      "sha256": "226e49ffa6444df6861bd3a9febf112867f580535161ee9a63645f8e506b4ece",
+      "size_bytes": 2391
+    },
+    "backend/hyzmat/access_control/sanction_serializers.py": {
+      "sha256": "667894c2739398a955c9a9a62d67fff326cdc6a139dea446f2337a49386d3491",
+      "size_bytes": 4709
+    },
+    "backend/hyzmat/access_control/sanction_views.py": {
+      "sha256": "d4e994b75f549289e0a49fa2415a3e6cc444ed5a59140b5cf4812606b76f39fc",
+      "size_bytes": 9166
+    },
+    "backend/hyzmat/access_control/sanctions.py": {
+      "sha256": "d5dfc9b772abfa82a4146da4e857fe616b3ef7521bbd00f7e27f97ef49c45606",
+      "size_bytes": 18014
+    },
+    "backend/hyzmat/access_control/schema.py": {
+      "sha256": "da64556a2c466606e99f84b46b09f0bed29618ed510a6e0fc009190291ab9613",
+      "size_bytes": 555
+    },
+    "backend/hyzmat/access_control/serializers.py": {
+      "sha256": "a8a98ee1dde9654e64be8750800d9d0e77a77f71930b751d6c9e9c500de7f693",
+      "size_bytes": 3238
+    },
+    "backend/hyzmat/access_control/tests/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/access_control/tests/test_access.py": {
+      "sha256": "487b34c8b1c34012ab8444107979f245f097bfe83e73e1f88e8951fb0d441bc0",
+      "size_bytes": 4694
+    },
+    "backend/hyzmat/access_control/tests/test_admin.py": {
+      "sha256": "8b56ab9e4bbace03a424a944df54aa78cd422be1b4feba5ab295e39d0eccefd7",
+      "size_bytes": 11614
+    },
+    "backend/hyzmat/access_control/tests/test_admin_registry.py": {
+      "sha256": "66904437d05372c94cacde509532cec7b3fdfb761ccb68f04e68b4e75a8e4fed",
+      "size_bytes": 13711
+    },
+    "backend/hyzmat/access_control/tests/test_sanctions.py": {
+      "sha256": "a07f1484b69c6d6eca5c01921a80b19349397531562f322da03054e013b8b4b2",
+      "size_bytes": 15684
+    },
+    "backend/hyzmat/access_control/urls.py": {
+      "sha256": "a5c4cb314ed9c7e9f1929eb77af3cf5c7df2d09476371e41c0052f147c11c7cf",
+      "size_bytes": 2597
+    },
+    "backend/hyzmat/access_control/views.py": {
+      "sha256": "df76023c9a006250ee4ad2d1658f2c6a604efcc077ba0e99d9efea315d64f022",
+      "size_bytes": 10565
+    },
+    "backend/hyzmat/accounts/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/accounts/apps.py": {
+      "sha256": "6c91b6f3149a016e264a5f85922614004ed367674fa5292d1c8e4a81b4b94a13",
+      "size_bytes": 98
+    },
+    "backend/hyzmat/accounts/authentication.py": {
+      "sha256": "01ad998af70556d3e81f7aca0282f475435a2e476d8da3b0f5e0c5e4f5e1355e",
+      "size_bytes": 1929
+    },
+    "backend/hyzmat/accounts/management/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/accounts/management/commands/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/accounts/management/commands/retry_phone_change_notices.py": {
+      "sha256": "99a9f3b5ea4e20701b05e8a8baab15b8405e4d013c0eb01d704c420e08215781",
+      "size_bytes": 602
+    },
+    "backend/hyzmat/accounts/manual_otp.py": {
+      "sha256": "400214ce31d36877cf58952b876d30a8f998ed804f124036bb42653e2b4b0375",
+      "size_bytes": 5052
+    },
+    "backend/hyzmat/accounts/manual_urls.py": {
+      "sha256": "0753018f83e08ea5553f00ceea07a89248a8116cd64a88efc480ce57270bd81c",
+      "size_bytes": 253
+    },
+    "backend/hyzmat/accounts/manual_views.py": {
+      "sha256": "61d1519fc0684340e540ab192ecc79ad03dcf74d74fef621d85186df0f7e7045",
+      "size_bytes": 3072
+    },
+    "backend/hyzmat/accounts/migrations/0001_initial.py": {
+      "sha256": "d04cecfd25f1db435cebd322dc20c6a480bba09da5bba591dd4c3d766c187e94",
+      "size_bytes": 12824
+    },
+    "backend/hyzmat/accounts/migrations/0002_manual_otp_recipient.py": {
+      "sha256": "ba06586fc551c9174a0605601e956002d8079f6248cc64514475a5064a6211da",
+      "size_bytes": 3311
+    },
+    "backend/hyzmat/accounts/migrations/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/accounts/models.py": {
+      "sha256": "56ab87029785639294939fd22fa0cdc821ebc8b9379f44e9bbe36db43bb4a0fc",
+      "size_bytes": 9356
+    },
+    "backend/hyzmat/accounts/otp.py": {
+      "sha256": "7797c1f8fbf6fb48085acb6fe606ea7a91af9ed3948f202e523b44d043247617",
+      "size_bytes": 8704
+    },
+    "backend/hyzmat/accounts/phone_change.py": {
+      "sha256": "6d2f5e65b9a9b8099071a49ae70a1f578578f1cb946fdc97baddc2b5144ef555",
+      "size_bytes": 8901
+    },
+    "backend/hyzmat/accounts/phones.py": {
+      "sha256": "ded08ac50a7ca7ec269aceb6e9472955aa4101e079963c41abbfbe7985aa578a",
+      "size_bytes": 656
+    },
+    "backend/hyzmat/accounts/rate_limits.py": {
+      "sha256": "d4572ff876261bcac8fa8d2a4442c1e8f99c9df4d08bd931c2859274f14ada31",
+      "size_bytes": 2828
+    },
+    "backend/hyzmat/accounts/security.py": {
+      "sha256": "4a215ac07731726a24af8adbb4d0d0b845bf5b7b885f955e0fa54e064f89d7dd",
+      "size_bytes": 479
+    },
+    "backend/hyzmat/accounts/serializers.py": {
+      "sha256": "f0a51dcf78d9a9d5fb7d55a0d1aea8a1925ff9150358d8dfb67cd661c2849d19",
+      "size_bytes": 3525
+    },
+    "backend/hyzmat/accounts/sessions.py": {
+      "sha256": "cfed64a839022723a39db115e24f9940944cbec4a2cfa333ea83dd9ae3ee806b",
+      "size_bytes": 6083
+    },
+    "backend/hyzmat/accounts/tests/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/accounts/tests/test_manual_otp.py": {
+      "sha256": "308687f7f58063eb36fa3b31b814316f6ed4bdd75e7316e79dcea5ec95e29ec0",
+      "size_bytes": 11341
+    },
+    "backend/hyzmat/accounts/tests/test_mobile_auth.py": {
+      "sha256": "9c7e189ffd604be6e0762ad62752e0cadca9562a5626cf412b7fd7b5a4d78970",
+      "size_bytes": 15266
+    },
+    "backend/hyzmat/accounts/urls.py": {
+      "sha256": "1b3b46501072099998ebbac9e17321af2e5c6fc67ad67c001d07bdac756fc934",
+      "size_bytes": 1000
+    },
+    "backend/hyzmat/accounts/views.py": {
+      "sha256": "620fda3ba160541fdbbbb58592b7457291bb267352e37c9009b2be69f3fdf1b4",
+      "size_bytes": 9024
+    },
+    "backend/hyzmat/appointments/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/appointments/admin_serializers.py": {
+      "sha256": "f767aa14ea2e112be1d0c42150e545bcb3cfb58b6a91356abb3f67c05d9498a7",
+      "size_bytes": 7983
+    },
+    "backend/hyzmat/appointments/admin_urls.py": {
+      "sha256": "98797ea1eb2dacfdf89e47b46769799ad7d7621b106ffc823a3dee27c80bb9b1",
+      "size_bytes": 2063
+    },
+    "backend/hyzmat/appointments/admin_views.py": {
+      "sha256": "2fc9675f21c6305b1161e5561d0cfd834ab75c63d874a3dace9874d6d40ab8aa",
+      "size_bytes": 19623
+    },
+    "backend/hyzmat/appointments/apps.py": {
+      "sha256": "7929776d87a978ddf223bc1e6b1049df28d507bd3aac4d92a09e8920bfaaeeaf",
+      "size_bytes": 106
+    },
+    "backend/hyzmat/appointments/booking.py": {
+      "sha256": "3e88858441425c14dbab22ddbe00fcb5e803a4c29900885a2abfe27b33bb8a6b",
+      "size_bytes": 27284
+    },
+    "backend/hyzmat/appointments/booking_models.py": {
+      "sha256": "3b6e8a4cd4985e3773a25d09af462235d9a26c6725953c759b3ac4f32ea3ac88",
+      "size_bytes": 5903
+    },
+    "backend/hyzmat/appointments/calendar.py": {
+      "sha256": "1862df4fa4a53e00153507068c0ff31ce4ebcb8d857ee68aed8bdf1148b20a8b",
+      "size_bytes": 16316
+    },
+    "backend/hyzmat/appointments/calendar_models.py": {
+      "sha256": "44e17a5c92e7ac7913e61d2a96794c14bbb1e9e1a54f9c964f41ea2dc1e73f0a",
+      "size_bytes": 1630
+    },
+    "backend/hyzmat/appointments/calendar_urls.py": {
+      "sha256": "46cf1595533fa37099da4408c143682354a1ba2392cf84a60434c407da4c7f9b",
+      "size_bytes": 280
+    },
+    "backend/hyzmat/appointments/calendar_views.py": {
+      "sha256": "40e9d1387550231b49264d41dd6f40474698d542a83d36bdb5a722a859e56acf",
+      "size_bytes": 3601
+    },
+    "backend/hyzmat/appointments/management_urls.py": {
+      "sha256": "1042d227c47ea5fbf0729be90e96641f2bb93bfaba7b6d5bab46ad21b93a7a78",
+      "size_bytes": 1636
+    },
+    "backend/hyzmat/appointments/management_views.py": {
+      "sha256": "b7acab729c5c31289ce9d33dbbc49c57e5276b92ac03a4f376ce9a1fb3547e1b",
+      "size_bytes": 13216
+    },
+    "backend/hyzmat/appointments/migrations/0001_initial.py": {
+      "sha256": "9b803625d949d9300342628a5bf8fcd7666aef60eaad3147855beb1331d93d4a",
+      "size_bytes": 22138
+    },
+    "backend/hyzmat/appointments/migrations/0002_immutable_booking_revisions.py": {
+      "sha256": "975c4d55ca602619326a2376bb857e0e1c08e7ba7ffd98ae48a16791309a54d6",
+      "size_bytes": 1092
+    },
+    "backend/hyzmat/appointments/migrations/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/appointments/models.py": {
+      "sha256": "e44ac3312c2777496462f5a22b7c33477315f79343c9b1c06d009c3320a40330",
+      "size_bytes": 5585
+    },
+    "backend/hyzmat/appointments/resources.py": {
+      "sha256": "9fb04701e95a97b86f2af550f6ed76e750fe4e73facc9ce3356a22ff63774d11",
+      "size_bytes": 13632
+    },
+    "backend/hyzmat/appointments/serializers.py": {
+      "sha256": "ad04c4f6eedbb79f5fdec955feeafec4339234ff09116f838c72ea629ca571ad",
+      "size_bytes": 10470
+    },
+    "backend/hyzmat/appointments/tests/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/appointments/tests/test_api.py": {
+      "sha256": "a0ad65b9fc8e58d534b4bfc1a7d517f7ed459676a51df4f2072e6670a07c40b5",
+      "size_bytes": 13607
+    },
+    "backend/hyzmat/appointments/tests/test_booking.py": {
+      "sha256": "c7a523901aae364415902a6ea4e7e83c6bfe031b074f9b6461df23968f7f13d0",
+      "size_bytes": 27305
+    },
+    "backend/hyzmat/appointments/tests/test_calendar.py": {
+      "sha256": "08f0447ce7815cf6b1044d2fb775a47d74d517b9f9f5275523e8ded1386b29a1",
+      "size_bytes": 8878
+    },
+    "backend/hyzmat/appointments/tests/test_resources.py": {
+      "sha256": "a918edba66b02b0b7d3683a2c45fcdd5ae4c1abee334f78bc8460840cdc30375",
+      "size_bytes": 12087
+    },
+    "backend/hyzmat/appointments/urls.py": {
+      "sha256": "65faa65ba082618de8192752bd4b60b0e91edb16003b0d3263832c2d08e61dd3",
+      "size_bytes": 1950
+    },
+    "backend/hyzmat/appointments/views.py": {
+      "sha256": "103740c3bf736bce26f91fbfa650b696053c9fc9fca9911add20e3d4635249f6",
+      "size_bytes": 13172
+    },
+    "backend/hyzmat/asgi.py": {
+      "sha256": "87bb677d109332cf3af543426234b86d8f69f6c22ed78da8d80d66f90bc2f54d",
+      "size_bytes": 851
+    },
+    "backend/hyzmat/audit/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/audit/admin_views.py": {
+      "sha256": "6116228a5e7f10041b84d120ea8b4d726723317b7d682a8b0d45bba48041232c",
+      "size_bytes": 12662
+    },
+    "backend/hyzmat/audit/apps.py": {
+      "sha256": "0aa3acf570791a8b343afef2b94697a411a524b1e6f3a62ba84f800c375d57e1",
+      "size_bytes": 92
+    },
+    "backend/hyzmat/audit/migrations/0001_initial.py": {
+      "sha256": "e039a4308382d6e6dc1349fde1f398b17335990353ff90ae2569a02ad5d9a77a",
+      "size_bytes": 3081
+    },
+    "backend/hyzmat/audit/migrations/0002_scoped_activity_export.py": {
+      "sha256": "0504227f52cbe2c08c6c644d3ac9c14f264d53192ad3387a411e9daaafca1f7d",
+      "size_bytes": 2631
+    },
+    "backend/hyzmat/audit/migrations/0003_accesslog_purpose.py": {
+      "sha256": "5941bae3626aca5d612dd651b6571755b020a876afc0a66d1bb9180490c75e35",
+      "size_bytes": 336
+    },
+    "backend/hyzmat/audit/migrations/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/audit/models.py": {
+      "sha256": "1b03550d679264f5a0f13e357f28e41bd974c1c04baaa52274751a2ff4ca8b0d",
+      "size_bytes": 2657
+    },
+    "backend/hyzmat/audit/scopes.py": {
+      "sha256": "5699d89aab22482d59973d5214b7490af8ac58d058866b8878f97b4b5bd0e55b",
+      "size_bytes": 2225
+    },
+    "backend/hyzmat/audit/services.py": {
+      "sha256": "b2164eba359cf9e4080964f85bae0a65c9121963dcc2b44e3ab1cd579c0f8afb",
+      "size_bytes": 1470
+    },
+    "backend/hyzmat/billing/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/billing/admin_history.py": {
+      "sha256": "21ad20bac381b493a9eacaa45fbf46f8aa8e31f21c623e67d5ccbff05c0cda79",
+      "size_bytes": 16852
+    },
+    "backend/hyzmat/billing/commands.py": {
+      "sha256": "9b69716905d2558141e190ed82446de1d3c6b31a15015e4f8793387570085251",
+      "size_bytes": 1681
+    },
+    "backend/hyzmat/billing/entitlements.py": {
+      "sha256": "edfd20a64216fd353e21c62872901c16fa983a78510444d8c4ebef6e52464298",
+      "size_bytes": 9022
+    },
+    "backend/hyzmat/billing/migrations/0001_initial.py": {
+      "sha256": "52a991115f6aa36ddccdd4320bb4b40011b2969fc6eb8c5ec44365635fded7b3",
+      "size_bytes": 21101
+    },
+    "backend/hyzmat/billing/migrations/0002_backfill_and_immutability.py": {
+      "sha256": "be9b00afc6e57b1578c790b097e9b6039c7be99d64598ba257c9731fecf02668",
+      "size_bytes": 5577
+    },
+    "backend/hyzmat/billing/migrations/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/billing/models.py": {
+      "sha256": "bfe3404763077e5714af4b85436da40d7bfeb9e05a289741e2be0e3cc9b10da2",
+      "size_bytes": 9374
+    },
+    "backend/hyzmat/billing/policy.py": {
+      "sha256": "72721d94bfa8194adf7683c80b423f4fa446a070f329b66f50097b355c116524",
+      "size_bytes": 14485
+    },
+    "backend/hyzmat/billing/serializers.py": {
+      "sha256": "33ed8ef42dfbf9dfef577285f8c66fa9f7f34f683d5e8e973a8f9f00b0ab30e9",
+      "size_bytes": 8275
+    },
+    "backend/hyzmat/billing/tests/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/billing/tests/test_policy.py": {
+      "sha256": "6ec616d0109aaa4ca6192193541374e1c4dd73a02ea91d1f2b60eb32978dad72",
+      "size_bytes": 23545
+    },
+    "backend/hyzmat/billing/urls.py": {
+      "sha256": "2e146b2a7f560faf78cccfd57cd549015d0a86a75c3fb49176c22b7be2b7f297",
+      "size_bytes": 1938
+    },
+    "backend/hyzmat/billing/views.py": {
+      "sha256": "6c0b973e5c554a71814c6840f5d76bfa21ca3fba5edabb35798ce78869847ca4",
+      "size_bytes": 14804
+    },
+    "backend/hyzmat/calls/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/calls/consumers.py": {
+      "sha256": "be5ec07d119b6cebb28ef305a6229ccb756654c377b89dea2036d2a838272cc5",
+      "size_bytes": 4828
+    },
+    "backend/hyzmat/calls/migrations/0001_initial.py": {
+      "sha256": "d2724bca3418a6ea8fecc52231a007826e5fc4ef751149f5eb8e5de35231364c",
+      "size_bytes": 11063
+    },
+    "backend/hyzmat/calls/migrations/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/calls/models.py": {
+      "sha256": "31bd636ef117abf8e801f4fa423550e4717654b05ee3a59394779608c72abd92",
+      "size_bytes": 5491
+    },
+    "backend/hyzmat/calls/providers.py": {
+      "sha256": "fb28e99c9f7982d43cadc8ceb6b56bf542180fba1f3d1744edc32bc8fe07f37a",
+      "size_bytes": 3784
+    },
+    "backend/hyzmat/calls/serializers.py": {
+      "sha256": "eb6f105d7955d738717484c6a3f69011213924924567e4400972e0ccf5dcf5c0",
+      "size_bytes": 2162
+    },
+    "backend/hyzmat/calls/services.py": {
+      "sha256": "98f5c14631a6ab154c77d41564b639dd39eb382d131a96798b5cae125115c364",
+      "size_bytes": 16128
+    },
+    "backend/hyzmat/calls/signals.py": {
+      "sha256": "82d7cedc2e61e819b870124e64d9ebbefafe37dd424f6ea9298b7b50ec887a41",
+      "size_bytes": 7761
+    },
+    "backend/hyzmat/calls/tests/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/calls/tests/test_calls.py": {
+      "sha256": "5c2ffb15a6f4fd81c961727a1317689167709d30aa38959d8f87c383a0b912dd",
+      "size_bytes": 17951
+    },
+    "backend/hyzmat/calls/urls.py": {
+      "sha256": "f316655de60586afd1dff829ee50ab8f1a1f4817f1e8068b93bfc209a61dbc2e",
+      "size_bytes": 426
+    },
+    "backend/hyzmat/calls/views.py": {
+      "sha256": "4dbd882367c3453225c38f1260079a78e64fea7bec0354611a79f4fa44f06320",
+      "size_bytes": 5665
+    },
+    "backend/hyzmat/case_evidence/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/case_evidence/admin_urls.py": {
+      "sha256": "f63519b2eef023c9a9ea209c0990798018c52ecc64d1c4fdba5fd925a518d485",
+      "size_bytes": 622
+    },
+    "backend/hyzmat/case_evidence/migrations/0001_initial.py": {
+      "sha256": "c733ad6b7d28bf06b4a09622ee57f5fb0f268d712c334345083186b7b53a2e84",
+      "size_bytes": 8857
+    },
+    "backend/hyzmat/case_evidence/migrations/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/case_evidence/models.py": {
+      "sha256": "45c275ecaeebaf89be6e49d0535a1e87f31ccbe3855e153cd42eeafd530f306e",
+      "size_bytes": 6294
+    },
+    "backend/hyzmat/case_evidence/scanning.py": {
+      "sha256": "a9faf502f3909ca34aef54af5fb487b37aff955690262a269d1aaff8f878ffb8",
+      "size_bytes": 3037
+    },
+    "backend/hyzmat/case_evidence/serializers.py": {
+      "sha256": "6e5fcbf052333da68aaf91bd75f18fbfb6a14642cfd8b2db25ae770ff6133d6e",
+      "size_bytes": 3153
+    },
+    "backend/hyzmat/case_evidence/services.py": {
+      "sha256": "7207872cf04510b3c9bdbe4985269d2187aa154894d81f51c7b14f2d4e278bc6",
+      "size_bytes": 17209
+    },
+    "backend/hyzmat/case_evidence/tests/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/case_evidence/tests/test_evidence.py": {
+      "sha256": "9048eadb925251a7896c9512b8e6f43607a7382b6a76f8983988c699b177d187",
+      "size_bytes": 25101
+    },
+    "backend/hyzmat/case_evidence/tests/test_scanning.py": {
+      "sha256": "1d97a3df7bdc0495896861f01162e94e1ba5c896570bbe06167d1178dc8b01b6",
+      "size_bytes": 4647
+    },
+    "backend/hyzmat/case_evidence/urls.py": {
+      "sha256": "aaf026d7dd49c4f25e21a04641948f770bbb30c833373b0a1ec2448f2be52ce5",
+      "size_bytes": 759
+    },
+    "backend/hyzmat/case_evidence/views.py": {
+      "sha256": "d86783cce4c4741e9916d210036d4f223ed65447a1374e40cb9ed3dbf48a1490",
+      "size_bytes": 12622
+    },
+    "backend/hyzmat/cases/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/cases/migrations/0001_initial.py": {
+      "sha256": "42af2fb58df18f6f9ebca6afcea9a6e42218fea48ea4fc9a4b6680ee9e87fc58",
+      "size_bytes": 19835
+    },
+    "backend/hyzmat/cases/migrations/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/cases/models.py": {
+      "sha256": "d1957d0f7464dedd4264f3cab848ec3f79484b3ad27d8f6160b51aacdd92b689",
+      "size_bytes": 9936
+    },
+    "backend/hyzmat/cases/serializers.py": {
+      "sha256": "fbe5ec397251466d1b8429e0ed9fc25e32a0a037b97d6d30d677d02f2bb6e8b3",
+      "size_bytes": 15010
+    },
+    "backend/hyzmat/cases/services.py": {
+      "sha256": "4f6b1fb3d36960b924def721130b2acd9bbd99f71d7b5baec226611e9e58ee1f",
+      "size_bytes": 19632
+    },
+    "backend/hyzmat/cases/targets.py": {
+      "sha256": "c6f2f92c07383726009f68ec2a17cd63ae067d34d624f4f36b70252e44753ab9",
+      "size_bytes": 6440
+    },
+    "backend/hyzmat/cases/tests/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/cases/tests/test_cases.py": {
+      "sha256": "8b56c390bdfd7fccad870c0452a7181ca30d8270c89ad34245bbedb3c4d5648b",
+      "size_bytes": 23421
+    },
+    "backend/hyzmat/cases/urls.py": {
+      "sha256": "88d466ca95be0f3edf8c90f8ae8065b6048ff81ec492a032b117b3a3225df0f8",
+      "size_bytes": 2318
+    },
+    "backend/hyzmat/cases/views.py": {
+      "sha256": "1164b57ffdb1a0e364389bff63e5d266d187afb28dbca9072be80990849a8510",
+      "size_bytes": 19033
+    },
+    "backend/hyzmat/catalog/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/catalog/management/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/catalog/management/commands/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/catalog/management/commands/seed_dev_catalog.py": {
+      "sha256": "9a5d923b796fb5a0636d9bd37da40a0fa4deb7fc17e0e42ee93552955cbb3712",
+      "size_bytes": 5283
+    },
+    "backend/hyzmat/catalog/migrations/0001_initial.py": {
+      "sha256": "dea0b72bf61f77096d8a174f37b3e19733ed0edfc81b33970a33278e3c204da1",
+      "size_bytes": 17070
+    },
+    "backend/hyzmat/catalog/migrations/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/catalog/models.py": {
+      "sha256": "c7dd4f46a530a5d75bdf98ad1bf2e00c649909963ac4d5384c9e6477aba75c6b",
+      "size_bytes": 9051
+    },
+    "backend/hyzmat/catalog/serializers.py": {
+      "sha256": "a69284bd447a22fc16c434dd47c89f7d36805488003b3fc070f659bd0d7d7bae",
+      "size_bytes": 16013
+    },
+    "backend/hyzmat/catalog/services.py": {
+      "sha256": "dc77209db3a89a3a455997a3571214c2c4dd83bb678d6986da0a0b4ce8640ea6",
+      "size_bytes": 8378
+    },
+    "backend/hyzmat/catalog/tests/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/catalog/tests/test_catalog.py": {
+      "sha256": "182d3dcbcca5980e2cc04f521f21b3465a47d5b257a1451d577a40e0b2791e8c",
+      "size_bytes": 19707
+    },
+    "backend/hyzmat/catalog/urls.py": {
+      "sha256": "f53fc86c83e4b28b8977820b801e60631ec4dc8d4d0ccdd37d3f0cb61cb7b937",
+      "size_bytes": 1631
+    },
+    "backend/hyzmat/catalog/views.py": {
+      "sha256": "3e774b6885bbd377858bfab5c1c2e650e0ad2bde11aaffb448ac968d57e9990d",
+      "size_bytes": 26188
+    },
+    "backend/hyzmat/communications/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/communications/attachments.py": {
+      "sha256": "72525dcdb092760918f4e724b8a0f880f52b8f35dac99caa9f73aa31dc378125",
+      "size_bytes": 7846
+    },
+    "backend/hyzmat/communications/management/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/communications/management/commands/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/communications/management/commands/purge_expired_uploads.py": {
+      "sha256": "19913c222eea080bda824adecfb8a71f220d3c616ea8da8039b76f5ed5215e3a",
+      "size_bytes": 1184
+    },
+    "backend/hyzmat/communications/migrations/0001_initial.py": {
+      "sha256": "66db8d922e078bc722512e7084daead3465c383b6fcc19aeb34911951b721852",
+      "size_bytes": 8379
+    },
+    "backend/hyzmat/communications/migrations/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/communications/models.py": {
+      "sha256": "52098d95d2bd66bd5ed93dbd8c80ca9f7976d62807e391ff8ad8dc07741e8701",
+      "size_bytes": 4447
+    },
+    "backend/hyzmat/communications/serializers.py": {
+      "sha256": "b2b9981ed447e7a23c0dd99389dc329336c703fdba365f0f761e690691ff118b",
+      "size_bytes": 3513
+    },
+    "backend/hyzmat/communications/services.py": {
+      "sha256": "26a864dc6c4a7e76978836cc16453c1bbdd12e2f1732ac0767f5d8b8a5bc1d50",
+      "size_bytes": 6308
+    },
+    "backend/hyzmat/communications/tests/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/communications/tests/test_communications.py": {
+      "sha256": "385d715615cbf13c302c610ab6fd76468f7d2c005c46d100431c07a847e9d191",
+      "size_bytes": 14135
+    },
+    "backend/hyzmat/communications/urls.py": {
+      "sha256": "5410b6e45a61ee0e9129068129a2162b56f01b8d6be55e5f082e54c1ac404995",
+      "size_bytes": 810
+    },
+    "backend/hyzmat/communications/views.py": {
+      "sha256": "ced63f5b7b7ad89d37a69f5321b6f9d1e5cb2fa5d23dcd3e161bf3a5cfc61d7f",
+      "size_bytes": 8250
+    },
+    "backend/hyzmat/core/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/core/admin_operations.py": {
+      "sha256": "5db7b480ace4c2c7aaca23fabc30f26e7202a27e42c18b2ac3d9fcdb1c6a5259",
+      "size_bytes": 12213
+    },
+    "backend/hyzmat/core/admin_urls.py": {
+      "sha256": "95db9a01121ae83b92d6953eb756fe1569fae29ac89a13212c5c27d3e5e19605",
+      "size_bytes": 719
+    },
+    "backend/hyzmat/core/apps.py": {
+      "sha256": "612e49e7c5fae28838be0b533b349df7c6110f908363721a304ded50d2c92333",
+      "size_bytes": 90
+    },
+    "backend/hyzmat/core/capabilities.py": {
+      "sha256": "0392ec00c1c2c72b3e022c89c767d5e745a0e12a6026e3fda4962cf52c54b413",
+      "size_bytes": 6135
+    },
+    "backend/hyzmat/core/config_views.py": {
+      "sha256": "d014fbb9f3c878bce6239a6de608987738b43ec05c106e78c01d70f14983149d",
+      "size_bytes": 7211
+    },
+    "backend/hyzmat/core/errors.py": {
+      "sha256": "657c1e75b7f1b40171b16d33add399d079d45ffae7fb8eae060ad21a4354d363",
+      "size_bytes": 3502
+    },
+    "backend/hyzmat/core/health.py": {
+      "sha256": "7f91e2558e7e8462ee070f0484bdf900e98d5767e680f5f67bff371623614b35",
+      "size_bytes": 3947
+    },
+    "backend/hyzmat/core/management/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/core/management/commands/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/core/management/commands/check_private_storage.py": {
+      "sha256": "4cba9a958f4f221a6d346f3b8c51fe7d18c2f195292c24105ae3fc5c7ba423c5",
+      "size_bytes": 2036
+    },
+    "backend/hyzmat/core/management/commands/export_openapi.py": {
+      "sha256": "e32b398153b98a887266b021817062cfd9ae662f9178e79bb03a9c504a0ec4e9",
+      "size_bytes": 1106
+    },
+    "backend/hyzmat/core/management/commands/production_readiness.py": {
+      "sha256": "ec1fb12b16d8064f05f6f26b583e93903671fc67c1a9bfb991ce02886e4b631c",
+      "size_bytes": 4199
+    },
+    "backend/hyzmat/core/middleware.py": {
+      "sha256": "88aca9fccffb7f105d629aa74e82e2d8d14f7695d28856a172e77a4271c6e716",
+      "size_bytes": 1685
+    },
+    "backend/hyzmat/core/migrations/0001_database_extensions.py": {
+      "sha256": "480b1ec713e6229cc126f74577e28f80eead6b97c85e4f71b1b1dbbeeddffab7",
+      "size_bytes": 329
+    },
+    "backend/hyzmat/core/migrations/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/core/openapi.py": {
+      "sha256": "0fbe86ed9fe2d87928bb8ab509d8f6a99f20b226435290747da95d899931160b",
+      "size_bytes": 2140
+    },
+    "backend/hyzmat/core/telemetry.py": {
+      "sha256": "9238e860c418caf9a2ef3611135942f84bdf61cca3dbde122a3be29909cb5851",
+      "size_bytes": 1416
+    },
+    "backend/hyzmat/core/tests/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/core/tests/test_admin_operations.py": {
+      "sha256": "d728c92ddbbb8ca2e1f0f3e44104ba50020163968df81645ba3029c207c96899",
+      "size_bytes": 11909
+    },
+    "backend/hyzmat/core/tests/test_app_config.py": {
+      "sha256": "7e5ee00847f61401b41ba313ccf508b0b9b37b2f1fd345cde4057add74d93481",
+      "size_bytes": 4915
+    },
+    "backend/hyzmat/core/tests/test_event_contract.py": {
+      "sha256": "18847a5a9d386882d5545c4aa60b13a21c2a7cccd31290f7948b8377367e118e",
+      "size_bytes": 3614
+    },
+    "backend/hyzmat/core/tests/test_health.py": {
+      "sha256": "6cec5af1cdb5fb21d9af43867187f65633d5365207590660392a206842103986",
+      "size_bytes": 6027
+    },
+    "backend/hyzmat/core/tests/test_openapi.py": {
+      "sha256": "dc885cde203075be70dd74f07ab9d081b7b44645c72c0b42e5acde94888046e6",
+      "size_bytes": 2471
+    },
+    "backend/hyzmat/core/trusted_proxy.py": {
+      "sha256": "67468c33373468dcf75d81646368110100f81fd5224d13b683996e649e874ede",
+      "size_bytes": 1791
+    },
+    "backend/hyzmat/core/views.py": {
+      "sha256": "77d97a5eba8e2d094fac42663310f26959969ee967253a9898c2b6dde03b83b0",
+      "size_bytes": 3543
+    },
+    "backend/hyzmat/delivery/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/delivery/apps.py": {
+      "sha256": "5f6a736704be850edb606f67874da0e597c1447c0abcc00cdddec836b8d881af",
+      "size_bytes": 98
+    },
+    "backend/hyzmat/delivery/migrations/0001_initial.py": {
+      "sha256": "081bf7b679bc8fcd8c3c24a5fc261d85549e46392f2203f5a77032f985cc7aac",
+      "size_bytes": 38355
+    },
+    "backend/hyzmat/delivery/migrations/0002_immutable_delivery_terms.py": {
+      "sha256": "5af2aa386de40faaff4be85ad07d61117e55020be6e809e9d2c41c4efa106099",
+      "size_bytes": 4355
+    },
+    "backend/hyzmat/delivery/migrations/0003_immutable_delivery_policy.py": {
+      "sha256": "809087c1b904ee22fe96d6efbe1f7c1bd3ed9c180d8e60f467cf7434704d328b",
+      "size_bytes": 3089
+    },
+    "backend/hyzmat/delivery/migrations/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/delivery/models.py": {
+      "sha256": "382b12f645db3178a9f82d06266be58db7bdb781ec1159b62bba0ac28deb9f70",
+      "size_bytes": 11136
+    },
+    "backend/hyzmat/delivery/policy.py": {
+      "sha256": "540df71ff8b85ff454c76b15fff79269d606d84226fe31a024cd92eee91e5f1b",
+      "size_bytes": 7233
+    },
+    "backend/hyzmat/delivery/policy_models.py": {
+      "sha256": "5085c0afb24a95c76c8347fcfdec02ab4672789711fe01c722b6e78e34d3f177",
+      "size_bytes": 3940
+    },
+    "backend/hyzmat/delivery/policy_urls.py": {
+      "sha256": "49cc019f85bcc66811f212a9f95fe027ffdc55094ac1043fb871d5a3408c6ec9",
+      "size_bytes": 724
+    },
+    "backend/hyzmat/delivery/policy_views.py": {
+      "sha256": "1e35d591425d47bc49ba8ad2b79b2b27cfaf3b374832700f1d8a21745a4b717e",
+      "size_bytes": 9911
+    },
+    "backend/hyzmat/delivery/projections.py": {
+      "sha256": "4159d808f543b8173c888e92e298274a5e89bf21d91e4d5c6cd0189cb0c53831",
+      "size_bytes": 7218
+    },
+    "backend/hyzmat/delivery/proof_models.py": {
+      "sha256": "6ab14cfcae89608d9f037a71ca268e4dc693dbc38d93d83d99ad93878f1f27bb",
+      "size_bytes": 6767
+    },
+    "backend/hyzmat/delivery/proofs.py": {
+      "sha256": "99c46f7576265a78a0be0c2f6398bfd8cce44e921c469f4cff2ad5a60fb9fdef",
+      "size_bytes": 13877
+    },
+    "backend/hyzmat/delivery/serializers.py": {
+      "sha256": "28bf5ef40889843b6d3d6c8ffd2cdfe0bd986cd9ff410567a530dac36b8f0cd3",
+      "size_bytes": 18534
+    },
+    "backend/hyzmat/delivery/services.py": {
+      "sha256": "002be8d00ff088b6e914076cfd947414cf083d63a952a160f2860b030c92698d",
+      "size_bytes": 31276
+    },
+    "backend/hyzmat/delivery/tests/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/delivery/tests/fixtures.py": {
+      "sha256": "2a1c0b72e2f46ba01f1cb771500016106e26d029f6e0216564b5110ba04dc008",
+      "size_bytes": 5934
+    },
+    "backend/hyzmat/delivery/tests/test_api.py": {
+      "sha256": "425668dda09e5f715c9a68d4a3b09fc3d67d049b6f51a6c6a802251f2cccc994",
+      "size_bytes": 16721
+    },
+    "backend/hyzmat/delivery/tests/test_custody_races.py": {
+      "sha256": "70b0a281c8cfd522977521f5ca6bee3aed03752f4888f55f22014ad506ab1191",
+      "size_bytes": 4555
+    },
+    "backend/hyzmat/delivery/tests/test_lifecycle.py": {
+      "sha256": "54f6dbd5d49a8184412f38021b9e8d58a43923db6e1ce92346ef84499479e140",
+      "size_bytes": 10158
+    },
+    "backend/hyzmat/delivery/tests/test_policy.py": {
+      "sha256": "da49123a59d147c82cab38b3dfc46f6eb4e8387b9f28ad60cf1f81270bfbd0cb",
+      "size_bytes": 11461
+    },
+    "backend/hyzmat/delivery/tests/test_proofs.py": {
+      "sha256": "46c781505eb547399b978158b036f83010cb555f339347917c45d7f4a3d65a82",
+      "size_bytes": 13562
+    },
+    "backend/hyzmat/delivery/urls.py": {
+      "sha256": "5135262d5a406cf360e9da74ed15d2753012e9ca546d56f30e248319190e3345",
+      "size_bytes": 2254
+    },
+    "backend/hyzmat/delivery/views.py": {
+      "sha256": "35e0e56d29322ef6a44ac87a4f81414bf99ea4502d554a5f94ddacd286788cf3",
+      "size_bytes": 10315
+    },
+    "backend/hyzmat/executors/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/executors/admin_urls.py": {
+      "sha256": "0bcb89d85a5bc3a0ec0083d845c148dd8b4328a4ac9b1471ed44e11c8fe91d84",
+      "size_bytes": 1456
+    },
+    "backend/hyzmat/executors/apps.py": {
+      "sha256": "00cd6e88908681bf867fc8e518be15285290033af8c26ee6be2f8a729891ae37",
+      "size_bytes": 100
+    },
+    "backend/hyzmat/executors/documents.py": {
+      "sha256": "747b2c4f76de18cdbdffb73fa06a8f0f89fad0091abf6ffc24bd9bdd183ce1bf",
+      "size_bytes": 7174
+    },
+    "backend/hyzmat/executors/migrations/0001_initial.py": {
+      "sha256": "ade1deceaf479cfc79c85230be58bb7a5147db8b64c885d01938962e61c20357",
+      "size_bytes": 20262
+    },
+    "backend/hyzmat/executors/migrations/0002_vehicle_luggage_capacity_vehicle_passenger_capacity_and_more.py": {
+      "sha256": "b70f380220d60ebccdeae2b55e43f46f21d929699f5478f73427f96f8e36eaad",
+      "size_bytes": 1381
+    },
+    "backend/hyzmat/executors/migrations/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/executors/models.py": {
+      "sha256": "f374105064910941b1d2f69af28ae007dc1a065ad3ee5f262e222c9b05b2ace5",
+      "size_bytes": 10647
+    },
+    "backend/hyzmat/executors/serializers.py": {
+      "sha256": "429902f706c1e378d2494325f3f64eacd4fb64c5a0bd42c64ee491a3f03f78cf",
+      "size_bytes": 14408
+    },
+    "backend/hyzmat/executors/services.py": {
+      "sha256": "5bd0559395dfcc125f30d13c27d325ad8e5616bfe8a15f47ac8f945c3afd3fef",
+      "size_bytes": 25741
+    },
+    "backend/hyzmat/executors/tests/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/executors/tests/test_concurrency.py": {
+      "sha256": "8f426016897f7297a62170a5e0207720dc9579d4250b57e4ae78e9054e08146d",
+      "size_bytes": 2355
+    },
+    "backend/hyzmat/executors/tests/test_review_race.py": {
+      "sha256": "b3b218881a6def044448a297257aa37a661281fc88de9e0d8b21ce0347b4b466",
+      "size_bytes": 3842
+    },
+    "backend/hyzmat/executors/tests/test_verification.py": {
+      "sha256": "f4e57d9eda6e6c845bfb3c7168ed67421517866c741f1e2908b67b4b65bf9b67",
+      "size_bytes": 24094
+    },
+    "backend/hyzmat/executors/urls.py": {
+      "sha256": "5a2d3e738a702e2ce31b3914151e747d5d83bb747d880561794696580d5b40a4",
+      "size_bytes": 2146
+    },
+    "backend/hyzmat/executors/views.py": {
+      "sha256": "d34ce1f86c56134b47fe04abce79ddf0de138d7064fc761d079c2cb55bfd4060",
+      "size_bytes": 30527
+    },
+    "backend/hyzmat/geo/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/geo/api.py": {
+      "sha256": "aff94fa39f28d50b6392a1bcad050ce7af315a8377e059962971298117395597",
+      "size_bytes": 11528
+    },
+    "backend/hyzmat/geo/http.py": {
+      "sha256": "e2729dcef9e2cfdbfa029f671afd352e49e7fd28446ec3374dfde5a0155660dd",
+      "size_bytes": 4008
+    },
+    "backend/hyzmat/geo/management/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/geo/management/commands/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/geo/management/commands/check_geo.py": {
+      "sha256": "e17eb0d2274ad12feada857697ced447c9d58bb69d156d2bcf0dc49e6099fcc3",
+      "size_bytes": 3230
+    },
+    "backend/hyzmat/geo/management/commands/import_service_area.py": {
+      "sha256": "b0b5bc7dac461b1c4630e953147560961ee1d823e20969cf3e65941e8ed33ffe",
+      "size_bytes": 3312
+    },
+    "backend/hyzmat/geo/management/commands/seed_launch_cities.py": {
+      "sha256": "b2e8f5c06d8ff9d1ad90ab9566ef69a86e6be59e7177c1fbc7180686ac3d38b6",
+      "size_bytes": 1465
+    },
+    "backend/hyzmat/geo/migrations/0001_initial.py": {
+      "sha256": "81e0bdd6b15dc3f0bd2626eabe0ddeff2efd41fc14f46675b70e66d460ac9c62",
+      "size_bytes": 6755
+    },
+    "backend/hyzmat/geo/migrations/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/geo/models.py": {
+      "sha256": "14903b4c194e9edf6e55dab84954d65f35d1fe00cdc2e93aad0d83787ec7fe14",
+      "size_bytes": 3697
+    },
+    "backend/hyzmat/geo/openapi.json": {
+      "sha256": "5f9d0e617bfe9d952149b2aeed8452dd0c4df32c27a10e0b9bb68e8eed6f7659",
+      "size_bytes": 48571
+    },
+    "backend/hyzmat/geo/providers.py": {
+      "sha256": "37dab0654c56a822bc0ac2ee549cb6162207a0808bc068e492efbfcd7087dff6",
+      "size_bytes": 8287
+    },
+    "backend/hyzmat/geo/runtime.py": {
+      "sha256": "729d97ac1a61b375d419ddd60f5115bad1c59c250e156a4025d86667ebd26739",
+      "size_bytes": 3389
+    },
+    "backend/hyzmat/geo/serializers.py": {
+      "sha256": "4286895c25a1746ebc6ec451b6d8948e3bf17eba48c5da204c7918834feb3104",
+      "size_bytes": 10177
+    },
+    "backend/hyzmat/geo/services.py": {
+      "sha256": "f8ae119e1b1d8c35c265453ee8eeca4762a097f23880edca0588bc6e6eafdbc1",
+      "size_bytes": 445
+    },
+    "backend/hyzmat/geo/tests/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/geo/tests/test_routing_api.py": {
+      "sha256": "4f895f8c940b843e9295bafdd3a13a3cfcf4a0563787ba4a6f95d2c961d391af",
+      "size_bytes": 3677
+    },
+    "backend/hyzmat/geo/tests/test_territories.py": {
+      "sha256": "c341bee806db71de2891859a9943c7a7d1b8439e718a96079df12835b472d66b",
+      "size_bytes": 7501
+    },
+    "backend/hyzmat/geo/urls.py": {
+      "sha256": "064e90304b040700891ccadaa997fdb16fba10bf843747f9aee6848d0dbe131f",
+      "size_bytes": 1239
+    },
+    "backend/hyzmat/geo/views.py": {
+      "sha256": "695026343b3e63addd5691511a206e9b2965eff94ecb4e8be075f9f28cadf1c3",
+      "size_bytes": 12313
+    },
+    "backend/hyzmat/home_services/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/home_services/apps.py": {
+      "sha256": "fb2d5089304e2a0a3cc9a72edff05abb966081d8cf918ca4e1cc0f5dd1ab96fd",
+      "size_bytes": 107
+    },
+    "backend/hyzmat/home_services/migrations/0001_initial.py": {
+      "sha256": "d3e32e45828e695243bd06948d994fbf9484623a55ba50df7df1f18f1839ab17",
+      "size_bytes": 11104
+    },
+    "backend/hyzmat/home_services/migrations/0002_immutable_agreement_versions.py": {
+      "sha256": "7a8675833a9544064ea177f5356a78445d63145fd6ab2c907a450a1e5e0c8c5a",
+      "size_bytes": 3332
+    },
+    "backend/hyzmat/home_services/migrations/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/home_services/models.py": {
+      "sha256": "1674d3518ba63151fb818aab63ea6248cd46ba7f8f4fb10bb3862622f5dfb799",
+      "size_bytes": 6406
+    },
+    "backend/hyzmat/home_services/services.py": {
+      "sha256": "8370424f59ae188a67b76618d6705b7183fc96f1bc574b096cd6a0df66a2f4c4",
+      "size_bytes": 19564
+    },
+    "backend/hyzmat/home_services/tests/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/home_services/tests/test_terms.py": {
+      "sha256": "a8031e34d88f132d2cbd4d6f934a717f0093eeec22f917970ad2bb2bb24a17d7",
+      "size_bytes": 10961
+    },
+    "backend/hyzmat/insurance/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/insurance/admin_records.py": {
+      "sha256": "cbd3a9bf4375af0ff041cecefe25f4150b8acbd3c8c50d6a4fa6d361a0bbba51",
+      "size_bytes": 17092
+    },
+    "backend/hyzmat/insurance/migrations/0001_initial.py": {
+      "sha256": "26aa7f30b43b152087e2c54eb2c7d5784f04fd37f93dd17dd8832beb5022c024",
+      "size_bytes": 31172
+    },
+    "backend/hyzmat/insurance/migrations/0002_immutable_records.py": {
+      "sha256": "df1a86c24fe7cfdc18a6e556c414d97638ad4ab71f92cc8e7d44fc7cadecbc1a",
+      "size_bytes": 5051
+    },
+    "backend/hyzmat/insurance/migrations/0003_admin_history_provenance.py": {
+      "sha256": "950f09bf7681b4ffd251f38a1f805f16e6ae3b8ff0ef3096affd095b6ec86299",
+      "size_bytes": 637
+    },
+    "backend/hyzmat/insurance/migrations/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/insurance/models.py": {
+      "sha256": "354ee2a9ca7a7822dd2e0c70d2105e8d98a26b1c8b0171f7b6f84e3a5cc55bb2",
+      "size_bytes": 11939
+    },
+    "backend/hyzmat/insurance/providers.py": {
+      "sha256": "d4e3d9e40aec285487bd20a9f8f18d8563c93705e5a778062de2c20a37b9898d",
+      "size_bytes": 3382
+    },
+    "backend/hyzmat/insurance/serializers.py": {
+      "sha256": "bbd9869c6bca478cab68527420bfebabf797b9f83e57f7965a1395adb3e63401",
+      "size_bytes": 10576
+    },
+    "backend/hyzmat/insurance/services.py": {
+      "sha256": "d7893d5d7489acb451375dac6cc6a538b7d921e7edd195145309e59b15a99dcc",
+      "size_bytes": 30127
+    },
+    "backend/hyzmat/insurance/tests/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/insurance/tests/test_insurance.py": {
+      "sha256": "51ca960e6f936d297d658b721e43779bc9a5f89178d359f427b9e973e071237d",
+      "size_bytes": 25230
+    },
+    "backend/hyzmat/insurance/urls.py": {
+      "sha256": "609b67288b3e9495949f66831dbf870166583d47137c40c240aad8312f741f5d",
+      "size_bytes": 2033
+    },
+    "backend/hyzmat/insurance/views.py": {
+      "sha256": "388a6b6590d3177ae26ffbe3b0544831ad7bd9ec2354f2d0fa1c92505d30605e",
+      "size_bytes": 13473
+    },
+    "backend/hyzmat/integrations/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/integrations/http_json.py": {
+      "sha256": "622d3c912e86f17a24bef469ca7366ebb777b4f4cb8f6e11bdcac2c18c63c3b2",
+      "size_bytes": 3581
+    },
+    "backend/hyzmat/integrations/private_files.py": {
+      "sha256": "0675aa36a68aea085f6c465d7bc1f12518883cf8db61aafcf99c5a5dd4685424",
+      "size_bytes": 6595
+    },
+    "backend/hyzmat/integrations/secure_volume.py": {
+      "sha256": "409c8556359276bb5743c0045723db268d6824536d2d676bcdedb22b55fe857b",
+      "size_bytes": 922
+    },
+    "backend/hyzmat/integrations/sms.py": {
+      "sha256": "0b6bfe28d4e6e566bd340060cb4ec5fcc7005c014acdd7f97d19a6f3a699d2cb",
+      "size_bytes": 3443
+    },
+    "backend/hyzmat/jobs/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/jobs/admin_serializers.py": {
+      "sha256": "1a2de9a8c5d4fcb487eadcc0ab02ace3a2ceadb734c8b37353e56ebc717fc9a4",
+      "size_bytes": 10879
+    },
+    "backend/hyzmat/jobs/admin_urls.py": {
+      "sha256": "17b0847773d43ffcf05717e92ac2c4da63106a01c6fa8c7010d9f55c707f0d94",
+      "size_bytes": 2462
+    },
+    "backend/hyzmat/jobs/admin_views.py": {
+      "sha256": "096d253f50c177e51cdbcaae824e937944ea483bf3495c5ad43acf54aa9e22dd",
+      "size_bytes": 21319
+    },
+    "backend/hyzmat/jobs/application_models.py": {
+      "sha256": "7428995d3bd6ae2f59a1ac01fc7b0e0a01c0ba606a527bd56b5104010cdaa7f1",
+      "size_bytes": 3893
+    },
+    "backend/hyzmat/jobs/application_serializers.py": {
+      "sha256": "7a50f5b2e4bebd7c3ac189ef98ca81aadd0d0c9f7ba75d616425150c7bf0f4b4",
+      "size_bytes": 3213
+    },
+    "backend/hyzmat/jobs/application_urls.py": {
+      "sha256": "d52729f06fe51dd7c26ea52760249dda9fd925bd98003204adf4549e5283aaed",
+      "size_bytes": 1182
+    },
+    "backend/hyzmat/jobs/application_views.py": {
+      "sha256": "fcc02f53774ddde56adf8a5b19d8614fa35d96b487b9f167fcbbd94331ebf73d",
+      "size_bytes": 7047
+    },
+    "backend/hyzmat/jobs/applications.py": {
+      "sha256": "a194d3a02f75e4fb274886fb716509e98e3b8a3c65829f597d34de5237ff4967",
+      "size_bytes": 8888
+    },
+    "backend/hyzmat/jobs/chat.py": {
+      "sha256": "157b283bb21c635e14e3b9188f4d99d631f2272f12f05ab9b5609d4219c64e6f",
+      "size_bytes": 7159
+    },
+    "backend/hyzmat/jobs/chat_models.py": {
+      "sha256": "d9e8326cf043c74850f874316c9a20796eeb6a91bb61de100eeaec1a611d65dc",
+      "size_bytes": 2573
+    },
+    "backend/hyzmat/jobs/chat_serializers.py": {
+      "sha256": "d354701ccd229e7e2571b29c820bafba163e8b2d0583952ceb95e187d65413b1",
+      "size_bytes": 3424
+    },
+    "backend/hyzmat/jobs/chat_urls.py": {
+      "sha256": "53f668b3ece0dda33d716e021d8f3db67350a2ebd8171971070c51e19ab8f4a2",
+      "size_bytes": 651
+    },
+    "backend/hyzmat/jobs/chat_views.py": {
+      "sha256": "2250eb4b97f670ba9e1100f834c6feac932750db79b506eff8156145cfbd4b7d",
+      "size_bytes": 3383
+    },
+    "backend/hyzmat/jobs/command_models.py": {
+      "sha256": "68e83fde535b49e679902f23df02957ec875b7b0472be3e09ae0531468e8ce1c",
+      "size_bytes": 845
+    },
+    "backend/hyzmat/jobs/commands.py": {
+      "sha256": "5c84a0d5160f762a804a3e06eb28ba1297d0cec04df05854a7e8847b16821dae",
+      "size_bytes": 3061
+    },
+    "backend/hyzmat/jobs/http.py": {
+      "sha256": "03e080bbe2161b8ce0a43da3566248526a0f49b8631e814cdcdd509eda1be49c",
+      "size_bytes": 1388
+    },
+    "backend/hyzmat/jobs/migrations/0001_initial.py": {
+      "sha256": "baa01d4f1ab666bca10bfb4207ae50db8d0785d2af7c8e722e3ebed8cded7925",
+      "size_bytes": 45051
+    },
+    "backend/hyzmat/jobs/migrations/0002_immutable_applications.py": {
+      "sha256": "05b72d3e29795c346e79f2469110de92478fe8895f4de707b89092ab774e229f",
+      "size_bytes": 2548
+    },
+    "backend/hyzmat/jobs/migrations/0003_immutable_resumes.py": {
+      "sha256": "5d993303c6af807f49e8f10cf54152e0103e55742387cbd478ae4d891308ccbb",
+      "size_bytes": 2466
+    },
+    "backend/hyzmat/jobs/migrations/0004_immutable_vacancy_revisions.py": {
+      "sha256": "5dfac764f03886c1a66803e3e75425ca2b4b959bb18f5e65f9d255627da51b2e",
+      "size_bytes": 697
+    },
+    "backend/hyzmat/jobs/migrations/0005_immutable_moderation.py": {
+      "sha256": "59e62a01a558d3137a82c8aef89139db03c4ceff2035d9fa17991b272cdf3dfa",
+      "size_bytes": 1646
+    },
+    "backend/hyzmat/jobs/migrations/0006_vacancy_search_indexes.py": {
+      "sha256": "f31af508ee0117534bfe265cc2e3ec3fdd2bb6280ebbf1d660d5f098885e9f1a",
+      "size_bytes": 1186
+    },
+    "backend/hyzmat/jobs/migrations/0007_admin_vacancy_interventions.py": {
+      "sha256": "ed3237eb1cdb8e6dc7cd611c7085b021e772b90c655032cfcbe43f141d69d46b",
+      "size_bytes": 1869
+    },
+    "backend/hyzmat/jobs/migrations/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/jobs/models.py": {
+      "sha256": "3ade386e456c87be7fba328aa759a57cafdc5a1b682ce03038360bdd717af1c0",
+      "size_bytes": 1115
+    },
+    "backend/hyzmat/jobs/moderation.py": {
+      "sha256": "8aa6e8b7a2fe69f7ec39c89695fec036f592f4f83908121e99016d1d7be9ca69",
+      "size_bytes": 18950
+    },
+    "backend/hyzmat/jobs/moderation_models.py": {
+      "sha256": "9f0d7e9268bac1e7d2bdfe662812014ec9c9eab091b630478ca18e43ba9c0165",
+      "size_bytes": 6076
+    },
+    "backend/hyzmat/jobs/resume_models.py": {
+      "sha256": "612068fc4f350d5c53b3fae53a1aa4dbdf7319bd41b878923ee38174c4467966",
+      "size_bytes": 2747
+    },
+    "backend/hyzmat/jobs/resume_serializers.py": {
+      "sha256": "f65fa869b64a5ebaa523ae9aa93fb163ac8f398e315e215ad3077b63120519e2",
+      "size_bytes": 1678
+    },
+    "backend/hyzmat/jobs/resume_urls.py": {
+      "sha256": "14169595fbe4dfa40b662cd86ee92a4bbab6f7eecdc55da9f6c6238fb7dff0b6",
+      "size_bytes": 463
+    },
+    "backend/hyzmat/jobs/resume_views.py": {
+      "sha256": "624c192060cdc578d7124bea0e496cc5e69fe49f4c26fe31c64c152de5bf136f",
+      "size_bytes": 5126
+    },
+    "backend/hyzmat/jobs/resumes.py": {
+      "sha256": "041a616d67b5ca3a09a2db32eae0dcff6dd38ed000ef0f85a5248f32ab89bc6c",
+      "size_bytes": 7692
+    },
+    "backend/hyzmat/jobs/tests/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/jobs/tests/test_applications.py": {
+      "sha256": "9c81c611ee7d5d47c27801967ee40cedc56b7d93f5ebf4eed8f4ca96df0c6174",
+      "size_bytes": 16296
+    },
+    "backend/hyzmat/jobs/tests/test_chat.py": {
+      "sha256": "9b5d4138a65bebc8640f96b31aec13d5d4d1ebb1e522c701e6dd6043d054e8f6",
+      "size_bytes": 8210
+    },
+    "backend/hyzmat/jobs/tests/test_moderation.py": {
+      "sha256": "4a8d57304884c62e81c86ccca5eb2203963bf3e971472851295c60cd13c691e8",
+      "size_bytes": 24908
+    },
+    "backend/hyzmat/jobs/tests/test_resumes.py": {
+      "sha256": "e659a56072e54b63a2aa5a4eebe0ea01cd27b6b3597aebd2bcca709a8ff90c4d",
+      "size_bytes": 6716
+    },
+    "backend/hyzmat/jobs/tests/test_vacancies.py": {
+      "sha256": "4aa9157daa80eebb43fe42b8fbf6a12458235aa313e6353f21eb05bdf2135c5d",
+      "size_bytes": 14595
+    },
+    "backend/hyzmat/jobs/vacancies.py": {
+      "sha256": "8b647c936f0358ab87b016627f56b26d8c0bcdae3a86867b6ea1d0facbc5bebc",
+      "size_bytes": 15599
+    },
+    "backend/hyzmat/jobs/vacancy_models.py": {
+      "sha256": "16267d61776c6f2075e8ef79b690f7ae6aceb1207e50e24fc81df26841339f4d",
+      "size_bytes": 9006
+    },
+    "backend/hyzmat/jobs/vacancy_serializers.py": {
+      "sha256": "1f2c598205e0d66c4c14123b7b50f8184a717f717f61cdf6213b3fcf6c43876c",
+      "size_bytes": 8023
+    },
+    "backend/hyzmat/jobs/vacancy_urls.py": {
+      "sha256": "40edf4582a81050a8d3a4d99024c2ca9b185ff2bc831bc87c9cfa19dec937593",
+      "size_bytes": 1634
+    },
+    "backend/hyzmat/jobs/vacancy_views.py": {
+      "sha256": "de30482abe3e995583e3af27332355f014b26407016a7b75d01cab7688bdb067",
+      "size_bytes": 11695
+    },
+    "backend/hyzmat/notifications/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/notifications/consumers.py": {
+      "sha256": "a8075127cfd32d398b12764be4ada2d0e4d812e311dd19c419e27cac032ea689",
+      "size_bytes": 4209
+    },
+    "backend/hyzmat/notifications/events.py": {
+      "sha256": "75680a4a259f88ac10c464da1db3db9bccbea4884d9109d475b99fa0ae7c2d20",
+      "size_bytes": 5345
+    },
+    "backend/hyzmat/notifications/heartbeat.py": {
+      "sha256": "c410fb7b56cc0ba3c41cfc7c825e852c78c44a07edef195cb43e68f274f12547",
+      "size_bytes": 698
+    },
+    "backend/hyzmat/notifications/inbox.py": {
+      "sha256": "297b841bb48557c1f3eee4599302d2694a69f6637104a953a8856d6765de77f9",
+      "size_bytes": 5894
+    },
+    "backend/hyzmat/notifications/management/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/notifications/management/commands/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/notifications/management/commands/check_order_worker.py": {
+      "sha256": "794471b0c552bb485a8572dd7c9b3d422d866173bc003b1e2d04e6b6cc5200be",
+      "size_bytes": 644
+    },
+    "backend/hyzmat/notifications/management/commands/run_order_worker.py": {
+      "sha256": "0650c4304f51dd998376220076c952026e84f3ac132e767f88e9d18a44232b0e",
+      "size_bytes": 3574
+    },
+    "backend/hyzmat/notifications/migrations/0001_initial.py": {
+      "sha256": "01216c33453c1cdcc0b512f349a46f49b464ac3c7e25f83afae9ac145070a172",
+      "size_bytes": 4686
+    },
+    "backend/hyzmat/notifications/migrations/0002_alter_outboxevent_topic.py": {
+      "sha256": "0351d542c1f98d3e5fab8eded58d9684c0d0804f756291d6cee0a3033287647a",
+      "size_bytes": 943
+    },
+    "backend/hyzmat/notifications/migrations/0003_alter_outboxevent_topic.py": {
+      "sha256": "94fc7ff96f5a7aa8d9b85b2158d42e128c57a2d860fb892caa0c8a9198f4ece0",
+      "size_bytes": 1091
+    },
+    "backend/hyzmat/notifications/migrations/0004_alter_outboxevent_topic.py": {
+      "sha256": "5197d11ec33ae52596afe7b207e2148e7a0dc763dfd48cfa3cf58e297cfd035e",
+      "size_bytes": 1375
+    },
+    "backend/hyzmat/notifications/migrations/0005_job_event_scopes.py": {
+      "sha256": "13675d3f96b7a07190eed78751dcd9a6f8f93739f6261513e1f4ff33158acc43",
+      "size_bytes": 5172
+    },
+    "backend/hyzmat/notifications/migrations/0006_stage7_events_and_push.py": {
+      "sha256": "c7bd5ede0686409df1fa8c02964fbebd3f8f02fd26de3100b286b7bb29f872ac",
+      "size_bytes": 8784
+    },
+    "backend/hyzmat/notifications/migrations/0007_push_sms_fallback.py": {
+      "sha256": "212199579812d91159409f96f3e1469611810de13986a3145f1185ae7e3b05df",
+      "size_bytes": 1615
+    },
+    "backend/hyzmat/notifications/migrations/0008_stage8_event_scopes.py": {
+      "sha256": "be3340c3599a4ad8e042c801f37e2ffcf23d4a57a5326ca0b2970c236e467a49",
+      "size_bytes": 5505
+    },
+    "backend/hyzmat/notifications/migrations/0009_admin_history_provenance.py": {
+      "sha256": "5f05c59f27ee4da045244fba0cb7624d30aaddad08d3362acc229a85d45e2b68",
+      "size_bytes": 727
+    },
+    "backend/hyzmat/notifications/migrations/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/notifications/models.py": {
+      "sha256": "cc2a8af9c537b1c3ebdb70f3281195e6c82796fea0009a0f746b732ca9264dee",
+      "size_bytes": 8192
+    },
+    "backend/hyzmat/notifications/push.py": {
+      "sha256": "10061187906a97c563b59dd32a3386b035a0cae383896d849fcaf07494cdcf1c",
+      "size_bytes": 8710
+    },
+    "backend/hyzmat/notifications/tests/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/notifications/tests/test_appointments.py": {
+      "sha256": "b102346fd90f849634a17974de6f53a4d32f817053d94c9f0bb5fed321ba58fa",
+      "size_bytes": 8425
+    },
+    "backend/hyzmat/notifications/tests/test_events.py": {
+      "sha256": "a0eb24ad54e5baf55695f758483d3671e567f38019f4bdd393bd9a809c4267e6",
+      "size_bytes": 10122
+    },
+    "backend/hyzmat/notifications/tests/test_heartbeat.py": {
+      "sha256": "23446cb752e0f9d7f6bd1b1d125bc3ed1d3f47849e2de375ef2e263c2908442c",
+      "size_bytes": 668
+    },
+    "backend/hyzmat/notifications/tests/test_jobs.py": {
+      "sha256": "f17fa2637846ddcc639b435f26ffb70100e02d7560dd6688d0bf485630975d03",
+      "size_bytes": 6124
+    },
+    "backend/hyzmat/notifications/tests/test_push.py": {
+      "sha256": "f86af8c1756a8ff4cd0fa26ddd8b808815556683bdd3020395eb9441f266080b",
+      "size_bytes": 5153
+    },
+    "backend/hyzmat/notifications/urls.py": {
+      "sha256": "b7929c92019e9edc45270b2d82ddf6129231bd85126fb89080e2f4bfd9e3295a",
+      "size_bytes": 347
+    },
+    "backend/hyzmat/notifications/views.py": {
+      "sha256": "19d9fe1e21a6642bf096caddb21f1a5deec8c7707eda41c73b2f2d3f128f7d10",
+      "size_bytes": 4939
+    },
+    "backend/hyzmat/orders/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/orders/admin_serializers.py": {
+      "sha256": "a3c0ae9991012503855488f01827568c93b78172cc7a72ea71eae50cd9201350",
+      "size_bytes": 6415
+    },
+    "backend/hyzmat/orders/admin_urls.py": {
+      "sha256": "7c347e0d4436aec8c49c4291f030277b96bd972578ae3f5df5635832f56aa774",
+      "size_bytes": 1054
+    },
+    "backend/hyzmat/orders/admin_views.py": {
+      "sha256": "c754d1ba94b051afebfee79966182ad21eccc1d3e52c57a15e32fb1149c99ad4",
+      "size_bytes": 15245
+    },
+    "backend/hyzmat/orders/api_http.py": {
+      "sha256": "8d8a2a8cb2540b2da0030d777c8bebbb6620322db448f26157d75d461f9e3f44",
+      "size_bytes": 4199
+    },
+    "backend/hyzmat/orders/appointment_serializers.py": {
+      "sha256": "5166898f87cce67787d9ecfe0bddd3f9dfda4ae08cc65141200c3443b86481d2",
+      "size_bytes": 1489
+    },
+    "backend/hyzmat/orders/apps.py": {
+      "sha256": "77c4d9699ec5512b7ffa265a3403a3227acc1e728c19b51f8bf51d39ecfd267d",
+      "size_bytes": 94
+    },
+    "backend/hyzmat/orders/commands.py": {
+      "sha256": "e142ff80602fe981dd58ef12d3dd0bdeaa976290dc65172f98d86b7e5f37a2c5",
+      "size_bytes": 42118
+    },
+    "backend/hyzmat/orders/events.py": {
+      "sha256": "c2b94dcec6c468289a76d26846eb54455135e0c660c8834c387d57362efa7847",
+      "size_bytes": 2021
+    },
+    "backend/hyzmat/orders/matching.py": {
+      "sha256": "bb5c96edf2b31dc7777d7c1c911a7cd0505c3ccd53cd59c3aeea0a03a0e37c06",
+      "size_bytes": 12853
+    },
+    "backend/hyzmat/orders/migrations/0001_initial.py": {
+      "sha256": "70437928e3bc7e98d3a20b570c41230ed14bcc20cde1f2b0abdba5f8cf928d31",
+      "size_bytes": 21621
+    },
+    "backend/hyzmat/orders/migrations/0002_invitation_executor_service_order_dispatch_at_and_more.py": {
+      "sha256": "78f13f0b4b29490673ac2c794d5954a2668b0e2f17ae9d142be6f0602e558134",
+      "size_bytes": 3034
+    },
+    "backend/hyzmat/orders/migrations/0003_remedial_capacity.py": {
+      "sha256": "344020a9bf488e849546eb90045e39860ddc5f94b1ccbbef3958dc0acf0b86fa",
+      "size_bytes": 1633
+    },
+    "backend/hyzmat/orders/migrations/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/orders/models.py": {
+      "sha256": "66abed107275e250bd670dbd16a4c76f3d5adcf6fea242a07344efd436a91bc3",
+      "size_bytes": 12360
+    },
+    "backend/hyzmat/orders/queries.py": {
+      "sha256": "74e0b6ad7918d2449189944ffc14f82cef4665cf79ecf1ef0eccc33991ad2351",
+      "size_bytes": 19054
+    },
+    "backend/hyzmat/orders/serializers.py": {
+      "sha256": "c36ee3910151ee689269fa1d7b4a5098afe7843bb2234fbd9506f81d7421a293",
+      "size_bytes": 30227
+    },
+    "backend/hyzmat/orders/tests/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/orders/tests/test_admin.py": {
+      "sha256": "5eafcee1d37cf263cb42deb01c4aff2c2151589782e82f9a23dc3997068e4a9a",
+      "size_bytes": 15802
+    },
+    "backend/hyzmat/orders/tests/test_api.py": {
+      "sha256": "c18bb9251f6d14adb62b0b5382c4337fac6ba8096e1b90cfa590832ebdc40123",
+      "size_bytes": 16459
+    },
+    "backend/hyzmat/orders/tests/test_commands.py": {
+      "sha256": "894d211ea3c51fbee8102e2548134fed9b68990277be1306c75fe1146d9598e4",
+      "size_bytes": 32406
+    },
+    "backend/hyzmat/orders/tests/test_taxi_api.py": {
+      "sha256": "4a4467f4dd80f64c7276186de9e49aeee2e2e6857386ed4530afbe8211b18c8a",
+      "size_bytes": 24447
+    },
+    "backend/hyzmat/orders/urls.py": {
+      "sha256": "b620b841589ecc8a5ca558e5de630bd536d5d24ffa05b608ccedd3badeb43324",
+      "size_bytes": 2225
+    },
+    "backend/hyzmat/orders/views.py": {
+      "sha256": "d8f91e97acdd8523f441b3c0c74836878364e7cc97f97283873df64071dedb62",
+      "size_bytes": 20119
+    },
+    "backend/hyzmat/partner_rewards/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/partner_rewards/commands.py": {
+      "sha256": "634235b2ccc37dc7d69f9bdddbf34bb8bc305c5b7d175195c9a8bc4cb1524548",
+      "size_bytes": 1606
+    },
+    "backend/hyzmat/partner_rewards/migrations/0001_initial.py": {
+      "sha256": "b5bdafaace432a073d6c4d50e2b768e3a59d7006ab375cb6430f1edd04209342",
+      "size_bytes": 16816
+    },
+    "backend/hyzmat/partner_rewards/migrations/0002_immutable_ledger.py": {
+      "sha256": "28f6b3c697b939c24e703ff75d42249614b251d5d4cadbcac2e189e96dac1361",
+      "size_bytes": 3740
+    },
+    "backend/hyzmat/partner_rewards/migrations/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/partner_rewards/models.py": {
+      "sha256": "6d67b6bd988e64c695227a744bf708a7aad8ae41669958beca9217b85762e556",
+      "size_bytes": 8194
+    },
+    "backend/hyzmat/partner_rewards/reports.py": {
+      "sha256": "520e82edec43eb55b7301588a43baebeaeffaebd6a27f5def2e61a9675931a07",
+      "size_bytes": 6969
+    },
+    "backend/hyzmat/partner_rewards/serializers.py": {
+      "sha256": "7fe5540ffcd231af7181c063fd4582405e1ba42ba087b3ca4e0253ad2ca998b6",
+      "size_bytes": 10362
+    },
+    "backend/hyzmat/partner_rewards/services.py": {
+      "sha256": "9962ab58990579e9a0b1391208d46676cb9ed1bbb6d704e711ec5cc279a65bb3",
+      "size_bytes": 18214
+    },
+    "backend/hyzmat/partner_rewards/tests/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/partner_rewards/tests/test_rewards.py": {
+      "sha256": "40e3cf07fb9e9ef019c07c78705f8031147d69f3e8058b1ea54c8311ef33918d",
+      "size_bytes": 17592
+    },
+    "backend/hyzmat/partner_rewards/urls.py": {
+      "sha256": "d6edceaca66ffb4eca4a47603704d6a967626d284dfe777a27ba9a0c0034ef15",
+      "size_bytes": 1258
+    },
+    "backend/hyzmat/partner_rewards/views.py": {
+      "sha256": "5e028713be5f8f75a03750126a25fc5b811a30ad8242bc07bdb56b20daa6d34b",
+      "size_bytes": 10052
+    },
+    "backend/hyzmat/payments/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/payments/admin_records.py": {
+      "sha256": "69d7ee705b5d3d414fa0da7576d862c9c4485910767b01e14f02f4c300022b86",
+      "size_bytes": 7961
+    },
+    "backend/hyzmat/payments/card_urls.py": {
+      "sha256": "4c23f6d7c48323c311780df66901036dc7f1091d79c6bc2104c5433b49ff33ca",
+      "size_bytes": 305
+    },
+    "backend/hyzmat/payments/card_views.py": {
+      "sha256": "e02b44a3f7b42abd477e43fb9b34e5c93a0efc2ab901d1eba2d314fe1b384c40",
+      "size_bytes": 6327
+    },
+    "backend/hyzmat/payments/cards.py": {
+      "sha256": "4521d6192f7c7a135950322f4097e79e29c83b4624b2dd59598f517ff20fa765",
+      "size_bytes": 3004
+    },
+    "backend/hyzmat/payments/migrations/0001_initial.py": {
+      "sha256": "47f43e51934fe7c6acb2d311839bcc59932fa1d510ded375742cfddf83d21ea4",
+      "size_bytes": 12432
+    },
+    "backend/hyzmat/payments/migrations/0002_immutable_ledger.py": {
+      "sha256": "10f063eb937c6ee58e73d28502cc527f20f4850ebb53026e8a61e5979785b3f0",
+      "size_bytes": 2521
+    },
+    "backend/hyzmat/payments/migrations/0003_saved_card_descriptors.py": {
+      "sha256": "95bf24019dda4d30fedc3b2487ccd7b18bac79f14fa7ec25f2d9e1aa98d1ee52",
+      "size_bytes": 3336
+    },
+    "backend/hyzmat/payments/migrations/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/payments/models.py": {
+      "sha256": "28dac9f51fa082eb836e2e0c8add0e022ee17c3be3bea62ce1c9a0d7f43d20dc",
+      "size_bytes": 9174
+    },
+    "backend/hyzmat/payments/providers.py": {
+      "sha256": "a4660ab3b521e120ef3441e703d7ea065e999d02539ab0179cad8f0addc20d01",
+      "size_bytes": 2433
+    },
+    "backend/hyzmat/payments/serializers.py": {
+      "sha256": "37fd6817f971644d2938af1c29cb00afa95e6a0ccae9ce6ef9a811601c8c28bc",
+      "size_bytes": 6722
+    },
+    "backend/hyzmat/payments/services.py": {
+      "sha256": "3da98b78957f86c8747d1fe31617016da8b9f2f09fb50e367687ece52217e199",
+      "size_bytes": 12326
+    },
+    "backend/hyzmat/payments/tests/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/payments/tests/test_payments.py": {
+      "sha256": "ca177a38d915f7ac9469ed308769e13bfe3cf678f0bd38ea638ba550200bf751",
+      "size_bytes": 18247
+    },
+    "backend/hyzmat/payments/tests/test_saved_cards.py": {
+      "sha256": "10942eeeba2fb704f0d91544f4d42c4edd7466839650a737560b4b8c5c49bcba",
+      "size_bytes": 7878
+    },
+    "backend/hyzmat/payments/urls.py": {
+      "sha256": "01be3bfa0b640f075a22c85e56d4abb86f25677bea0e6733828deb59fe170362",
+      "size_bytes": 2023
+    },
+    "backend/hyzmat/payments/views.py": {
+      "sha256": "f19a5a0d2909c4d4a52dd54b8cd4da182e9ace2389cfc59f4fee27b73fd1cbd7",
+      "size_bytes": 10907
+    },
+    "backend/hyzmat/production_settings.py": {
+      "sha256": "b88cd2adf4e23b39c15439647d0b7fc79414b4b3253e4398f1401d3821b237fa",
+      "size_bytes": 5857
+    },
+    "backend/hyzmat/reputation/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/reputation/commands.py": {
+      "sha256": "156a56a99addcc4368fd576fe0fefabff405f7e66f51b711fc1bf0fdf2aa1af9",
+      "size_bytes": 2473
+    },
+    "backend/hyzmat/reputation/migrations/0001_initial.py": {
+      "sha256": "c15aa1a8b98785b69742601f54a70f28b8a4279c12865d312e32b08b72f13ec6",
+      "size_bytes": 11649
+    },
+    "backend/hyzmat/reputation/migrations/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/reputation/models.py": {
+      "sha256": "b04adddc9023d3b66be7f062ba77fade20c9b6b067ce4badebf6bf26b66b308b",
+      "size_bytes": 6323
+    },
+    "backend/hyzmat/reputation/remedial.py": {
+      "sha256": "900fd48b21032140d632ebd679ea4a5a5a7d13bf3f8674de7d8c020bbe7c4b0c",
+      "size_bytes": 9393
+    },
+    "backend/hyzmat/reputation/reviews.py": {
+      "sha256": "ef136602478f4ecb7ff3d5aae022bc80f650990c7571d0faa4f257d0cd0475de",
+      "size_bytes": 5671
+    },
+    "backend/hyzmat/reputation/serializers.py": {
+      "sha256": "500d549a299b01fa66ecbc6bded5017fc342ab5f377bf019d96d49a8f9f3cfab",
+      "size_bytes": 5472
+    },
+    "backend/hyzmat/reputation/tests/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/reputation/tests/test_api.py": {
+      "sha256": "bc50714ca3e2eb8e13855e3eafa3c0251e73f9b0709ba0790c0801f5488e9e6e",
+      "size_bytes": 18097
+    },
+    "backend/hyzmat/reputation/urls.py": {
+      "sha256": "5132bdbfd1245a7e37f23ee8c91d6389cf3c3732fca4a119915e28d8c6c22ecf",
+      "size_bytes": 671
+    },
+    "backend/hyzmat/reputation/views.py": {
+      "sha256": "6ac206121b99cc81f42a8effb31099061434006c345187ec7f27283da83e2ae1",
+      "size_bytes": 8382
+    },
+    "backend/hyzmat/settings.py": {
+      "sha256": "c7d70783ce0910ecac681aa27c55704405822490eae6ff047f1c58f599f1e692",
+      "size_bytes": 23287
+    },
+    "backend/hyzmat/taxi/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/taxi/apps.py": {
+      "sha256": "fa4993dff3abe657b27f023e08d2ca13415c3b9d88c0a667675e20c5cf2251ff",
+      "size_bytes": 90
+    },
+    "backend/hyzmat/taxi/checkout-openapi.json": {
+      "sha256": "8f138abc08e205e4a07e61654dd5c1e14f6939816c465dbfdf02ae7f48a18b5d",
+      "size_bytes": 43440
+    },
+    "backend/hyzmat/taxi/checkout_api.py": {
+      "sha256": "6a8f0544aeae67a9e6898d5809bba34dac583f3dfce936bdfbb5a103059fb7da",
+      "size_bytes": 7501
+    },
+    "backend/hyzmat/taxi/checkout_urls.py": {
+      "sha256": "fcf3a48c9262640cd00fb1206d2eb202bd0ddf81d24b557faca9865114ebea22",
+      "size_bytes": 747
+    },
+    "backend/hyzmat/taxi/migrations/0001_initial.py": {
+      "sha256": "0df3ffd7a487ad4f62b66c2be8c8f2b9a3b85c942eacc6f72dc92251fa114842",
+      "size_bytes": 12488
+    },
+    "backend/hyzmat/taxi/migrations/0002_immutable_trip_terms.py": {
+      "sha256": "f188f35ca29eb568cdb5fc39a055a4ea0d1194551899c28414ce433590c65f21",
+      "size_bytes": 5151
+    },
+    "backend/hyzmat/taxi/migrations/0003_pricing_quotes.py": {
+      "sha256": "0bd5ec2abb35d6e87cb14874ed4113b55bf53ab4af5b82f2cf2d9d7ccf846498",
+      "size_bytes": 4161
+    },
+    "backend/hyzmat/taxi/migrations/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/taxi/models.py": {
+      "sha256": "c14b94def4329a3d1609892745df841b71347cf821549c3b0a08dd96fbdce18a",
+      "size_bytes": 8250
+    },
+    "backend/hyzmat/taxi/offers.py": {
+      "sha256": "0ac005bb6fc4928abe561dd889dc08e2983b724ead0552fbf12362a855e3ceaa",
+      "size_bytes": 8627
+    },
+    "backend/hyzmat/taxi/pricing.py": {
+      "sha256": "f3370abbccb749df638ff26b0cf98dacbd7cf2420f9274b2d352337e69d4ee7b",
+      "size_bytes": 12137
+    },
+    "backend/hyzmat/taxi/pricing_math.py": {
+      "sha256": "e05d32c4969a7c583d53b1a231f238b568fe4cea2b3719cdc5265573e44e06a7",
+      "size_bytes": 6270
+    },
+    "backend/hyzmat/taxi/pricing_models.py": {
+      "sha256": "7c2bcca9ccc1ad90e82b3e8b96a3e53741f3701e4f3781d78be3e3c6163978e2",
+      "size_bytes": 2258
+    },
+    "backend/hyzmat/taxi/services.py": {
+      "sha256": "3d791ab938334253c7492ecfcba0e4a45ed8cdc865e0f22fa272a96f755f4e96",
+      "size_bytes": 19121
+    },
+    "backend/hyzmat/taxi/tests/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/taxi/tests/test_checkout.py": {
+      "sha256": "f5821f5af83ecc1e6477dfd19fea00b8805354705d75f513bfd92ea86a06c778",
+      "size_bytes": 11284
+    },
+    "backend/hyzmat/taxi/tests/test_taxi.py": {
+      "sha256": "851ccc4e5899e6c29a81d938c1db7167decc39c8cef5110d78094e0d0a5c629c",
+      "size_bytes": 20779
+    },
+    "backend/hyzmat/taxi_tracking/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/taxi_tracking/migrations/0001_initial.py": {
+      "sha256": "20ced3a7833201a56ff9fe2cbf5ad1b6acf9b3f305f16ee850779af763a0deb6",
+      "size_bytes": 4294
+    },
+    "backend/hyzmat/taxi_tracking/migrations/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/taxi_tracking/models.py": {
+      "sha256": "3d41180fbb6d45a751f8c2ea92823b8e8e2e3ff704f05b88b6ed277dd4ba81ed",
+      "size_bytes": 2271
+    },
+    "backend/hyzmat/taxi_tracking/services.py": {
+      "sha256": "62e7ee5a2d9f687a41375af3ffa7203ecd51ca1e01e59817d65c5b581ab0ae05",
+      "size_bytes": 14277
+    },
+    "backend/hyzmat/taxi_tracking/tests/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "backend/hyzmat/taxi_tracking/tests/test_tracking.py": {
+      "sha256": "035f31387ebaaf65b3b9c7d3b3ddf0ce55c865af89dadd19a0c316625f77eac9",
+      "size_bytes": 20363
+    },
+    "backend/hyzmat/taxi_tracking/urls.py": {
+      "sha256": "09eaa6de533819258ee1925ef19cbf360449ddfe8a486cb8b523943019e361ea",
+      "size_bytes": 451
+    },
+    "backend/hyzmat/taxi_tracking/views.py": {
+      "sha256": "bc84ee790bf4051db2767c3204b7d8e6c90723d0d39be6b0e354c68efdb58f76",
+      "size_bytes": 4506
+    },
+    "backend/hyzmat/urls.py": {
+      "sha256": "1ee718cc583e572dbeadf8105ad3a8fc42cb73b5c839e2b438f57327ad7446b3",
+      "size_bytes": 3222
+    },
+    "backend/manage.py": {
+      "sha256": "06bc690322ba250f9e73352dcc6840d43c71417951ba9e996a04139dd8dc64ab",
+      "size_bytes": 245
+    },
+    "backend/pyproject.toml": {
+      "sha256": "abc14b1064eec7abc43ca34423cc5ecae94126cc3721f3f61656bf980fe8f195",
+      "size_bytes": 771
+    },
+    "backend/uv.lock": {
+      "sha256": "59277264461e309b358212f70d8565af967c6be1b5c6bf85b2f62b993a0483c1",
+      "size_bytes": 53714
+    },
+    "checks/admin_api/contract_diff.py": {
+      "sha256": "b2a77f64aa33da46b209f7bd877d659aa6dda4bfcd3551be015ae14c2bd2d9bb",
+      "size_bytes": 3037
+    },
+    "checks/production/test_checkout_client.cjs": {
+      "sha256": "9bc08569678eafe107c11d37e1bd0b086f24111fc6120a54537e09c5679fbd4a",
+      "size_bytes": 5004
+    },
+    "checks/production/test_geo_adapters.py": {
+      "sha256": "f5ee7ca66373dd3a5ead158d14866a56cc9dc6abd27a0416896a03facba39dcb",
+      "size_bytes": 13750
+    },
+    "checks/production/test_geo_model.cjs": {
+      "sha256": "0790950455901f57a21834a107e5c507e510794448d8aaebec510144681a94fc",
+      "size_bytes": 2684
+    },
+    "checks/production/test_mbtiles_merge.py": {
+      "sha256": "d1d3147527e26fee19fb99aeeba5be859ba5dc0b26da46ba183c784cbb953c67",
+      "size_bytes": 1996
+    },
+    "checks/production/test_release_gate.py": {
+      "sha256": "8a79ad69af8e1f60e1bdeba561a8caf21ef7c4ac0960c2035272d45dffd619e4",
+      "size_bytes": 2564
+    },
+    "checks/production/test_secure_volume.py": {
+      "sha256": "a2a05d2cfd54e50e73b628c4337b7ab01eb73fb223c432cd6bdd14588343577d",
+      "size_bytes": 2499
+    },
+    "checks/production/test_taxi_pricing.py": {
+      "sha256": "c6b15fcd6f20cd82d27b4438decedb02d4f0ca6a8cde4564733975f9cbb1958a",
+      "size_bytes": 6777
+    },
+    "checks/production/test_tiles.py": {
+      "sha256": "58004b0e575f94ac6cadd63c44e1e3e71d181bd58b40e76b51e6b3bf16096f78",
+      "size_bytes": 3776
+    },
+    "checks/production/transpile_ts.cjs": {
+      "sha256": "99a2463cae81700e0c031ef0a6f02739f385e5223ce121d7526c54e428576c34",
+      "size_bytes": 1110
+    },
+    "checks/production/validate_offline.sh": {
+      "sha256": "7ceff4cba108744fa3ad2a91b7a53690e53e5fbea3b475d577f256f90db0959b",
+      "size_bytes": 1183
+    },
+    "checks/stage9/README.md": {
+      "sha256": "a6f2ade084f93116f7dc3e3dcc5950ab1a43183ac233e59f2773f91147bb9c8f",
+      "size_bytes": 3387
+    },
+    "checks/stage9/check-local-smoke.py": {
+      "sha256": "da5c50294beab33f703e2730b5f8d52e851935952ceb024e44d33cea1ce2e50a",
+      "size_bytes": 5795
+    },
+    "checks/stage9/fetch_oci.py": {
+      "sha256": "6ad5e69768acda95f5fc57d79fd7c389c639d3384a920cb41763af930779d940",
+      "size_bytes": 3608
+    },
+    "checks/stage9/pg": {
+      "sha256": "0fa9c9909ff2d2a26b1c1e8de9167c53b8027189ede648f91fd808e2cc37af2b",
+      "size_bytes": 367
+    },
+    "checks/stage9/redis-bin": {
+      "sha256": "e90803cfc01aa653df953d55f411e8ce2be3163e9820016c2e07956094aeb207",
+      "size_bytes": 272
+    },
+    "checks/stage9/run-final-smoke": {
+      "sha256": "43a3aa7d888b90151ea9c5107df952b0173ea061d7cd4cf812f1c4980b452dfe",
+      "size_bytes": 3909
+    },
+    "checks/stage9/run-upgrade-restore": {
+      "sha256": "9e9438822a60ed9ea3b997382807310d5910e34bb7a19821f06068947f858ccd",
+      "size_bytes": 2805
+    },
+    "checks/stage9/upgrade-fixture.py": {
+      "sha256": "cff8fba4a0260756bd375918f2a3f9b8573fdf9c5362a6e7d6a4e32d3c40a3e1",
+      "size_bytes": 12224
+    },
+    "checks/stage9/with-services": {
+      "sha256": "6d621fcacf5917365b8c278b828c29701b54f59043cb2a564dc2ffb172bfd2a5",
+      "size_bytes": 2713
+    },
+    "contracts/CHANGELOG.md": {
+      "sha256": "3658ace3d96a11994bdb2d9da91e5d4daf38039784812655a4e411dfa9d79c19",
+      "size_bytes": 18442
+    },
+    "contracts/call-signals.json": {
+      "sha256": "baf06b5a1176c960b566ff2f7291d92ddb1970a3bf876932ddc6ab36e411515a",
+      "size_bytes": 4791
+    },
+    "contracts/events.json": {
+      "sha256": "f5ad9a3ee80719e7c7f8d26dc08e05badd55fecbc8401cb73aa91967bb228573",
+      "size_bytes": 8100
+    },
+    "contracts/geo-openapi.json": {
+      "sha256": "5f9d0e617bfe9d952149b2aeed8452dd0c4df32c27a10e0b9bb68e8eed6f7659",
+      "size_bytes": 48571
+    },
+    "contracts/openapi.yaml": {
+      "sha256": "4bd251540609b162e05d9a1dc3cdbd73db2c494854aa848e5cf2feeb4edf265f",
+      "size_bytes": 1454543
+    },
+    "contracts/taxi-checkout-openapi.json": {
+      "sha256": "8f138abc08e205e4a07e61654dd5c1e14f6939816c465dbfdf02ae7f48a18b5d",
+      "size_bytes": 43440
+    },
+    "contracts/tools/build_checkout.py": {
+      "sha256": "19ead2e5abb4cd8bd4c8de2eb368ed5ac9dace77e3a61544bcc54bf2af2e589a",
+      "size_bytes": 9282
+    },
+    "contracts/vocabulary.json": {
+      "sha256": "ea62380a3487da677748c5dea3dfa250e7ce801430ac2dc99c79f098a1545de5",
+      "size_bytes": 10600
+    },
+    "docs/API_DESIGN.md": {
+      "sha256": "bbb39560ac2b46b0c04785aaca0233da0f82d4261450d1f7eca8dce71c0b91fd",
+      "size_bytes": 47783
+    },
+    "docs/ARCHITECTURE.md": {
+      "sha256": "4601c9cf37c28077b5a2de9565adce32cb69b1976922eea04206fed6315f82dc",
+      "size_bytes": 15931
+    },
+    "docs/DECISIONS.md": {
+      "sha256": "db2e7356df8fe9a28360eb6bc6a0560d0976293bf1db6ec0197694e70f6f8554",
+      "size_bytes": 22286
+    },
+    "docs/ERD.md": {
+      "sha256": "cc132838193a6d3fc175082c8ea42bb735606202a604b1c4deec6b524971a3a2",
+      "size_bytes": 29194
+    },
+    "docs/INTEGRATION_GAPS.md": {
+      "sha256": "e3f0fccdd199edb56e5dde7c96a99f636be531b462d8614a37bc5005026d7903",
+      "size_bytes": 10099
+    },
+    "docs/OPEN_QUESTIONS.md": {
+      "sha256": "c5a6e938fb02f01612194b2ba720dd53bbb15172c798eb284bb6d3e8b8d0f4ab",
+      "size_bytes": 4982
+    },
+    "docs/OPERATIONS.md": {
+      "sha256": "37172dd832503de2130c3469fc4cc79a209708590ee2683a744b312fc90cace5",
+      "size_bytes": 51349
+    },
+    "docs/PERMISSIONS.md": {
+      "sha256": "9ceefc02ee51063471a5460fca21d462b9d07a187eaf4138e0dda277da8e8987",
+      "size_bytes": 12919
+    },
+    "docs/PRODUCTION_READINESS.md": {
+      "sha256": "1b60ff7ccb90de84769434769c16f1b7989414796c1a969dfc36d9e849fe5c12",
+      "size_bytes": 5880
+    },
+    "docs/PROGRESS.md": {
+      "sha256": "a54c7b3d5df2017deab4e3dd74e870e0d7d0647ba8adf70261f01ac97f40e3d1",
+      "size_bytes": 75232
+    },
+    "docs/REQUIREMENTS.md": {
+      "sha256": "15e5d7ddc5023d74b1de1d58e1240cc8d06d644be5791ae6b1f2a478a78a2228",
+      "size_bytes": 6652
+    },
+    "docs/STAGE9_AUDIT.md": {
+      "sha256": "9543f6b84ce42c80b79fe61ecce2176384c937eba7798fa9a90dd76762ab976e",
+      "size_bytes": 35791
+    },
+    "docs/STAGE9_FRONTEND_DELTA.md": {
+      "sha256": "37f76202cc737ad7125d277e3469a3bc90ac09af1e1177326740a7e06866eda7",
+      "size_bytes": 3328
+    },
+    "docs/TEST_EVIDENCE.md": {
+      "sha256": "aa0686c559f8eb514b3c6f34fe32b84a74c8dcacff21d0b56cd4db0bbc594a21",
+      "size_bytes": 12377
+    },
+    "docs/admin/API_CHANGE_REQUESTS.md": {
+      "sha256": "7bd1db927d06cdc35059570d4c23d6b2b7bba67d59fdc896c4d4d77cb7b92294",
+      "size_bytes": 50653
+    },
+    "docs/admin/DECISIONS.md": {
+      "sha256": "99f59780bd629da36c5acb27fb9d36b3c77b974135e30213a4d5d9a0a5fe460b",
+      "size_bytes": 2890
+    },
+    "docs/admin/INTEGRATION_GAPS.md": {
+      "sha256": "816b4bc59776f047ddc5154015d26e28170b550aa6ec3f73859af307d4d47403",
+      "size_bytes": 6475
+    },
+    "docs/admin/OPEN_QUESTIONS.md": {
+      "sha256": "de21ee5ad839e0149d6ead44a9b8ecf09f8542a2d0ca1a8ae4d72292b9c1ce60",
+      "size_bytes": 2273
+    },
+    "docs/admin/PRODUCTION_ADMIN_CHECKLIST.md": {
+      "sha256": "731925e21880299cbd0d2366fcea6fccd2015fbf8c10132ef1241bc37badb258",
+      "size_bytes": 4166
+    },
+    "docs/admin/PROGRESS.md": {
+      "sha256": "8357544d3fe6a7dce1cdc02f99987291e91869544a5590f2ce69ee7f884e116f",
+      "size_bytes": 17063
+    },
+    "docs/admin/README.md": {
+      "sha256": "270a3308a1800294f50f780db115de2711e0aeaff1c323601bcf3a2abd00086c",
+      "size_bytes": 13743
+    },
+    "docs/admin/SCREEN_API_MATRIX.md": {
+      "sha256": "8ab10bcf2a186d88b76743ca8fa048760e7782ede4f4012b51b4d304367997e6",
+      "size_bytes": 31597
+    },
+    "docs/admin/STAGE9X_REPORT.md": {
+      "sha256": "3f40601d17782b469e6914d7542bc254a3e5bd45b613abed05db0889b4647c96",
+      "size_bytes": 10374
+    },
+    "docs/admin/TEST_RESULTS.md": {
+      "sha256": "daeb21e7c21b687e53139dc1b5df43e2898b5ee6c5323c29206802382884d68a",
+      "size_bytes": 27004
+    },
+    "docs/admin/screenshots/a1-case.png": {
+      "sha256": "c9c0eecadae512459254863a81ca3b858182c74ca73ca00bb37a6bab656355af",
+      "size_bytes": 72598
+    },
+    "docs/admin/screenshots/a1-mobile-queue.png": {
+      "sha256": "2670228a3bcac2ef29d8e6c72c5f66bb35b563788cc1196c8bb7968117547504",
+      "size_bytes": 129871
+    },
+    "docs/admin/screenshots/a1-queue.png": {
+      "sha256": "e12866c690c38ad54608f92ba945fe79d25c8666808d519a7045ef9d92e4a69a",
+      "size_bytes": 129229
+    },
+    "docs/admin/screenshots/a2-grants.png": {
+      "sha256": "5fa9ac7f1bebe4513ad70539d1ada394f90271376561b98042fd2ce24f926759",
+      "size_bytes": 120965
+    },
+    "docs/admin/screenshots/a2-territories.png": {
+      "sha256": "434e875e34b0107802cbb77f6e67385ec659de3d15410056c028da6756d06a1a",
+      "size_bytes": 97344
+    },
+    "docs/admin/screenshots/a5-insurance.png": {
+      "sha256": "077ee12656669b9185eee2c247c3913473c2e2ce3cbb191f71505b7a61d1e971",
+      "size_bytes": 124386
+    },
+    "docs/admin/screenshots/a5-payments.png": {
+      "sha256": "7f4507a65e27599def5a169852cb961eaef379ed609b416572d8c44e06d01ad8",
+      "size_bytes": 108714
+    },
+    "docs/admin/screenshots/stage9x-appointments.png": {
+      "sha256": "6a16a6a5df5d53451d99b8a2216734217f60799594aa1dbe9102fd85220e96f1",
+      "size_bytes": 95042
+    },
+    "docs/admin/screenshots/stage9x-kyc-queue.png": {
+      "sha256": "0852a84c5d625ee796229722179ba5e66cdd1eb4afa3d182fc6c339f31a3d4da",
+      "size_bytes": 172929
+    },
+    "docs/admin/screenshots/stage9x-mobile.png": {
+      "sha256": "a6331d2dfa842996ad29b873237c27047458ae94a704baa5725ff2e78bb481ca",
+      "size_bytes": 43704
+    },
+    "docs/admin/screenshots/stage9x-overview.png": {
+      "sha256": "341dbc1f6e97b6883de4dba44fca3e228c06bd663148d334abeb681f0fcc9338",
+      "size_bytes": 63804
+    },
+    "docs/admin_backend/API_ADMIN_HANDOFF.md": {
+      "sha256": "a84852aef1c6e99469e14a262aeabe87f07fb8348c250042db49a4cdb1c5f46b",
+      "size_bytes": 13319
+    },
+    "docs/admin_backend/API_GAP_MATRIX.md": {
+      "sha256": "954aadb2b23f510f6707f0faa2b54f68661fa0b45b0cf11e3dad0da0ac73b68b",
+      "size_bytes": 13840
+    },
+    "docs/admin_backend/CONTRACT_DIFF.json": {
+      "sha256": "f17e035be71b2ef15f5ba86f77aa07ff5c3a3c904a1871968392acbfcc22a77e",
+      "size_bytes": 10322
+    },
+    "docs/admin_backend/G5_COMMERCIAL_HISTORY.md": {
+      "sha256": "4649e47c23e19dd419c20e29afb6f8c418820b4e4604408682e4f13e9fafb9cc",
+      "size_bytes": 12102
+    },
+    "docs/admin_backend/MIGRATION_NOTES.md": {
+      "sha256": "fedbd86d7afcb64966130bb1097c910c5eed9ad46912feb3c5b8bbeecd8ec766",
+      "size_bytes": 3115
+    },
+    "docs/admin_backend/ORDERS_APPOINTMENTS.md": {
+      "sha256": "b92d90f7cbe8e4d4914ee2bfd8fbf655694af1862849174e6a70fc07986446de",
+      "size_bytes": 8453
+    },
+    "docs/admin_backend/PRODUCTION_BLOCKERS.md": {
+      "sha256": "0e029e3eb4d6670cae72882b994998625e08d307fa914d180ff5494460701a66",
+      "size_bytes": 3388
+    },
+    "docs/admin_backend/SECURITY_REVIEW.md": {
+      "sha256": "07ef51350ee85dfc31d5d4271413d30cabd1329238957427365a542089fcdb70",
+      "size_bytes": 5262
+    },
+    "docs/admin_backend/TEST_RESULTS.md": {
+      "sha256": "d70071c7b9f9e716bf3330dcfd5df2864ca9c6165b65be2ae19d098c68a9816a",
+      "size_bytes": 9607
+    },
+    "docs/production/AUDIT_RU.md": {
+      "sha256": "62f77432b285ec87b19765ed9337bc2d85c7e928bb47809f5d8d34d5f8584fb5",
+      "size_bytes": 11114
+    },
+    "docs/production/DEPLOY_RU.md": {
+      "sha256": "90d55fab4c9e5532b1806ab0ac96f2bf689efd4c0daefa653eeb477345b893fa",
+      "size_bytes": 14960
+    },
+    "docs/production/GEO_TURKMENISTAN_RU.md": {
+      "sha256": "23d5614a4662de0b9af9ddfb340d82610715b6858b8e770e89cee0afbff95961",
+      "size_bytes": 14477
+    },
+    "docs/production/PRODUCTION_STEPS_RU.md": {
+      "sha256": "3e5f979d68eeb2cecd46b8e4145654fbe866d6bfde7682496832963be2e428cd",
+      "size_bytes": 25896
+    },
+    "docs/production/SMS_GATEWAY_RU.md": {
+      "sha256": "f7a9213ff94daec0bc3ca1292be693acc99b898f973120d2815cdd5ba5c0d48b",
+      "size_bytes": 3055
+    },
+    "docs/production/TAXI_FLOW_RU.md": {
+      "sha256": "89c5f8cffdb353831fb770f55e4181f946a7742794e06ff92930d708d3b8b969",
+      "size_bytes": 13221
+    },
+    "docs/production/VALIDATION_RU.md": {
+      "sha256": "ec77acf8fd6563824fda94cb7e86cd9905cf5b134ece62bab2793ccd5646215d",
+      "size_bytes": 5314
+    },
+    "docs/production/acceptance.example.json": {
+      "sha256": "439d78dd19d47e8242f7efb21dfd145c9b9d1b16ed47d5b402389123a6303686",
+      "size_bytes": 1676
+    },
+    "handoff/GEO_STAGE10.md": {
+      "sha256": "20248cde8aeca2945b2e5ef8cbd3514230b3ff271ee4f13e074a0cca141d0db5",
+      "size_bytes": 878
+    },
+    "handoff/MANIFEST.json": {
+      "sha256": "fcd5ca3002ea6c10c00d0bc5a9bfa2f9c0d41f814ad9f99bb8dccd07c7ff9a17",
+      "size_bytes": 4446
+    },
+    "handoff/README.md": {
+      "sha256": "5a6e90b5c93ed7b64fef7b3a46ab1c8d157787be7f36cd314c7bc83e3e43c816",
+      "size_bytes": 1736
+    },
+    "handoff/contracts/CHANGELOG.md": {
+      "sha256": "0f3f457764dab9416639444cc2141b714a3420a784c3e1bbf408c9effb0e876e",
+      "size_bytes": 15345
+    },
+    "handoff/contracts/call-signals.json": {
+      "sha256": "baf06b5a1176c960b566ff2f7291d92ddb1970a3bf876932ddc6ab36e411515a",
+      "size_bytes": 4791
+    },
+    "handoff/contracts/events.json": {
+      "sha256": "f5ad9a3ee80719e7c7f8d26dc08e05badd55fecbc8401cb73aa91967bb228573",
+      "size_bytes": 8100
+    },
+    "handoff/contracts/openapi.yaml": {
+      "sha256": "1e59dd8845b344e8027e517fde691889a015a8cae48750552d01cf473a1b53ca",
+      "size_bytes": 1181985
+    },
+    "handoff/contracts/vocabulary.json": {
+      "sha256": "a7e4056940b1d36f0f82d757b0e7276bc0787bf50978628a421ca8a0ae6355fb",
+      "size_bytes": 10444
+    },
+    "handoff/docs/API_CHANGE_REQUESTS.md": {
+      "sha256": "dbaaea48be22d33257185f02efb1e94fefab8fa9e047e8eb151e43df1967d44e",
+      "size_bytes": 2119
+    },
+    "handoff/docs/AUTH_AND_SECURITY.md": {
+      "sha256": "8b4f82f41d87055d2bd657aa0e42ae88abeb5a06121b81dc6b414de96aaca716",
+      "size_bytes": 5806
+    },
+    "handoff/docs/CAPABILITIES_AND_SCOPES.md": {
+      "sha256": "130cea841034ab9b481508b23e1e94f3f0b253942b26d90436efa1fc2f0c7df0",
+      "size_bytes": 5021
+    },
+    "handoff/docs/COMMANDS_AND_ERRORS.md": {
+      "sha256": "54811eca1410ce4a0ea3eb7957ae73e524be0b3b37bd937b84283c7c70b9107b",
+      "size_bytes": 6708
+    },
+    "handoff/docs/FEATURE_STATUS.md": {
+      "sha256": "5337894d64db907179e772580676d93a44d5223bb1c5ad8b518514ba58a34c3b",
+      "size_bytes": 2514
+    },
+    "handoff/docs/FILES_AND_PRIVACY.md": {
+      "sha256": "5e68541eac06c8d6e9d182c8e5edde25536ac349f7a1d6469037905e18411051",
+      "size_bytes": 4404
+    },
+    "handoff/docs/FRONTEND_HANDOFF.md": {
+      "sha256": "1ef73ab3fc8fc637e56ce868bb923343c90dcb959ab0d40c47767ecf6819b732",
+      "size_bytes": 4435
+    },
+    "handoff/docs/INTEGRATION_GAPS.md": {
+      "sha256": "799b35335f2cd8dff340a0d9041cbccda9db268abcfe6b1de1f5cb163e7c8575",
+      "size_bytes": 2324
+    },
+    "handoff/docs/LOCAL_RUN.md": {
+      "sha256": "8d3f94108692f8c17510127d637ecf342fa8f05bc574ccba867d74f1ded7677d",
+      "size_bytes": 6145
+    },
+    "handoff/docs/REALTIME_AND_CALLS.md": {
+      "sha256": "9bdecc53c4adf4cd25ec5a28afb07c332bf7d8bc2579835b1db72eb092d5f814",
+      "size_bytes": 5453
+    },
+    "handoff/docs/TEST_DATA.md": {
+      "sha256": "06b9aeda74280d5081c0af984a93381f97f74d56f5affbe23d1a5e91a6f72dd3",
+      "size_bytes": 4310
+    },
+    "handoff/docs/VALIDATION.md": {
+      "sha256": "6631b91439bf1d123843496bcc3b3da464c79bcade5dbebbc17b7cdc902a08db",
+      "size_bytes": 5065
+    },
+    "handoff/examples/events/call-signal-ack.json": {
+      "sha256": "a9959f58decea5a0d74ce41b85a50346086aa656904c2202fa1a5fce61a0dbd4",
+      "size_bytes": 99
+    },
+    "handoff/examples/events/call-updated.json": {
+      "sha256": "7a62b012193f9cf02c55f6edd5aa790f995f2cd1f781e48542f0beb68a44b9a9",
+      "size_bytes": 299
+    },
+    "handoff/examples/events/order-published.json": {
+      "sha256": "ed5d1d190eac635f46fefc27b946ab5b543df6f408069943df914d96f6f9325f",
+      "size_bytes": 245
+    },
+    "handoff/examples/http/README.md": {
+      "sha256": "2ec8c7b2a16de2b9ed2bd6f28f29363931e850f0fb6b8b4f717ac8e478cc66d4",
+      "size_bytes": 1027
+    },
+    "handoff/examples/http/create-home-order.request.json": {
+      "sha256": "dc18722cc8ef995ad30bed78a7cdd7171261dc7d75849dfafc47fb3d7ad995f6",
+      "size_bytes": 338
+    },
+    "handoff/examples/http/create-home-order.response.json": {
+      "sha256": "8c96bdd5a5da500e37c206bcc56e222a9d17c99d8cde1c107112e47e69537e79",
+      "size_bytes": 101
+    },
+    "handoff/examples/http/error-stale-version.response.json": {
+      "sha256": "d5d9915a43f89499386aee4e37497cedb9436cf584f099129af094be8abe0902",
+      "size_bytes": 234
+    },
+    "handoff/examples/http/otp-request.request.json": {
+      "sha256": "45d5796df9b168fd4758964ce3b0a7e0fce341aae49f3fb2cc8ac523501b8b92",
+      "size_bytes": 85
+    },
+    "handoff/scripts/pack.py": {
+      "sha256": "c3e30d8ba5b860ae496d80d5f1d8dcb1b89390c20f709c32e85fee068f230fa3",
+      "size_bytes": 5852
+    },
+    "handoff/scripts/seed.py": {
+      "sha256": "dc8450606fe923d420978a0ea96ce7d7fca7487f48ca2915f959593354dec1fe",
+      "size_bytes": 10830
+    },
+    "handoff/scripts/smoke.py": {
+      "sha256": "86496d01f3da0413460bca0ebbaf191f9b7e546d4fdd59867d32491b57e55626",
+      "size_bytes": 6220
+    },
+    "infra/.env.example": {
+      "sha256": "469760e839e42ffeef48c4c2574c5878ac789e8090c13d036c942dd25eeb93eb",
+      "size_bytes": 872
+    },
+    "infra/backend.Dockerfile": {
+      "sha256": "7d7f9c156b17b3bed2db83e305f0c0a4bd05678af1ac2f645619228da8289e19",
+      "size_bytes": 1079
+    },
+    "infra/backend.Dockerfile.dockerignore": {
+      "sha256": "17d64baf7764ae7c94056932100419fa92f9e319d6443f99f384c41563952aed",
+      "size_bytes": 92
+    },
+    "infra/compose.yaml": {
+      "sha256": "8729cb91a01e3c2396f2522be775cf36afef2605b58411145d5fc793c77be9aa",
+      "size_bytes": 4567
+    },
+    "infra/geo/build-graph.sh": {
+      "sha256": "11b6b1c4ec8065ae97a6b731d81fd241d65e20d744ac5ba5a458afaba2c9276d",
+      "size_bytes": 3345
+    },
+    "infra/geo/merge_png_mbtiles.py": {
+      "sha256": "508776f9267e09a88c9aba43973dcd7a60e7037b3244fc1b73b3689a982c7abf",
+      "size_bytes": 3138
+    },
+    "infra/geo/tile_server.py": {
+      "sha256": "95332ddcac810b35861da3dd70ec029ce1031c56cffb136c9db6279921d4c721",
+      "size_bytes": 4351
+    },
+    "infra/production/.env.example": {
+      "sha256": "e506c3be6db13ad09ed5d6ecae0427140fd60369e67c2c1d0159efd3b6ced012",
+      "size_bytes": 2080
+    },
+    "infra/production/01-database-roles.sh": {
+      "sha256": "0608382722d7a47ed99d6194c48cd8b80ce0c678dc4f725423a7e1536587343a",
+      "size_bytes": 969
+    },
+    "infra/production/admin.Dockerfile": {
+      "sha256": "8a762dbfbf7869de3bf7e2ad469fc7fbcf851049437e59de730ded1e93ca0eff",
+      "size_bytes": 473
+    },
+    "infra/production/backend.Dockerfile": {
+      "sha256": "3abd19bda18ef4414aa8049a5e8085cde4e336d113d76e6a46382e12977cb796",
+      "size_bytes": 920
+    },
+    "infra/production/backup.sh": {
+      "sha256": "2b20aed17eed2bee365281327a1eb6b3e800b8c16535c11a08c048932176966c",
+      "size_bytes": 877
+    },
+    "infra/production/compose.yaml": {
+      "sha256": "a8939866f89e7d9830b2c8cab7fb28bacd2f6240a2c9262d6b2f87d7dab5372d",
+      "size_bytes": 7488
+    },
+    "infra/production/dc.sh": {
+      "sha256": "af5cdc11ddb0fb894e12f3174b0f58a45025ba6199d290dbe512876e2de6e971",
+      "size_bytes": 415
+    },
+    "infra/production/nginx-entrypoint.sh": {
+      "sha256": "cbb4dbb73568ddb2568b266aa2fc15897c9f30a876d1f6c97bf0eef91b41b19e",
+      "size_bytes": 568
+    },
+    "infra/production/nginx.conf.template": {
+      "sha256": "132c045f1e51fb99f3eb10ea9de7c415983fcb1ae6284c2e0cc2e547abcdf7c3",
+      "size_bytes": 4340
+    },
+    "infra/production/preflight.py": {
+      "sha256": "3ed1e611b6ac2ae8a09f93df8a2f94c2bd918a98495e011615e9a9b31cc9f08f",
+      "size_bytes": 5680
+    },
+    "infra/production/private-files.compose.yaml": {
+      "sha256": "9c4b2f77f955b26fc395ad8475e2c5389a3a2d25f421e46697bdde9906e4363b",
+      "size_bytes": 1386
+    },
+    "infra/production/release_gate.py": {
+      "sha256": "67ad3b123e21d00c3ea4e8ce162511e018b7974895881bf51026578e75f4711a",
+      "size_bytes": 2789
+    },
+    "integrations/customer-taxi/README_RU.md": {
+      "sha256": "f8f6f186e38dbce314ddb1f72f4e6f85ba354237b03ba65bcd76c4a95256bc0d",
+      "size_bytes": 7957
+    },
+    "integrations/customer-taxi/TaxiRequestForm.tsx": {
+      "sha256": "3e3017af75074b01a2bf4d3cd844b5c92c4fd3113ef6704bc2a0980269bb8c7c",
+      "size_bytes": 4621
+    },
+    "integrations/customer-taxi/taxi-client.ts": {
+      "sha256": "f28912134832e86e4f2521408f1d674a8839f6ed6dbce61a1b2a68e4448c3c35",
+      "size_bytes": 5522
+    },
+    "validation/admin-install.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "validation/backend-install.log": {
+      "sha256": "95006a0fbd2e110a427bad4b83e86b204494f67237aeb788baaaab8bde6f74cc",
+      "size_bytes": 226
+    },
+    "validation/geo-adapters.log": {
+      "sha256": "06d552b65b85b4cdbb32b65fa8eda3ca97fa3c0e874ba064bb4a8df88457968b",
+      "size_bytes": 3774
+    },
+    "validation/offline-checks.log": {
+      "sha256": "fa32b81cb9927dcfd46d4fa9892d40a42a23b79e107e7f47ea5f000137bb2277",
+      "size_bytes": 6289
+    },
+    "validation/stage11-environment.json": {
+      "sha256": "e5d4ee22fff500d96a6f93cb14cdec8832545fdb75c8a18a54291d55487a1477",
+      "size_bytes": 433
+    },
+    "validation/stage11-offline.log": {
+      "sha256": "de8bded6d24a4975c53a2ad3ef701d6b3ce77df569df9f1cb4dae9cf3c8f74f7",
+      "size_bytes": 12116
+    },
+    "validation/static-checks.json": {
+      "sha256": "d4e931c109af6ac9cc1958ae605a0f0c35fd52eebdcc58a0cdeb9358f0ef92a5",
+      "size_bytes": 336
+    },
+    "validation/tiles.log": {
+      "sha256": "45e08d56f34ab8a201897ddb9a0f9226c4cd4e08322458ac900e207f0f6126ad",
+      "size_bytes": 670
+    },
+    "validation/typescript-syntax.txt": {
+      "sha256": "68fadfc19fe020e9dbbc1c117fb65289d960e88071e37b94088bc5cc2bdbe4a2",
+      "size_bytes": 130
+    }
+  }
+}

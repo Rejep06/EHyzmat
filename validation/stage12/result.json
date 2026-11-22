@@ -1,0 +1,33 @@
+{
+  "release": "Stage12 server release candidate",
+  "prepared_date": "2026-11-18",
+  "basis": "Uploaded original Stage11 ZIP; arbitrary later user-local changes not included",
+  "python_runtime_used": "3.13.5",
+  "passed": {
+    "python_offline_tests": 103,
+    "node_pure_tests": 20,
+    "typescript_syntax_files": 149,
+    "python_compileall": true,
+    "isolated_typescript_modules_strict": true,
+    "bash_syntax": true,
+    "geo_checkout_contract_sync": true
+  },
+  "not_run": [
+    "Django/PostGIS/Redis full suite",
+    "Ruff lint and formatting",
+    "migration drift and upgrade with real DB",
+    "complete React typecheck/lint/Vitest/build",
+    "Playwright Stage12 and regression",
+    "native Docker Compose stack and images",
+    "real OSM/OSRM/Nominatim/TileServer GL/PNG MBTiles",
+    "physical SMS delivery",
+    "bank integration",
+    "mobile apps and background push",
+    "deployment TLS renewal, antivirus integration, load, offsite restore"
+  ],
+  "notes": [
+    "Local HTTP PNG gateway tests use a synthetic PNG source, not native map rendering.",
+    "No font files or geographic databases are shipped.",
+    "Payments and insurance stay disabled. Manual OTP requires explicit risk acceptance."
+  ]
+}

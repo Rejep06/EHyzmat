@@ -1,0 +1,101 @@
+pid /tmp/nginx.pid;
+worker_processes auto;
+# Request error lines may contain private query strings; use aggregate metrics instead.
+error_log /dev/stderr crit;
+events { worker_connections 2048; }
+http {
+    include /etc/nginx/mime.types;
+    default_type application/octet-stream;
+    server_tokens off;
+    access_log off;
+    sendfile on;
+    keepalive_timeout 30;
+    client_max_body_size 10m;
+    client_header_timeout 10s;
+    client_body_timeout 15s;
+    send_timeout 15s;
+    client_body_temp_path /tmp/nginx/client;
+    proxy_temp_path /tmp/nginx/proxy;
+    fastcgi_temp_path /tmp/nginx/fastcgi;
+    uwsgi_temp_path /tmp/nginx/uwsgi;
+    scgi_temp_path /tmp/nginx/scgi;
+    resolver 127.0.0.11 valid=30s ipv6=off;
+    map $http_upgrade $connection_upgrade { default upgrade; '' close; }
+    limit_req_zone $binary_remote_addr zone=auth:10m rate=10r/m;
+    limit_req_zone $binary_remote_addr zone=geo:10m rate=3r/s;
+    limit_req_zone $binary_remote_addr zone=tiles:10m rate=30r/s;
+    limit_req_status 429;
+    server { listen 8080 default_server; server_name _; return 444; }
+    server { listen 8080; server_name ${HYZMAT_PUBLIC_HOST}; return 308 https://${HYZMAT_PUBLIC_HOST}$request_uri; }
+    server {
+        listen 8443 ssl default_server;
+        server_name _;
+        ssl_certificate /run/tls/fullchain.pem;
+        ssl_certificate_key /run/tls/privkey.pem;
+        ssl_protocols TLSv1.2 TLSv1.3;
+        return 444;
+    }
+    server {
+        listen 8443 ssl;
+        server_name ${HYZMAT_PUBLIC_HOST};
+        ssl_certificate /run/tls/fullchain.pem;
+        ssl_certificate_key /run/tls/privkey.pem;
+        ssl_protocols TLSv1.2 TLSv1.3;
+        ssl_session_cache shared:TLS:10m;
+        ssl_session_timeout 1d;
+        root /usr/share/nginx/html;
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header X-Content-Type-Options nosniff always;
+        add_header X-Frame-Options DENY always;
+        add_header Referrer-Policy no-referrer always;
+        add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'" always;
+        # Discard any client forwarding chain. API port is NOT published.
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Host "";
+        proxy_set_header Forwarded "";
+        proxy_connect_timeout 3s;
+        proxy_read_timeout 20s;
+        proxy_send_timeout 15s;
+        proxy_http_version 1.1;
+        # Variable upstreams are re-resolved after container replacement.
+        set $api http://api:8000;
+        set $tiles http://tiles:8080;
+        location ~ ^/api/v1/(auth/otp/|admin/auth/(login|mfa)) {
+            limit_req zone=auth burst=15 nodelay;
+            proxy_pass $api;
+        }
+        location ~ ^/api/v1/(admin/)?geo/ {
+            limit_req zone=geo burst=15 nodelay;
+            proxy_pass $api;
+        }
+        location /api/ { proxy_pass $api; }
+        location /health/ { proxy_pass $api; }
+        location /ws/ {
+            proxy_set_header Host $host;
+            proxy_set_header X-Forwarded-Proto $scheme;
+            proxy_set_header X-Forwarded-For $remote_addr;
+            proxy_set_header X-Forwarded-Host "";
+            proxy_set_header Forwarded "";
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection $connection_upgrade;
+            proxy_read_timeout 75s;
+            proxy_pass $api;
+        }
+        # Connect your own/licensed XYZ raster server on the private network as `tiles`.
+        # Never configure this as a generic proxy to tile.openstreetmap.org.
+        location ~ ^/maps/tiles/([0-9]{1,2})/([0-9]{1,7})/([0-9]{1,7})\.png$ {
+            limit_req zone=tiles burst=60 nodelay;
+            proxy_set_header Cookie "";
+            proxy_set_header Authorization "";
+            rewrite ^/maps/tiles/(.*)$ /$1 break;
+            proxy_pass $tiles;
+        }
+        location /maps/ { return 404; }
+        location /assets/ { try_files $uri =404; expires 365d; }
+        location = /index.html { expires -1; }
+        location / { try_files $uri $uri/ /index.html; expires -1; }
+    }
+}

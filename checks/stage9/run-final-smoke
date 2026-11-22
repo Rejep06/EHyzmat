@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+set -euo pipefail
+scripts=$(cd "$(dirname "$0")" && pwd)
+repo=$(cd "$scripts/../.." && pwd)
+python_exec=${HYZMAT_STAGE9_PYTHON:-"$repo/backend/.venv/bin/python"}
+run="$HYZMAT_STAGE9_TEST_ROOT"
+export HYZMAT_SMS_BACKEND=file HYZMAT_SMS_DIRECTORY="$run/sms"
+export HYZMAT_ALLOWED_HOSTS=localhost,127.0.0.1,testserver
+export HYZMAT_STAGE9_PORT
+HYZMAT_STAGE9_PORT=$("$python_exec" - <<'PY'
+import socket
+with socket.socket() as sock:
+    sock.bind(('127.0.0.1',0))
+    print(sock.getsockname()[1])
+PY
+)
+openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1' -keyout "$run/key.pem" -out "$run/cert.pem" >"$run/tls-gen.log" 2>&1
+"$python_exec" manage.py migrate --noinput
+"$python_exec" manage.py seed_dev_catalog
+"$python_exec" manage.py seed_dev_catalog
+
+start_api() {
+    "$python_exec" -m uvicorn hyzmat.asgi:application --host 127.0.0.1 --port "$HYZMAT_STAGE9_PORT" --ssl-keyfile "$run/key.pem" --ssl-certfile "$run/cert.pem" --no-access-log --ws websockets-sansio --ws-max-size 16384 >>"$run/api.log" 2>&1 &
+    api_pid=$!
+    for attempt in {1..40}; do
+        if curl --silent --fail --max-time 3 --cacert "$run/cert.pem" "https://localhost:$HYZMAT_STAGE9_PORT/health/live" >/dev/null; then return; fi
+        sleep .1
+    done
+    return 1
+}
+start_worker() {
+    "$python_exec" manage.py run_order_worker >>"$run/worker.log" 2>&1 &
+    worker_pid=$!
+}
+cleanup() {
+    if [[ -n ${redis_restarted_pid:-} ]]; then
+        "$HYZMAT_STAGE9_REDIS" redis-cli -p "$redis_port" SHUTDOWN NOSAVE >/dev/null 2>&1 || true
+    fi
+    for child in "${api_pid:-}" "${worker_pid:-}" "${redis_restarted_pid:-}"; do
+        if [[ -n $child ]]; then
+            kill "$child" 2>/dev/null || true
+            wait "$child" 2>/dev/null || true
+        fi
+    done
+}
+trap cleanup EXIT
+start_api
+start_worker
+for attempt in {1..10}; do
+    if "$python_exec" manage.py check_order_worker; then break; fi
+    sleep .2
+done
+"$python_exec" manage.py check_order_worker
+"$python_exec" "$scripts/check-local-smoke.py" initial
+kill "$api_pid" "$worker_pid"
+wait "$api_pid" "$worker_pid" || true
+start_api
+start_worker
+for attempt in {1..10}; do
+    if "$python_exec" manage.py check_order_worker; then break; fi
+    sleep .2
+done
+"$python_exec" manage.py check_order_worker
+"$python_exec" "$scripts/check-local-smoke.py" after-restart
+
+redis_port=${HYZMAT_REDIS_URL%/*}
+redis_port=${redis_port##*:}
+"$HYZMAT_STAGE9_REDIS" redis-cli -p "$redis_port" SHUTDOWN NOSAVE
+code=$(curl --silent --cacert "$run/cert.pem" -o "$run/readiness-out.json" -w '%{http_code}' "https://localhost:$HYZMAT_STAGE9_PORT/health/ready")
+[[ $code == 503 ]]
+code=$(curl --silent --cacert "$run/cert.pem" -o "$run/liveness-out.json" -w '%{http_code}' "https://localhost:$HYZMAT_STAGE9_PORT/health/live")
+[[ $code == 200 ]]
+if "$python_exec" manage.py check_order_worker; then
+    printf '%s\n' 'Worker unexpectedly healthy without Redis' >&2
+    exit 1
+fi
+printf '%s\n' 'Real Redis shutdown: readiness 503, liveness 200 (HTTPS), worker heartbeat unavailable.' 
+"$HYZMAT_STAGE9_REDIS" redis-server --bind 127.0.0.1 --port "$redis_port" --protected-mode yes --save '' --appendonly no >"$run/redis-restart.log" 2>&1 &
+redis_restarted_pid=$!
+for attempt in {1..40}; do
+    code=$(curl --silent --max-time 2 --cacert "$run/cert.pem" -o "$run/readiness-out.json" -w '%{http_code}' "https://localhost:$HYZMAT_STAGE9_PORT/health/ready" || true)
+    if [[ $code == 200 ]]; then break; fi
+    sleep .1
+done
+[[ $code == 200 ]]
+printf '%s\n' 'Redis recovery: readiness returned to 200 without API restart.'
+
+for attempt in {1..15}; do
+    if "$python_exec" manage.py check_order_worker; then break; fi
+    sleep .2
+done
+"$python_exec" manage.py check_order_worker
+kill -0 "$api_pid" "$worker_pid"
+printf '%s\n' 'Continuous worker recovered its heartbeat without process restart.'
+date -u

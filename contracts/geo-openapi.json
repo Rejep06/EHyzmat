@@ -1,0 +1,1747 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Hyzmat Geo API",
+    "version": "1.0.0",
+    "description": "Additive Stage 10 geographic API. Existing product/admin endpoints remain in openapi.yaml 0.11.0. Coordinates are WGS84; bounds are a coarse routing envelope, not a country boundary. Routes do not authorize orders or calculate fares. Static ETA, no traffic feed."
+  },
+  "paths": {
+    "/api/v1/geo/config": {
+      "get": {
+        "operationId": "getGeoConfig",
+        "tags": [
+          "geo-routing"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Configured flags are not live probes. Road ETA is static, without traffic.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MapConfig"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/geo/routes": {
+      "post": {
+        "operationId": "calculateRoadRoute",
+        "tags": [
+          "geo-routing"
+        ],
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Configured flags are not live probes. Road ETA is static, without traffic.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoadRoute"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "400": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "401": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "403": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "422": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "429": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "503": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RouteInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/geo/search": {
+      "post": {
+        "operationId": "searchGeoPlaces",
+        "tags": [
+          "geo-routing"
+        ],
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Configured flags are not live probes. Road ETA is static, without traffic.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaceList"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "400": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "401": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "403": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "422": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "429": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "503": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/geo/reverse": {
+      "post": {
+        "operationId": "reverseGeoPlace",
+        "tags": [
+          "geo-routing"
+        ],
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Configured flags are not live probes. Road ETA is static, without traffic.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReverseResult"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "400": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "401": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "403": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "422": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "429": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "503": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReverseInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/geo/coverage": {
+      "post": {
+        "operationId": "checkGeoCoverage",
+        "tags": [
+          "geo-routing"
+        ],
+        "security": [
+          {
+            "mobileBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Configured flags are not live probes. Road ETA is static, without traffic.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Coverage"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "400": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "401": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "403": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "422": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "429": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "503": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Coordinate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/geo/config": {
+      "get": {
+        "operationId": "adminGetGeoConfig",
+        "tags": [
+          "admin-geo"
+        ],
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Configured flags are not live probes. Road ETA is static, without traffic.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MapConfig"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "400": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "401": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "403": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "422": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "429": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "503": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/geo/routes": {
+      "post": {
+        "operationId": "adminCalculateRoadRoute",
+        "tags": [
+          "admin-geo"
+        ],
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Configured flags are not live probes. Road ETA is static, without traffic.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoadRoute"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "400": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "401": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "403": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "422": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "429": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "503": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RouteInput"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRFToken",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Masked CSRF token from the existing MFA-protected admin session."
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/geo/search": {
+      "post": {
+        "operationId": "adminSearchGeoPlaces",
+        "tags": [
+          "admin-geo"
+        ],
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Configured flags are not live probes. Road ETA is static, without traffic.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaceList"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "400": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "401": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "403": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "422": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "429": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "503": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchInput"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRFToken",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Masked CSRF token from the existing MFA-protected admin session."
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/geo/reverse": {
+      "post": {
+        "operationId": "adminReverseGeoPlace",
+        "tags": [
+          "admin-geo"
+        ],
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. Configured flags are not live probes. Road ETA is static, without traffic.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReverseResult"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "400": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "401": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "403": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "422": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "429": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          },
+          "503": {
+            "description": "Application error envelope; no straight-line route fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "Server correlation ID."
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReverseInput"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRFToken",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Masked CSRF token from the existing MFA-protected admin session."
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Coordinate": {
+        "type": "object",
+        "properties": {
+          "latitude": {
+            "type": "number",
+            "minimum": 35,
+            "maximum": 43
+          },
+          "longitude": {
+            "type": "number",
+            "minimum": 52,
+            "maximum": 67
+          }
+        },
+        "required": [
+          "latitude",
+          "longitude"
+        ]
+      },
+      "RouteInput": {
+        "type": "object",
+        "properties": {
+          "origin": {
+            "$ref": "#/components/schemas/Coordinate"
+          },
+          "destination": {
+            "$ref": "#/components/schemas/Coordinate"
+          }
+        },
+        "required": [
+          "origin",
+          "destination"
+        ]
+      },
+      "SearchInput": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "ru",
+              "tk"
+            ],
+            "default": "ru"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "ReverseInput": {
+        "type": "object",
+        "properties": {
+          "latitude": {
+            "type": "number",
+            "minimum": 35,
+            "maximum": 43
+          },
+          "longitude": {
+            "type": "number",
+            "minimum": 52,
+            "maximum": 67
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "ru",
+              "tk"
+            ],
+            "default": "ru"
+          }
+        },
+        "required": [
+          "latitude",
+          "longitude"
+        ]
+      },
+      "MapConfig": {
+        "type": "object",
+        "properties": {
+          "routing_configured": {
+            "type": "boolean"
+          },
+          "geocoding_configured": {
+            "type": "boolean"
+          },
+          "tile_url_template": {
+            "type": "string"
+          },
+          "attribution": {
+            "type": "string"
+          },
+          "dataset_version": {
+            "type": "string"
+          },
+          "traffic_aware": {
+            "type": "boolean"
+          },
+          "max_snap_distance_m": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "routing_configured",
+          "geocoding_configured",
+          "tile_url_template",
+          "attribution",
+          "dataset_version",
+          "traffic_aware",
+          "max_snap_distance_m"
+        ]
+      },
+      "RoadGeometry": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "LineString"
+            ]
+          },
+          "coordinates": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "required": [
+          "type",
+          "coordinates"
+        ]
+      },
+      "SnappedPoint": {
+        "type": "object",
+        "properties": {
+          "latitude": {
+            "type": "number",
+            "minimum": 35,
+            "maximum": 43
+          },
+          "longitude": {
+            "type": "number",
+            "minimum": 52,
+            "maximum": 67
+          },
+          "offset_m": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "latitude",
+          "longitude",
+          "offset_m"
+        ]
+      },
+      "RoadRoute": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "enum": [
+              "osrm"
+            ]
+          },
+          "profile": {
+            "type": "string",
+            "enum": [
+              "driving"
+            ]
+          },
+          "distance_m": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "duration_seconds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "straight_line_m": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "geometry": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/RoadGeometry"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "waypoints": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SnappedPoint"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "traffic_aware": {
+            "type": "boolean",
+            "enum": [
+              false
+            ]
+          },
+          "duration_kind": {
+            "type": "string",
+            "enum": [
+              "static_estimate"
+            ]
+          },
+          "dataset_version": {
+            "type": "string"
+          },
+          "computed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "cached": {
+            "type": "boolean"
+          },
+          "attribution": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "provider",
+          "profile",
+          "distance_m",
+          "duration_seconds",
+          "straight_line_m",
+          "geometry",
+          "waypoints",
+          "traffic_aware",
+          "duration_kind",
+          "dataset_version",
+          "computed_at",
+          "cached",
+          "attribution"
+        ]
+      },
+      "Place": {
+        "type": "object",
+        "properties": {
+          "latitude": {
+            "type": "number",
+            "minimum": 35,
+            "maximum": 43
+          },
+          "longitude": {
+            "type": "number",
+            "minimum": 52,
+            "maximum": 67
+          },
+          "label": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "nominatim"
+            ]
+          },
+          "attribution": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "latitude",
+          "longitude",
+          "label",
+          "source",
+          "attribution"
+        ]
+      },
+      "PlaceList": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Place"
+            }
+          }
+        },
+        "required": [
+          "results"
+        ]
+      },
+      "ReverseResult": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Place"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "result"
+        ]
+      },
+      "Coverage": {
+        "type": "object",
+        "properties": {
+          "covered": {
+            "type": "boolean"
+          },
+          "areas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "city_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "service_area_id": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "required": [
+                "city_id",
+                "service_area_id"
+              ]
+            }
+          }
+        },
+        "required": [
+          "covered",
+          "areas"
+        ]
+      },
+      "ErrorEnvelope": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ErrorDetails"
+              }
+            ],
+            "readOnly": true
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "ErrorDetails": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "readOnly": true
+          },
+          "message": {
+            "type": "string",
+            "readOnly": true
+          },
+          "fields": {
+            "type": "object",
+            "additionalProperties": {},
+            "readOnly": true
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "readOnly": true
+          },
+          "retryable": {
+            "type": "boolean",
+            "readOnly": true
+          }
+        },
+        "required": [
+          "code",
+          "fields",
+          "message",
+          "request_id",
+          "retryable"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "adminSession": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "hyzmat_admin_session",
+        "description": "MFA-protected admin session. Unsafe methods also require CSRF."
+      },
+      "mobileBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "opaque"
+      }
+    }
+  }
+}

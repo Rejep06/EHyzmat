@@ -1,0 +1,15 @@
+.insurance-tabs { display: flex; flex-wrap: wrap; gap: .4rem; border-bottom: 1px solid var(--border); }
+.insurance-tabs a { padding: .55rem .7rem; color: var(--accent-strong); text-decoration: none; border-radius: .5rem; }
+.insurance-tabs a[aria-current="page"] { background: var(--accent-bg); font-weight: 650; }
+.insurance-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 247px), 1fr)); gap: .8rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.insurance-fields label:has(textarea) { grid-column: 1 / -1; }
+.insurance-fields button { grid-column: 1 / -1; justify-self: start; }
+.insurance-dialog { max-width: min(720px, calc(100% - 32px)); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+.insurance-dialog::backdrop { background: #12312e77; }
+.insurance-dialog dl { margin-bottom: 1.1rem; }
+.insurance-dialog dd { white-space: pre-wrap; }
+.insurance-table { min-width: 650px; }
+.insurance-trail { display: grid; gap: .85rem; padding: 0; list-style: none; }
+.insurance-trail li { padding: .65rem .8rem; border: 1px solid var(--border); border-radius: .55rem; }
+
+.insurance-claim-detail:not([hidden]) { display: grid; gap: 18px; min-width: 0; }

@@ -1,0 +1,21 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Runtime data and generated build outputs
+node_modules/
+dist/
+*.mbtiles
+*.osm.pbf
+*.osrm*
+*.dump
+*.dump.age
+*.pem
+*.key

@@ -1,0 +1,793 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Hyzmat Stage12 launch, operator SMS and hosted payment bridge",
+    "version": "12.0.0",
+    "description": "Additive contract; main Stage9x, geo and taxi checkout contracts remain separate. Configuration booleans are not availability/field acceptance evidence."
+  },
+  "paths": {
+    "/api/v1/launch-config": {
+      "get": {
+        "operationId": "launchConfiguration",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "no-store"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LaunchConfig"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Validation, permissions, expiry, rate limit or provider error",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "no-store"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/launch-config": {
+      "get": {
+        "operationId": "adminLaunchConfiguration",
+        "security": [
+          {
+            "admin": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "no-store"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LaunchConfig"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Validation, permissions, expiry, rate limit or provider error",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "no-store"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "Administrative session, CSRF on POST. SMS operations additionally require active global SUPPORT/SUPER_ADMIN + auth.otp.manual_handoff and recent MFA. No plaintext OTP in queue or audit."
+      }
+    },
+    "/api/v1/admin/operations/sms": {
+      "get": {
+        "operationId": "operatorSmsQueue",
+        "security": [
+          {
+            "admin": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "no-store"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SmsQueue"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Validation, permissions, expiry, rate limit or provider error",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "no-store"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "Administrative session, CSRF on POST. SMS operations additionally require active global SUPPORT/SUPER_ADMIN + auth.otp.manual_handoff and recent MFA. No plaintext OTP in queue or audit."
+      }
+    },
+    "/api/v1/admin/operations/sms/{challenge_id}/reveal": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "challenge_id",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "operatorSmsReveal",
+        "security": [
+          {
+            "admin": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "no-store"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SmsReveal"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Validation, permissions, expiry, rate limit or provider error",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "no-store"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SmsRevealInput"
+              }
+            }
+          }
+        },
+        "description": "One-time plaintext reveal. Requires recent MFA, explicit global permission and operator role. Repeated reveal returns 409; never log this response. This action does not send an SMS or verify the phone."
+      }
+    },
+    "/api/v1/admin/operations/sms/{challenge_id}/sent": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "challenge_id",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "operatorSmsMarkSent",
+        "security": [
+          {
+            "admin": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "no-store"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SmsSent"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Validation, permissions, expiry, rate limit or provider error",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "no-store"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "Idempotent operator declaration. Same operator who revealed only; not a carrier delivery receipt."
+      }
+    },
+    "/api/v1/payments/checkout": {
+      "post": {
+        "operationId": "createHostedCheckout",
+        "security": [
+          {
+            "mobile": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "OK",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "no-store"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Checkout"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Validation, permissions, expiry, rate limit or provider error",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "no-store"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckoutInput"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "description": "Disabled by default. Configured and approved HTTP gateway required. Price taken only from the approved plan. Checkout does NOT grant subscription access."
+      }
+    },
+    "/api/v1/payment-webhooks/http": {
+      "post": {
+        "operationId": "httpPaymentCallback",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "no-store"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentReceipt"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Validation, permissions, expiry, rate limit or provider error",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "no-store"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Waiting for matching capture",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "no-store"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentReceipt"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaymentWebhook"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Hyzmat-Payment-Timestamp",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Hyzmat-Payment-Signature",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "HMAC SHA256(secret, timestamp + dot + exact raw body), +/-300 seconds. Reject duplicate JSON keys. 200 processed, 202 refund waiting for capture, 409 requires reconciliation. HTTPS and approved provider required."
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "fields": {
+                "type": "object"
+              },
+              "request_id": {
+                "type": "string",
+                "format": "uuid",
+                "nullable": true
+              },
+              "retryable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "fields",
+              "request_id",
+              "retryable"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "LaunchConfig": {
+        "type": "object",
+        "properties": {
+          "sms_mode": {
+            "type": "string",
+            "enum": [
+              "operator",
+              "provider",
+              "unavailable"
+            ]
+          },
+          "sms_notice": {
+            "type": "string"
+          },
+          "subscription_mode": {
+            "type": "string",
+            "enum": [
+              "free",
+              "paid"
+            ]
+          },
+          "online_payments_available": {
+            "type": "boolean"
+          },
+          "insurance_available": {
+            "type": "boolean"
+          },
+          "map_tiles_configured": {
+            "type": "boolean"
+          },
+          "address_search_configured": {
+            "type": "boolean"
+          },
+          "routing_configured": {
+            "type": "boolean"
+          },
+          "release": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sms_mode",
+          "sms_notice",
+          "subscription_mode",
+          "online_payments_available",
+          "insurance_available",
+          "map_tiles_configured",
+          "address_search_configured",
+          "routing_configured",
+          "release"
+        ]
+      },
+      "SmsQueueItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "WAITING",
+              "RELEASED",
+              "SENT"
+            ]
+          },
+          "mine": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "phone",
+          "created_at",
+          "expires_at",
+          "state",
+          "mine"
+        ]
+      },
+      "SmsQueue": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SmsQueueItem"
+            },
+            "maxItems": 100
+          },
+          "server_time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "limit": {
+            "type": "integer",
+            "enum": [
+              100
+            ]
+          }
+        },
+        "required": [
+          "results",
+          "server_time",
+          "limit"
+        ]
+      },
+      "SmsRevealInput": {
+        "type": "object",
+        "properties": {
+          "phone_confirmed": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "phone_confirmed"
+        ]
+      },
+      "SmsReveal": {
+        "type": "object",
+        "properties": {
+          "phone": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^[0-9]{6}$"
+          },
+          "message": {
+            "type": "string"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "server_time": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "phone",
+          "code",
+          "message",
+          "expires_at",
+          "server_time"
+        ]
+      },
+      "SmsSent": {
+        "type": "object",
+        "properties": {
+          "operator_sent_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "operator_sent_at"
+        ]
+      },
+      "CheckoutInput": {
+        "type": "object",
+        "properties": {
+          "plan_version_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "plan_version_id"
+        ],
+        "additionalProperties": false
+      },
+      "Checkout": {
+        "type": "object",
+        "properties": {
+          "intent_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "checkout_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "amount_minor": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "currency": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "intent_id",
+          "checkout_url",
+          "expires_at",
+          "amount_minor",
+          "currency",
+          "status"
+        ]
+      },
+      "PaymentWebhook": {
+        "type": "object",
+        "properties": {
+          "intent_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "external_event_id": {
+            "type": "string"
+          },
+          "external_transaction_id": {
+            "type": "string"
+          },
+          "external_refund_id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "CAPTURED",
+              "REFUNDED"
+            ]
+          },
+          "amount_minor": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "currency": {
+            "type": "string"
+          },
+          "payee": {
+            "type": "string"
+          },
+          "fee_minor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "insurance_transit_minor": {
+            "type": "integer",
+            "enum": [
+              0
+            ]
+          },
+          "occurred_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "intent_id",
+          "external_event_id",
+          "external_transaction_id",
+          "kind",
+          "amount_minor",
+          "currency",
+          "payee",
+          "occurred_at"
+        ],
+        "additionalProperties": false
+      },
+      "PaymentReceipt": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "outcome": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "outcome"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "admin": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "hyzmat_admin_session"
+      },
+      "mobile": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

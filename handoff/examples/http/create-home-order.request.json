@@ -1,0 +1,8 @@
+{
+  "category_id": "11110000-0000-4000-8000-000000000001",
+  "city_id": "11110000-0000-4000-8000-000000000002",
+  "assignment_mode": "DIRECT",
+  "pricing_model": "FIXED",
+  "detail": {"description": "Синтетический заказ", "address": "Тестовый адрес"},
+  "terms": {"amount_minor": 1800, "currency": "TMT"}
+}

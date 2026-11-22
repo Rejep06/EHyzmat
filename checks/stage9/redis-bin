@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+home=${HYZMAT_STAGE9_HOME:?}
+root="$home"/redis
+runtime=${HYZMAT_STAGE9_TEST_ROOT:-$home}
+tool=$1
+shift
+exec bwrap --ro-bind "$root" / --dev /dev --proc /proc --bind "$runtime" /data --setenv HOME /data -- "/usr/local/bin/$tool" "$@"

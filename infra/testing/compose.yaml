@@ -1,0 +1,4 @@
+# Fresh project per invocation, no host ports and no shared production volumes.
+services:
+  api:
+    ports: !reset []

@@ -1,0 +1,23 @@
+.finance-tabs { display: flex; gap: 7px; flex-wrap: wrap; }
+.finance-tabs a { border-radius: 7px; text-decoration: none; padding: 8px 11px; }
+.finance-tabs a[aria-current=page] { background: var(--accent-bg); font-weight: 700; }
+.finance-form { display: grid; gap: 11px; max-width: 780px; }
+.finance-form label { display: grid; gap: 5px; min-width: 0; font-size: .9rem; font-weight: 650; }
+.finance-form label.finance-check { display: flex; align-items: center; width: fit-content; gap: 8px; }
+.finance-form label.finance-check input { width: auto; }
+.finance-form input, .finance-form textarea { padding: 8px 9px; min-width: 0; width: 100%; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 7px; }
+.finance-form fieldset { display: grid; gap: 10px; min-width: 0; padding: 12px; border: 1px solid var(--border); border-radius: 8px; }
+.finance-form button { justify-self: start; }
+.finance-fields { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+.finance-facts { display: grid; margin: 0; }
+.finance-facts>div { border-bottom: 1px solid var(--border); padding: 8px 0; display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.finance-facts dt, .finance-muted { color: var(--muted); }
+.finance-facts dd { overflow-wrap: anywhere; font-weight: 650; margin: 0; }
+.finance-id { min-width: 0; font: .82rem ui-monospace, monospace; overflow-wrap: anywhere; }
+.finance-dialog { color: var(--text); width: min(500px, calc(100vw - 30px)); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+.finance-dialog::backdrop { background: rgb(13 32 26 / 44%); }
+.finance-dialog h2 { margin-top: 0; }
+.finance-result:empty { display: none; }
+.finance-test { border: 1px solid #dec887; background: #fffbec; border-radius: 8px; padding: 11px; color: #66491a; }
+.finance-record { padding: 12px; border-radius: 7px; border: 1px solid var(--border); background: var(--background); margin: 7px 0; }
+@media (max-width: 520px) { .finance-facts>div { grid-template-columns: minmax(0, 1fr); gap: 3px; } }

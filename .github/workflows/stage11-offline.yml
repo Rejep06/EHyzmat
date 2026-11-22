@@ -1,0 +1,45 @@
+name: Stage 11 checkout and admin checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+      - name: Install pinned TypeScript and record runner versions
+        run: |
+          python --version
+          node --version
+          npm install --global typescript@5.9.3
+      - name: Pure module and additive contract checks
+        run: bash checks/production/validate_offline.sh
+  admin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: admin
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+      - name: Require a supported Node runner, install locked dependencies
+        run: |
+          node --version
+          npm ci --engine-strict
+      - name: Check contracts, types, lint, unit tests and production bundle
+        run: |
+          npm run api:check
+          npm run geo:check
+          npm run typecheck
+          npm run lint
+          npm run test
+          npm run build
+# Real HTTPS/backend Playwright e2e runs on the dedicated acceptance environment.
+# This workflow is NOT a substitute for that evidence or for the existing backend.yml.

@@ -1,0 +1,199 @@
+name: hyzmat-production
+
+x-app: &app
+  image: ${HYZMAT_BACKEND_IMAGE:?Set your release backend image tag}
+  build:
+    context: ../../backend
+    dockerfile: ../infra/production/backend.Dockerfile
+    args:
+      PYTHON_IMAGE: ${HYZMAT_PYTHON_IMAGE:?Set scanned Python 3.12.14 trixie image digest}
+      UV_IMAGE: ${HYZMAT_UV_IMAGE:?Set scanned uv image digest}
+  environment: &app-env
+    HYZMAT_ENV: production
+    HYZMAT_SECRET_KEY: ${HYZMAT_SECRET_KEY:?Set HYZMAT_SECRET_KEY}
+    HYZMAT_ADMIN_MFA_KEY: ${HYZMAT_ADMIN_MFA_KEY:?Set HYZMAT_ADMIN_MFA_KEY}
+    HYZMAT_ALLOWED_HOSTS: ${HYZMAT_ALLOWED_HOSTS:?Set HYZMAT_ALLOWED_HOSTS}
+    HYZMAT_PHONE_REGIONS: "${HYZMAT_PHONE_REGIONS:-TM}"
+    HYZMAT_ROUTING_BACKEND: "${HYZMAT_ROUTING_BACKEND:-osrm}"
+    HYZMAT_ROUTING_DATASET_VERSION: "${HYZMAT_ROUTING_DATASET_VERSION:-}"
+    HYZMAT_GEO_TIMEOUT_SECONDS: "${HYZMAT_GEO_TIMEOUT_SECONDS:-3}"
+    HYZMAT_ROUTING_SNAP_RADIUS_M: "${HYZMAT_ROUTING_SNAP_RADIUS_M:-150}"
+    HYZMAT_ROUTING_CACHE_SECONDS: "${HYZMAT_ROUTING_CACHE_SECONDS:-120}"
+    HYZMAT_GEO_REQUESTS_PER_MINUTE: "${HYZMAT_GEO_REQUESTS_PER_MINUTE:-60}"
+    HYZMAT_MAP_TILE_URL_TEMPLATE: "${HYZMAT_MAP_TILE_URL_TEMPLATE:-}"
+    HYZMAT_NOMINATIM_URL: "${HYZMAT_NOMINATIM_URL:-}"
+    HYZMAT_SMS_BACKEND: "${HYZMAT_SMS_BACKEND:-disabled}"
+    HYZMAT_MANUAL_SMS_ACK_RISK: "${HYZMAT_MANUAL_SMS_ACK_RISK:-false}"
+    HYZMAT_MANUAL_SMS_PER_HOUR: "${HYZMAT_MANUAL_SMS_PER_HOUR:-120}"
+    HYZMAT_SMS_HTTP_URL: "${HYZMAT_SMS_HTTP_URL:-}"
+    HYZMAT_SMS_HTTP_TOKEN: "${HYZMAT_SMS_HTTP_TOKEN:-}"
+    HYZMAT_PUSH_BACKEND: "${HYZMAT_PUSH_BACKEND:-disabled}"
+    HYZMAT_PUSH_SMS_FALLBACK: "${HYZMAT_PUSH_SMS_FALLBACK:-false}"
+    HYZMAT_CALL_TURN_URLS: "${HYZMAT_CALL_TURN_URLS:-}"
+    HYZMAT_CALL_TURN_RELAY_NETWORKS: "${HYZMAT_CALL_TURN_RELAY_NETWORKS:-}"
+    HYZMAT_CALL_TURN_SECRET: "${HYZMAT_CALL_TURN_SECRET:-}"
+    HYZMAT_KYC_LOCAL_STORAGE: "${HYZMAT_KYC_LOCAL_STORAGE:-false}"
+    HYZMAT_COMMUNICATIONS_LOCAL_STORAGE: "${HYZMAT_COMMUNICATIONS_LOCAL_STORAGE:-false}"
+    HYZMAT_JOBS_CV_LOCAL_STORAGE: "${HYZMAT_JOBS_CV_LOCAL_STORAGE:-false}"
+    HYZMAT_CASE_EVIDENCE_LOCAL_STORAGE: "${HYZMAT_CASE_EVIDENCE_LOCAL_STORAGE:-false}"
+    HYZMAT_PAYMENT_BACKEND: "${HYZMAT_PAYMENT_BACKEND:-disabled}"
+    HYZMAT_PAYMENT_HTTP_APPROVED: "${HYZMAT_PAYMENT_HTTP_APPROVED:-false}"
+    HYZMAT_PAYMENT_HTTP_URL: "${HYZMAT_PAYMENT_HTTP_URL:-}"
+    HYZMAT_PAYMENT_HTTP_TOKEN: "${HYZMAT_PAYMENT_HTTP_TOKEN:-}"
+    HYZMAT_PAYMENT_HTTP_WEBHOOK_SECRET: "${HYZMAT_PAYMENT_HTTP_WEBHOOK_SECRET:-}"
+    HYZMAT_PAYMENT_HTTP_PAYEE: "${HYZMAT_PAYMENT_HTTP_PAYEE:-}"
+    HYZMAT_PAYMENT_CHECKOUT_HOSTS: "${HYZMAT_PAYMENT_CHECKOUT_HOSTS:-}"
+    HYZMAT_PAYMENT_RETURN_URL: "${HYZMAT_PAYMENT_RETURN_URL:-}"
+    HYZMAT_INSURANCE_BACKEND: "${HYZMAT_INSURANCE_BACKEND:-disabled}"
+    HYZMAT_ORDER_CONFIRM_HOURS: "${HYZMAT_ORDER_CONFIRM_HOURS:-24}"
+    HYZMAT_DB_HOST: db
+    HYZMAT_DB_PORT: "5432"
+    HYZMAT_DB_NAME: hyzmat
+    HYZMAT_DB_USER: hyzmat_app
+    HYZMAT_DB_PASSWORD: ${HYZMAT_DB_APP_PASSWORD:?Set runtime database password}
+    HYZMAT_REDIS_URL: redis://:${HYZMAT_REDIS_PASSWORD:?Set Redis password}@redis:6379/0
+    HYZMAT_TRUSTED_PROXY_CIDRS: 172.29.88.2/32
+    HYZMAT_OSRM_URL: http://osrm:5000
+  volumes:
+    - ../../contracts:/contracts:ro
+  read_only: true
+  tmpfs: [/tmp:size=64m,mode=1777]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  init: true
+  networks: [private, ingress]
+  stop_grace_period: 40s
+  logging:
+    driver: json-file
+    options: {max-size: "10m", max-file: "3"}
+
+services:
+  db:
+    image: ${HYZMAT_POSTGIS_IMAGE:?Set scanned PostgreSQL 17 PostGIS image digest}
+    environment:
+      POSTGRES_DB: hyzmat
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${HYZMAT_DB_BOOTSTRAP_PASSWORD:?Set bootstrap database password}
+      HYZMAT_DB_OWNER_PASSWORD: ${HYZMAT_DB_OWNER_PASSWORD:?Set migration database password}
+      HYZMAT_DB_APP_PASSWORD: ${HYZMAT_DB_APP_PASSWORD:?Set runtime database password}
+    volumes:
+      - database:/var/lib/postgresql/data
+      - ./01-database-roles.sh:/docker-entrypoint-initdb.d/01-hyzmat.sh:ro
+    networks: [private]
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U postgres -d hyzmat']
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+  redis:
+    image: ${HYZMAT_REDIS_IMAGE:?Set scanned Redis image digest}
+    environment:
+      REDIS_PASSWORD: ${HYZMAT_REDIS_PASSWORD:?Set Redis password}
+    command: [sh, -ec, 'exec redis-server --requirepass "$${REDIS_PASSWORD}" --maxmemory 512mb --maxmemory-policy noeviction --save "" --appendonly no']
+    networks: [private]
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD-SHELL, 'REDISCLI_AUTH="$${REDIS_PASSWORD}" redis-cli ping | grep -q PONG']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  migrate:
+    <<: *app
+    environment:
+      <<: *app-env
+      HYZMAT_DB_USER: hyzmat_owner
+      HYZMAT_DB_PASSWORD: ${HYZMAT_DB_OWNER_PASSWORD:?Set migration database password}
+    command: [python, manage.py, migrate, --noinput]
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+  api:
+    <<: *app
+    restart: unless-stopped
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import Request,urlopen; urlopen(Request('http://127.0.0.1:8000/health/ready',headers={'Host':'127.0.0.1'}),timeout=4).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+  worker:
+    <<: *app
+    command: [python, manage.py, run_order_worker]
+    restart: unless-stopped
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, manage.py, check_order_worker]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+  osrm:
+    image: ${HYZMAT_OSRM_IMAGE:?Set the same digest used to prepare the road graph}
+    command: [osrm-routed, --algorithm, mld, --max-viaroute-size, "2", /data/turkmenistan.osrm]
+    volumes:
+      - ${HYZMAT_OSRM_DATA_DIR:?Set an absolute path to the approved graph release}:/data:ro
+    networks: [private]
+    read_only: true
+    tmpfs: [/tmp:size=16m,mode=1777]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+    # OSRM request paths can contain exact coordinates. Do not retain its request log.
+    logging: {driver: none}
+  tiles:
+    profiles: [maps]
+    image: ${HYZMAT_PYTHON_IMAGE:?Set scanned Python image digest}
+    command: [python, /app/tile_server.py]
+    environment:
+      HYZMAT_MBTILES_PATH: /data/map.mbtiles
+      PYTHONDONTWRITEBYTECODE: "1"
+    user: "65532:65532"
+    volumes:
+      - ../geo/tile_server.py:/app/tile_server.py:ro
+      - ${HYZMAT_MBTILES_FILE:-/srv/hyzmat/maps/map.mbtiles}:/data/map.mbtiles:ro
+    networks: [ingress]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+    logging: {driver: none}
+  web:
+    image: ${HYZMAT_ADMIN_IMAGE:?Set your release admin image tag}
+    build:
+      context: ../..
+      dockerfile: infra/production/admin.Dockerfile
+      args:
+        NODE_IMAGE: ${HYZMAT_NODE_IMAGE:?Set scanned Node 22 or 24 image digest}
+        NGINX_IMAGE: ${HYZMAT_NGINX_IMAGE:?Set scanned nginx image digest with envsubst}
+    environment:
+      HYZMAT_PUBLIC_HOST: ${HYZMAT_PUBLIC_HOST:?Set your public hostname}
+    volumes:
+      - ${HYZMAT_TLS_DIR:?Set absolute certificate directory}:/run/tls:ro
+    ports: ["80:8080", "443:8443"]
+    networks:
+      ingress:
+        ipv4_address: 172.29.88.2
+    read_only: true
+    tmpfs: [/tmp:size=64m,mode=1777]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+    depends_on:
+      api: {condition: service_healthy}
+
+volumes:
+  database:
+networks:
+  private: {internal: true}
+  ingress:
+    ipam:
+      config: [{subnet: 172.29.88.0/24}]

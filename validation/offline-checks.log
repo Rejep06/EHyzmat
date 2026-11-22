@@ -1,0 +1,125 @@
+test_bounding_box_is_only_a_guard (__main__.CoordinatesTest.test_bounding_box_is_only_a_guard) ... ok
+test_coordinate_order (__main__.CoordinatesTest.test_coordinate_order) ... ok
+test_haversine_identity_and_symmetry (__main__.CoordinatesTest.test_haversine_identity_and_symmetry) ... ok
+test_invalid_numbers (__main__.CoordinatesTest.test_invalid_numbers) ... ok
+test_invalid_place_does_not_crash (__main__.NominatimContractTest.test_invalid_place_does_not_crash) ... ok
+test_invalid_search_shape (__main__.NominatimContractTest.test_invalid_search_shape) ... ok
+test_query_validation (__main__.NominatimContractTest.test_query_validation) ... ok
+test_reverse_near_border_never_returns_foreign_address (__main__.NominatimContractTest.test_reverse_near_border_never_returns_foreign_address) ... ok
+test_search_limits_country_language_and_results (__main__.NominatimContractTest.test_search_limits_country_language_and_results) ... ok
+test_distance_duration_must_be_finite_nonnegative_numbers (__main__.OSRMContractTest.test_distance_duration_must_be_finite_nonnegative_numbers) ... ok
+test_invalid_geometries (__main__.OSRMContractTest.test_invalid_geometries) ... ok
+test_no_route_and_no_segment_are_not_fallbacks (__main__.OSRMContractTest.test_no_route_and_no_segment_are_not_fallbacks) ... ok
+test_outside_guard_never_calls_provider (__main__.OSRMContractTest.test_outside_guard_never_calls_provider) ... ok
+test_route_fields_units_and_coordinate_order (__main__.OSRMContractTest.test_route_fields_units_and_coordinate_order) ... ok
+test_route_outside_coarse_guard_rejected (__main__.OSRMContractTest.test_route_outside_coarse_guard_rejected) ... ok
+test_routing_has_direction (__main__.OSRMContractTest.test_routing_has_direction) ... ok
+test_snapping_radius_is_enforced_even_for_bad_provider (__main__.OSRMContractTest.test_snapping_radius_is_enforced_even_for_bad_provider) ... ok
+test_timeout_does_not_create_a_straight_line_route (__main__.OSRMContractTest.test_timeout_does_not_create_a_straight_line_route) ... ok
+test_tracking_can_omit_geometry (__main__.OSRMContractTest.test_tracking_can_omit_geometry) ... ok
+test_two_waypoints_required (__main__.OSRMContractTest.test_two_waypoints_required) ... ok
+test_unexpected_responses (__main__.OSRMContractTest.test_unexpected_responses) ... ok
+test_invalid_json_nonfinite_or_html (__main__.TransportTest.test_invalid_json_nonfinite_or_html) ... ok
+test_oversized_response (__main__.TransportTest.test_oversized_response) ... ok
+test_real_loopback_transport_and_redirect_blocking (__main__.TransportTest.test_real_loopback_transport_and_redirect_blocking) ... ok
+test_request_is_bounded_and_carries_idempotency (__main__.TransportTest.test_request_is_bounded_and_carries_idempotency) ... ok
+test_duplicate_headers_and_chains_are_not_trusted (__main__.TrustedProxyTest.test_duplicate_headers_and_chains_are_not_trusted) ... ok
+test_malformed_peer_is_safe (__main__.TrustedProxyTest.test_malformed_peer_is_safe) ... ok
+test_trusted_proxy_sets_secure_scheme_and_real_ip (__main__.TrustedProxyTest.test_trusted_proxy_sets_secure_scheme_and_real_ip) ... ok
+test_untrusted_peer_cannot_spoof_scheme_or_client_ip (__main__.TrustedProxyTest.test_untrusted_peer_cannot_spoof_scheme_or_client_ip) ... ok
+test_websocket_scheme (__main__.TrustedProxyTest.test_websocket_scheme) ... ok
+test_production_sms_needs_tls (__main__.URLTest.test_production_sms_needs_tls) ... ok
+test_public_demos_are_not_allowed (__main__.URLTest.test_public_demos_are_not_allowed) ... ok
+test_reject_unsafe_urls (__main__.URLTest.test_reject_unsafe_urls) ... ok
+test_valid_internal_and_tls_urls (__main__.URLTest.test_valid_internal_and_tls_urls) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.546s
+
+OK
+test_bounds (__main__.TilesTest.test_bounds) ... ok
+test_conditional_get (__main__.TilesTest.test_conditional_get) ... ok
+test_get_png (__main__.TilesTest.test_get_png) ... ok
+test_head (__main__.TilesTest.test_head) ... ok
+test_missing_tile (__main__.TilesTest.test_missing_tile) ... ok
+test_no_arbitrary_paths (__main__.TilesTest.test_no_arbitrary_paths) ... ok
+test_reject_non_png (__main__.TilesTest.test_reject_non_png) ... ok
+test_vector_file_rejected (__main__.TilesTest.test_vector_file_rejected) ... ok
+test_xyz_to_tms (__main__.TilesTest.test_xyz_to_tms) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.531s
+
+OK
+Geo contract and TypeScript types are current.
+TAP version 13
+# Subtest: coordinates parse decimal comma and whitespace
+ok 1 - coordinates parse decimal comma and whitespace
+  ---
+  duration_ms: 1.615791
+  type: 'test'
+  ...
+# Subtest: blank coordinates are not zero
+ok 2 - blank coordinates are not zero
+  ---
+  duration_ms: 0.164587
+  type: 'test'
+  ...
+# Subtest: reject NaN, Infinity, exponent and code
+ok 3 - reject NaN, Infinity, exponent and code
+  ---
+  duration_ms: 0.303456
+  type: 'test'
+  ...
+# Subtest: reject coordinates outside coarse TM box and reversed coordinate order
+ok 4 - reject coordinates outside coarse TM box and reversed coordinate order
+  ---
+  duration_ms: 0.196846
+  type: 'test'
+  ...
+# Subtest: projection round trip at several zoom levels
+ok 5 - projection round trip at several zoom levels
+  ---
+  duration_ms: 0.4192
+  type: 'test'
+  ...
+# Subtest: fit cities into viewport
+ok 6 - fit cities into viewport
+  ---
+  duration_ms: 1.323706
+  type: 'test'
+  ...
+# Subtest: empty or nonfinite route geometry cannot fit
+ok 7 - empty or nonfinite route geometry cannot fit
+  ---
+  duration_ms: 0.155464
+  type: 'test'
+  ...
+# Subtest: large allowed geometry does not overflow call stack
+ok 8 - large allowed geometry does not overflow call stack
+  ---
+  duration_ms: 26.69207
+  type: 'test'
+  ...
+# Subtest: only same origin tile templates accepted
+ok 9 - only same origin tile templates accepted
+  ---
+  duration_ms: 0.413572
+  type: 'test'
+  ...
+# Subtest: tile indexes and zoom must be within bounds
+ok 10 - tile indexes and zoom must be within bounds
+  ---
+  duration_ms: 0.386241
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 106.727007
+Offline checks passed. Full Django/PostGIS/Redis, UI, Docker and local field acceptance are NOT implied.

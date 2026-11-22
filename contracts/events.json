@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hyzmat WebSocket event v1",
+  "description": "Invalidation events delivered through the authenticated inbox and WebSocket. Recipient authorization is checked separately from schema validation.",
+  "x-implementation-status": "complete",
+  "x-implemented-stage-2": [
+    "order.published", "order.assigned", "order.updated", "order.cancelled",
+    "agreement.proposed", "agreement.accepted", "message.created"
+  ],
+  "x-implemented-stage-3": [
+    "order.published", "order.assigned", "order.updated", "order.cancelled", "offer.created",
+    "agreement.proposed", "agreement.accepted", "message.created"
+  ],
+  "x-implemented-stage-4": [
+    "order.published", "order.assigned", "order.updated", "order.cancelled", "offer.created",
+    "agreement.proposed", "agreement.accepted", "message.created", "delivery.delivered",
+    "delivery.returned"
+  ],
+  "x-implemented-stage-5": [
+    "order.published", "order.assigned", "order.updated", "order.cancelled", "offer.created",
+    "agreement.proposed", "agreement.accepted", "message.created", "delivery.delivered",
+    "delivery.returned", "appointment.booked", "appointment.rescheduled",
+    "appointment.cancelled", "appointment.reminder"
+  ],
+  "x-implemented-stage-6": [
+    "order.published", "order.assigned", "order.updated", "order.cancelled", "offer.created",
+    "agreement.proposed", "agreement.accepted", "message.created", "delivery.delivered",
+    "delivery.returned", "appointment.booked", "appointment.rescheduled", "appointment.cancelled",
+    "appointment.reminder", "vacancy.published", "vacancy.closed", "job.application.created",
+    "job.application.updated", "job.message.created"
+  ],
+  "x-implemented-stage-7": [
+    "order.published", "order.assigned", "order.updated", "order.cancelled", "offer.created",
+    "agreement.proposed", "agreement.accepted", "message.created", "delivery.delivered",
+    "delivery.returned", "appointment.booked", "appointment.rescheduled", "appointment.cancelled",
+    "appointment.reminder", "vacancy.published", "vacancy.closed", "job.application.created",
+    "job.application.updated", "job.message.created", "call.updated", "complaint.updated",
+    "restriction.updated", "remedial.updated"
+  ],
+  "x-implemented-stage-8": [
+    "order.published", "order.assigned", "order.updated", "order.cancelled", "offer.created",
+    "agreement.proposed", "agreement.accepted", "message.created", "delivery.delivered",
+    "delivery.returned", "appointment.booked", "appointment.rescheduled", "appointment.cancelled",
+    "appointment.reminder", "vacancy.published", "vacancy.closed", "job.application.created",
+    "job.application.updated", "job.message.created", "call.updated", "complaint.updated",
+    "restriction.updated", "remedial.updated", "entitlements.changed", "coverage.updated"
+  ],
+  "x-delivery": {
+    "inbox": "/api/v1/notifications",
+    "websocket": "/ws/v1/events",
+    "authorization": "Authorization: Bearer <mobile access token>",
+    "cursor": "Optional after query parameter with the last processed event_id",
+    "semantics": "At-least-once consumption. Recheck the authorized resource snapshot after a version gap."
+  },
+  "x-event-streams": {
+    "order.published": {"entity": "Order", "audience": "client and currently invited executors"},
+    "order.assigned": {"entity": "Order", "audience": "client and assigned executor"},
+    "order.updated": {"entity": "Order", "audience": "authorized order participants"},
+    "order.cancelled": {"entity": "Order", "audience": "affected authorized participants"},
+    "delivery.delivered": {"entity": "Order", "audience": "sender and assigned courier"},
+    "delivery.returned": {"entity": "Order", "audience": "sender and assigned courier"},
+    "offer.created": {"entity": "Offer", "audience": "author and order client"},
+    "agreement.proposed": {"entity": "OrderAgreement", "audience": "parties to this agreement"},
+    "agreement.accepted": {"entity": "OrderAgreement", "audience": "parties to this agreement"},
+    "message.created": {"entity": "Message", "audience": "currently authorized conversation participants"},
+    "call.updated": {"entity": "Call", "audience": "authorized call participants"},
+    "entitlements.changed": {"entity": "User", "audience": "owner"},
+    "complaint.updated": {"entity": "Complaint", "audience": "reporter and any explicitly included case respondent"},
+    "restriction.updated": {"entity": "Restriction", "audience": "account affected by the restriction"},
+    "remedial.updated": {"entity": "RemedialVisit", "audience": "original customer and invited executor"},
+    "coverage.updated": {"entity": "OrderCoverageSnapshot", "audience": "covered parties and explicitly authorized staff"},
+    "appointment.booked": {"entity": "AppointmentBooking", "audience": "customer and authorized provider side"},
+    "appointment.rescheduled": {"entity": "AppointmentBooking", "audience": "customer and affected authorized provider side"},
+    "appointment.cancelled": {"entity": "AppointmentBooking", "audience": "customer and affected authorized provider side"},
+    "appointment.reminder": {"entity": "AppointmentBooking", "audience": "customer and currently authorized provider side"},
+    "vacancy.published": {"entity": "Vacancy", "audience": "authorized employer side"},
+    "vacancy.closed": {"entity": "Vacancy", "audience": "authorized employer side and affected candidates"},
+    "job.application.created": {"entity": "JobApplication", "audience": "candidate and authorized employer side"},
+    "job.application.updated": {"entity": "JobApplication", "audience": "currently authorized candidate and employer side"},
+    "job.message.created": {"entity": "JobMessage", "audience": "currently authorized job conversation participants"}
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_id", "type", "schema_version", "entity_id", "entity_version", "occurred_at", "payload"],
+  "properties": {
+    "event_id": {"$ref": "#/$defs/uuid"},
+    "type": {"type": "string"},
+    "schema_version": {"const": 1, "type": "integer"},
+    "entity_id": {"$ref": "#/$defs/uuid"},
+    "entity_version": {"type": "integer", "minimum": 1},
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+    },
+    "payload": {"type": "object"}
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "type": {
+          "enum": [
+            "order.published", "order.assigned", "order.updated", "order.cancelled", "entitlements.changed",
+            "complaint.updated", "appointment.booked", "appointment.rescheduled", "appointment.cancelled",
+            "vacancy.published", "vacancy.closed", "delivery.delivered", "delivery.returned",
+            "appointment.reminder", "restriction.updated", "remedial.updated"
+          ]
+        },
+        "payload": {"type": "object", "maxProperties": 0}
+      }
+    },
+    {
+      "properties": {
+        "type": {"enum": ["offer.created", "agreement.proposed", "agreement.accepted", "coverage.updated"]},
+        "payload": {
+          "type": "object",
+          "required": ["order_id"],
+          "properties": {"order_id": {"$ref": "#/$defs/uuid"}},
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": {"enum": ["message.created", "call.updated", "job.message.created"]},
+        "payload": {
+          "type": "object",
+          "required": ["conversation_id"],
+          "properties": {"conversation_id": {"$ref": "#/$defs/uuid"}},
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": {"enum": ["job.application.created", "job.application.updated"]},
+        "payload": {
+          "type": "object",
+          "required": ["vacancy_id"],
+          "properties": {"vacancy_id": {"$ref": "#/$defs/uuid"}},
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "uuid": {"type": "string", "format": "uuid"}
+  }
+}

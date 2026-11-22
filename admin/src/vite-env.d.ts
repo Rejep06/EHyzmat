@@ -1,0 +1,1 @@
+declare const __HYZMAT_LOCAL_TEST_UPSTREAM__: boolean

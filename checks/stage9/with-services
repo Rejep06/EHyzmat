@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=${HYZMAT_STAGE9_HOME:?Set HYZMAT_STAGE9_HOME to the test working directory.}
+scripts=$(cd "$(dirname "$0")" && pwd)
+HYZMAT_STAGE9_TEST_ROOT=$(mktemp -d "$root/run.XXXXXX")
+export HYZMAT_STAGE9_TEST_ROOT
+export HYZMAT_STAGE9_PG="$scripts/pg"
+export HYZMAT_STAGE9_REDIS="$scripts/redis-bin"
+export HYZMAT_ENV=test HYZMAT_DB_HOST=127.0.0.1
+export HYZMAT_DB_USER=hyzmat HYZMAT_DB_NAME=hyzmat_stage9
+export HYZMAT_DB_PASSWORD="$(openssl rand -hex 24)"
+read -r HYZMAT_DB_PORT redis_port < <(python3 - <<'PY'
+import socket
+with socket.socket() as pg, socket.socket() as redis:
+    pg.bind(('127.0.0.1',0))
+    redis.bind(('127.0.0.1',0))
+    print(pg.getsockname()[1],redis.getsockname()[1])
+PY
+)
+export HYZMAT_DB_PORT
+export HYZMAT_REDIS_URL="redis://127.0.0.1:$redis_port/0"
+export HYZMAT_ALLOWED_HOSTS=localhost,127.0.0.1,testserver
+export PGPASSWORD="$HYZMAT_DB_PASSWORD"
+
+finish() {
+    prior=$?
+    trap - EXIT
+    if [[ -n ${pg_pid:-} ]]; then
+       "$HYZMAT_STAGE9_PG" pg_ctl -D /data/postgres/cluster -m fast stop >/dev/null 2>&1 || kill "$pg_pid" 2>/dev/null || true
+    fi
+    if [[ -n ${redis_pid:-} ]]; then
+       "$HYZMAT_STAGE9_REDIS" redis-cli -p "$redis_port" shutdown nosave >/dev/null 2>&1 || kill "$redis_pid" 2>/dev/null || true
+    fi
+    wait 2>/dev/null || true
+    if ((prior != 0)); then
+        printf 'Service launcher run directory %s\n' "$HYZMAT_STAGE9_TEST_ROOT" >&2
+    else
+        rm -rf "$HYZMAT_STAGE9_TEST_ROOT"
+    fi
+    exit "$prior"
+}
+trap finish EXIT
+mkdir "$HYZMAT_STAGE9_TEST_ROOT"/{postgres,redis}
+(
+    umask 077
+    printf '%s\n' "$HYZMAT_DB_PASSWORD" > "$HYZMAT_STAGE9_TEST_ROOT/pg-pass"
+)
+"$HYZMAT_STAGE9_PG" initdb --pgdata=/data/postgres/cluster --username="$HYZMAT_DB_USER" --auth=scram-sha-256 --pwfile=/data/pg-pass --locale=C.UTF-8 --encoding=UTF8 --no-sync >"$HYZMAT_STAGE9_TEST_ROOT/initdb.log" 2>&1
+rm "$HYZMAT_STAGE9_TEST_ROOT/pg-pass"
+"$HYZMAT_STAGE9_PG" postgres -D /data/postgres/cluster -h "$HYZMAT_DB_HOST" -p "$HYZMAT_DB_PORT" -c unix_socket_directories= >"$HYZMAT_STAGE9_TEST_ROOT/postgres.log" 2>&1 &
+pg_pid=$!
+"$HYZMAT_STAGE9_REDIS" redis-server --bind 127.0.0.1 --port "$redis_port" --protected-mode yes --save '' --appendonly no >"$HYZMAT_STAGE9_TEST_ROOT/redis.log" 2>&1 &
+redis_pid=$!
+for attempt in {1..50}; do
+    if "$HYZMAT_STAGE9_PG" pg_isready -h "$HYZMAT_DB_HOST" -p "$HYZMAT_DB_PORT" -U "$HYZMAT_DB_USER" &&
+        [[ $("$HYZMAT_STAGE9_REDIS" redis-cli -p "$redis_port" ping) == PONG ]]; then
+        break
+    fi
+    sleep .1
+done >"$HYZMAT_STAGE9_TEST_ROOT/readiness.log" 2>&1
+"$HYZMAT_STAGE9_PG" createdb -h "$HYZMAT_DB_HOST" -p "$HYZMAT_DB_PORT" -U "$HYZMAT_DB_USER" "$HYZMAT_DB_NAME"
+"$@"

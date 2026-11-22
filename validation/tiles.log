@@ -1,0 +1,14 @@
+test_bounds (__main__.TilesTest.test_bounds) ... ok
+test_conditional_get (__main__.TilesTest.test_conditional_get) ... ok
+test_get_png (__main__.TilesTest.test_get_png) ... ok
+test_head (__main__.TilesTest.test_head) ... ok
+test_missing_tile (__main__.TilesTest.test_missing_tile) ... ok
+test_no_arbitrary_paths (__main__.TilesTest.test_no_arbitrary_paths) ... ok
+test_reject_non_png (__main__.TilesTest.test_reject_non_png) ... ok
+test_vector_file_rejected (__main__.TilesTest.test_vector_file_rejected) ... ok
+test_xyz_to_tms (__main__.TilesTest.test_xyz_to_tms) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.529s
+
+OK

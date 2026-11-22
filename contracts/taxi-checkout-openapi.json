@@ -1,0 +1,1538 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Hyzmat Taxi Checkout Extension",
+    "version": "1.0.0",
+    "description": "Stage 11 additive contract. Existing order/offer/accept/cancel APIs remain in OpenAPI 0.11.0. IMPORTANT: production rejects legacy unquoted taxi creation. Update the customer app to /taxi/bookings before enabling traffic."
+  },
+  "paths": {
+    "/api/v1/taxi/quotes": {
+      "post": {
+        "operationId": "createTaxiQuote",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Single-use owner-bound quote for two points in the same approved city. No order is created. Requires an enabled city/category tariff and working road router.",
+        "responses": {
+          "201": {
+            "description": "Success. Monetary values are integer TMT minor units (100 = 1 TMT).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quote"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuoteInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/taxi/bookings": {
+      "post": {
+        "operationId": "bookTaxi",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Atomically consume quote, create and publish one taxi order. Omitted amount uses server recommendation. Retry identical body/key after lost response. URGENT assigns the first eligible accepter at customer price. STANDARD requires explicit selection of driver offer. No scheduled reservations here.",
+        "responses": {
+          "201": {
+            "description": "Success. Monetary values are integer TMT minor units (100 = 1 TMT).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quoted current version."
+              }
+            }
+          },
+          "400": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookingInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{order_id}/taxi-checkout": {
+      "get": {
+        "operationId": "getTaxiCheckout",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Authorised participant projection; use server_time and monotonic elapsed time, not device wall-clock. Always refresh main order after an event or 412.",
+        "responses": {
+          "200": {
+            "description": "Success. Monetary values are integer TMT minor units (100 = 1 TMT).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Checkout"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "order_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/orders/{order_id}/taxi-checkout": {
+      "get": {
+        "operationId": "adminTaxiCheckout",
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "Success. Monetary values are integer TMT minor units (100 = 1 TMT).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Checkout"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "order_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/taxi/cities/{city_id}/categories/{category_id}/tariff": {
+      "get": {
+        "operationId": "getCityTaxiTariff",
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "Success. Monetary values are integer TMT minor units (100 = 1 TMT).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TariffPage"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quoted current version."
+              }
+            }
+          },
+          "400": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "category_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "city_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "reviseCityTaxiTariff",
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "description": "Scoped catalog.categories.manage permission and recent MFA required. Append-only revision; disabled stops new quotes/bookings, does not change existing agreements. If no version exists, If-Match is quoted 0.",
+        "responses": {
+          "201": {
+            "description": "Success. Monetary values are integer TMT minor units (100 = 1 TMT).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TariffReceipt"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quoted current version."
+              }
+            }
+          },
+          "400": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request rejected; inspect error.code. Never substitute a straight-line fare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "category_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "city_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\"[0-9]+\"$"
+            }
+          },
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TariffInput"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Point": {
+        "type": "object",
+        "properties": {
+          "latitude": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "longitude": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "address": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "landmark": {
+            "type": "string",
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "latitude",
+          "longitude"
+        ],
+        "additionalProperties": false
+      },
+      "QuoteInput": {
+        "type": "object",
+        "properties": {
+          "city_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "category_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "pickup": {
+            "$ref": "#/components/schemas/Point"
+          },
+          "dropoff": {
+            "$ref": "#/components/schemas/Point"
+          }
+        },
+        "required": [
+          "city_id",
+          "category_id",
+          "pickup",
+          "dropoff"
+        ],
+        "additionalProperties": false
+      },
+      "FareRules": {
+        "type": "object",
+        "properties": {
+          "base_minor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "per_km_minor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "per_minute_minor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minimum_minor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "maximum_minor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "rounding_minor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "offer_floor_bps": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "offer_ceiling_bps": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "quote_seconds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "urgent_search_seconds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "standard_search_seconds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "invitation_seconds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "offer_seconds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "max_distance_m": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "base_minor",
+          "per_km_minor",
+          "per_minute_minor",
+          "minimum_minor",
+          "maximum_minor",
+          "rounding_minor",
+          "offer_floor_bps",
+          "offer_ceiling_bps",
+          "quote_seconds",
+          "urgent_search_seconds",
+          "standard_search_seconds",
+          "invitation_seconds",
+          "offer_seconds",
+          "max_distance_m"
+        ],
+        "additionalProperties": false
+      },
+      "Detail": {
+        "type": "object",
+        "properties": {
+          "pickup": {
+            "$ref": "#/components/schemas/Point"
+          },
+          "dropoff": {
+            "$ref": "#/components/schemas/Point"
+          },
+          "passenger_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8,
+            "default": 1
+          },
+          "luggage_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20,
+            "default": 0
+          },
+          "comment": {
+            "type": "string",
+            "maxLength": 800
+          }
+        },
+        "required": [
+          "pickup",
+          "dropoff"
+        ],
+        "additionalProperties": false
+      },
+      "BookingInput": {
+        "type": "object",
+        "properties": {
+          "city_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "category_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "quote_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "service_area_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "ride_mode": {
+            "type": "string",
+            "enum": [
+              "URGENT",
+              "STANDARD"
+            ],
+            "default": "URGENT"
+          },
+          "detail": {
+            "$ref": "#/components/schemas/Detail"
+          },
+          "terms": {
+            "type": "object",
+            "properties": {
+              "amount_minor": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000000
+              },
+              "currency": {
+                "type": "string",
+                "enum": [
+                  "TMT"
+                ],
+                "default": "TMT"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "custom_fields": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "city_id",
+          "category_id",
+          "quote_id",
+          "detail"
+        ],
+        "additionalProperties": false
+      },
+      "Receipt": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "replayed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "order_id",
+          "status_version",
+          "replayed"
+        ],
+        "additionalProperties": false
+      },
+      "Tariff": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "city_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "category_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "rules": {
+            "$ref": "#/components/schemas/FareRules"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "city_id",
+          "category_id",
+          "version",
+          "enabled",
+          "rules",
+          "reason",
+          "created_at"
+        ],
+        "additionalProperties": false
+      },
+      "TariffInput": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "rules": {
+            "$ref": "#/components/schemas/FareRules"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "enabled",
+          "rules",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "TariffPage": {
+        "type": "object",
+        "properties": {
+          "current": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Tariff"
+              }
+            ],
+            "nullable": true
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Tariff"
+            },
+            "maxItems": 20
+          }
+        },
+        "required": [
+          "current",
+          "history"
+        ],
+        "additionalProperties": false
+      },
+      "TariffReceipt": {
+        "type": "object",
+        "properties": {
+          "tariff": {
+            "$ref": "#/components/schemas/Tariff"
+          },
+          "replayed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "tariff",
+          "replayed"
+        ],
+        "additionalProperties": false
+      },
+      "Quote": {
+        "type": "object",
+        "properties": {
+          "quote_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tariff_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tariff_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "city_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "category_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "TMT"
+            ]
+          },
+          "recommended_amount_minor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000000
+          },
+          "minimum_offer_minor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000000
+          },
+          "maximum_offer_minor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000000
+          },
+          "rounding_minor": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "distance_m": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "duration_seconds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "traffic_aware": {
+            "type": "boolean",
+            "enum": [
+              false
+            ]
+          },
+          "breakdown": {
+            "type": "object",
+            "properties": {
+              "base_minor": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000000
+              },
+              "distance_minor": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000000
+              },
+              "time_minor": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000000
+              },
+              "minimum_and_rounding_minor": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000000
+              }
+            },
+            "required": [
+              "base_minor",
+              "distance_minor",
+              "time_minor",
+              "minimum_and_rounding_minor"
+            ],
+            "additionalProperties": false
+          },
+          "rules": {
+            "$ref": "#/components/schemas/FareRules"
+          },
+          "dataset_version": {
+            "type": "string"
+          },
+          "route_computed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "server_time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "route": {
+            "type": "object",
+            "description": "OSRM geometry in longitude,latitude order; not a pickup ETA."
+          },
+          "modes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "URGENT",
+                "STANDARD"
+              ]
+            }
+          },
+          "default_mode": {
+            "type": "string",
+            "enum": [
+              "URGENT",
+              "STANDARD"
+            ]
+          }
+        },
+        "required": [
+          "quote_id",
+          "tariff_id",
+          "tariff_version",
+          "city_id",
+          "category_id",
+          "currency",
+          "recommended_amount_minor",
+          "minimum_offer_minor",
+          "maximum_offer_minor",
+          "rounding_minor",
+          "distance_m",
+          "duration_seconds",
+          "traffic_aware",
+          "breakdown",
+          "rules",
+          "dataset_version",
+          "route_computed_at",
+          "server_time",
+          "expires_at",
+          "route",
+          "modes",
+          "default_mode"
+        ],
+        "additionalProperties": false
+      },
+      "Checkout": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string"
+          },
+          "status_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "server_time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ride_mode": {
+            "type": "string",
+            "enum": [
+              "URGENT",
+              "STANDARD"
+            ],
+            "nullable": true
+          },
+          "search_expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "search_remaining_seconds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "search_expired": {
+            "type": "boolean"
+          },
+          "requires_client_confirmation": {
+            "type": "boolean"
+          },
+          "recommended_amount_minor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000000,
+            "nullable": true
+          },
+          "initial_amount_minor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000000,
+            "nullable": true
+          },
+          "minimum_offer_minor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000000,
+            "nullable": true
+          },
+          "maximum_offer_minor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000000,
+            "nullable": true
+          },
+          "rounding_minor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000000,
+            "nullable": true
+          },
+          "tariff_version": {
+            "type": "integer",
+            "minimum": 0,
+            "nullable": true
+          },
+          "distance_m": {
+            "type": "integer",
+            "minimum": 0,
+            "nullable": true
+          },
+          "duration_seconds": {
+            "type": "integer",
+            "minimum": 0,
+            "nullable": true
+          },
+          "price_source": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "SERVER",
+              "CLIENT",
+              null
+            ]
+          },
+          "traffic_aware": {
+            "type": "boolean",
+            "enum": [
+              false
+            ]
+          },
+          "offer_seconds": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "order_id",
+          "status",
+          "status_version",
+          "server_time",
+          "ride_mode",
+          "search_expires_at",
+          "search_remaining_seconds",
+          "search_expired",
+          "requires_client_confirmation",
+          "recommended_amount_minor",
+          "initial_amount_minor",
+          "minimum_offer_minor",
+          "maximum_offer_minor",
+          "rounding_minor",
+          "tariff_version",
+          "distance_m",
+          "duration_seconds",
+          "price_source",
+          "traffic_aware",
+          "offer_seconds"
+        ],
+        "additionalProperties": false
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "fields": {
+                "type": "object"
+              },
+              "request_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "retryable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "fields",
+              "request_id",
+              "retryable"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      },
+      "adminSession": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "sessionid"
+      }
+    }
+  }
+}

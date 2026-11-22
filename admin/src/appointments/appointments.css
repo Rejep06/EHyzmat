@@ -1,0 +1,11 @@
+.appointment-tabs a { padding: 7px 11px; border-radius: 7px; font-weight: 650; }
+.appointment-tabs a[aria-current="page"] { color: var(--accent-strong); background: var(--accent-bg); text-decoration: none; }
+.appointment-table { margin-bottom: 12px; }
+.appointment-table table { min-width: 570px; }
+.appointment-id { overflow-wrap: anywhere; }
+.appointment-filters { max-width: none; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); }
+.appointment-filters .op-actions, .appointment-filter-error { grid-column: 1 / -1; }
+.appointment-filter-error { color: var(--danger); }
+.appointment-detail-links { margin-top: 14px; }
+.appointment-alternatives { display: grid; gap: 10px; }
+.appointment-alternatives li { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }

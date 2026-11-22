@@ -1,0 +1,75 @@
+{
+  "release_manifest_sha256": "REPLACE_AFTER_VALIDATION",
+  "checks": {
+    "full_backend_regression": {
+      "status": "NOT_RUN",
+      "reviewer": "",
+      "reviewed_at": "",
+      "evidence_file": "",
+      "sha256": ""
+    },
+    "admin_build_e2e": {
+      "status": "NOT_RUN",
+      "reviewer": "",
+      "reviewed_at": "",
+      "evidence_file": "",
+      "sha256": ""
+    },
+    "security_review": {
+      "status": "NOT_RUN",
+      "reviewer": "",
+      "reviewed_at": "",
+      "evidence_file": "",
+      "sha256": ""
+    },
+    "road_field_acceptance": {
+      "status": "NOT_RUN",
+      "reviewer": "",
+      "reviewed_at": "",
+      "evidence_file": "",
+      "sha256": ""
+    },
+    "sms_local_sim_delivery": {
+      "status": "NOT_RUN",
+      "reviewer": "",
+      "reviewed_at": "",
+      "evidence_file": "",
+      "sha256": ""
+    },
+    "private_upload_access_scanning": {
+      "status": "NOT_RUN",
+      "reviewer": "",
+      "reviewed_at": "",
+      "evidence_file": "",
+      "sha256": ""
+    },
+    "mobile_foreground_background_delivery": {
+      "status": "NOT_RUN",
+      "reviewer": "",
+      "reviewed_at": "",
+      "evidence_file": "",
+      "sha256": ""
+    },
+    "backup_restore_drill": {
+      "status": "NOT_RUN",
+      "reviewer": "",
+      "reviewed_at": "",
+      "evidence_file": "",
+      "sha256": ""
+    },
+    "load_failure_recovery": {
+      "status": "NOT_RUN",
+      "reviewer": "",
+      "reviewed_at": "",
+      "evidence_file": "",
+      "sha256": ""
+    },
+    "operations_legal_signoff": {
+      "status": "NOT_RUN",
+      "reviewer": "",
+      "reviewed_at": "",
+      "evidence_file": "",
+      "sha256": ""
+    }
+  }
+}

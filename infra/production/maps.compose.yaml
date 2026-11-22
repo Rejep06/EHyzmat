@@ -1,0 +1,73 @@
+# Stage 12: all browser tiles stay on the application origin.
+services:
+  tiles:
+    image: ${HYZMAT_MAP_GATEWAY_IMAGE:-hyzmat-map-gateway:stage12}
+    build:
+      context: ../..
+      dockerfile: infra/maps/map-gateway.Dockerfile
+      args:
+        PYTHON_IMAGE: ${HYZMAT_PYTHON_IMAGE:?Set Python image}
+    command: [python, /app/map_gateway.py]
+    environment:
+      HYZMAT_MBTILES_PATH: "${HYZMAT_PNG_ARCHIVE_CONTAINER_PATH:-}"
+      HYZMAT_RENDERER_URL: http://map-renderer:8080/styles/hyzmat
+    # Overrides old PNG-file-only mount; directory supports optional raster export.
+    volumes: !override
+      - ${HYZMAT_MAP_RELEASE_DIR:?Set basemap release directory}:/data:ro
+    networks: [ingress, private]
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8080/health/live',timeout=3).close()"]
+      interval: 15s
+      timeout: 4s
+      retries: 5
+  map-renderer:
+    profiles: [maps]
+    image: ${HYZMAT_TILESERVER_IMAGE:?Set digest-pinned full TileServer GL image}
+    command: [--config, /data/config.json, --port, "8080"]
+    volumes:
+      - ${HYZMAT_MAP_RELEASE_DIR:?Set basemap release directory}:/data:ro
+    networks: [private]
+    restart: unless-stopped
+    # Chromium/MapLibre native requires a writable temporary directory.
+    tmpfs: [/tmp:size=256m,mode=1777]
+    security_opt: [no-new-privileges:true]
+    logging: {driver: none}
+  geocoder:
+    profiles: [maps]
+    image: ${HYZMAT_NOMINATIM_IMAGE:?Set digest-pinned Nominatim 5.3 image}
+    environment:
+      PBF_PATH: /data/turkmenistan.osm.pbf
+      NOMINATIM_PASSWORD: ${HYZMAT_GEOCODER_PASSWORD:?Set distinct geocoder DB password}
+      IMPORT_STYLE: full
+      IMPORT_WIKIPEDIA: "false"
+      IMPORT_SECONDARY_WIKIPEDIA: "false"
+      IMPORT_US_POSTCODES: "false"
+      IMPORT_GB_POSTCODES: "false"
+      IMPORT_TIGER_ADDRESSES: "false"
+      NOMINATIM_SERVE_DEBUG_OUTPUT: "no"
+      UPDATE_MODE: none
+      THREADS: "${HYZMAT_GEOCODER_THREADS:-2}"
+      GUNICORN_WORKERS: "2"
+      POSTGRES_SHARED_BUFFERS: 512MB
+      POSTGRES_MAINTENANCE_WORK_MEM: 1GB
+      POSTGRES_AUTOVACUUM_WORK_MEM: 256MB
+      POSTGRES_WORK_MEM: 16MB
+      POSTGRES_EFFECTIVE_CACHE_SIZE: 2GB
+      POSTGRES_MAX_CONNECTIONS: "30"
+    volumes:
+      - ${HYZMAT_OSRM_DATA_DIR:?Set graph directory}/turkmenistan.osm.pbf:/data/turkmenistan.osm.pbf:ro
+      - geocoder_database:/var/lib/postgresql/16/main
+    networks: [private]
+    shm_size: 1gb
+    restart: unless-stopped
+    logging: {driver: none}
+    healthcheck:
+      test: [CMD, curl, --fail, --silent, http://127.0.0.1:8080/status]
+      interval: 30s
+      timeout: 5s
+      retries: 20
+      start_period: 5m
+volumes:
+  geocoder_database:
+    # A new road release gets a NEW address index, never silently reuses stale imports.
+    name: "${COMPOSE_PROJECT_NAME:-hyzmat-production}-geocoder-${HYZMAT_ROUTING_DATASET_VERSION:?Set dataset version}"

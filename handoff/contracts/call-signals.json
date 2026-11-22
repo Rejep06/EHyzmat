@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hyzmat private audio call signaling v1",
+  "description": "WebRTC signaling only. Content is scoped to the two selected mobile devices of the accepted order call.",
+  "x-transport": {
+    "path": "/ws/v1/calls/{call_id}/signals",
+    "authorization": "Authorization: Bearer <mobile access token>. The device must be the caller or the device that accepted the call. Authorization is checked on connect, reads, and writes.",
+    "query": {
+      "after": {
+        "schema": { "type": "integer", "minimum": 0, "maximum": 96, "default": 0 },
+        "description": "Last processed sequence received from the peer in this call. Sequences may have gaps. Do not pass a sender ACK as a resume position."
+      }
+    },
+    "direction": { "client_to_server": "#/$defs/clientSignal", "server_to_client": "#/$defs/serverFrame" },
+    "max_client_frame_bytes": 16384,
+    "max_signals_per_participant": 48,
+    "max_client_frames_per_socket": 96,
+    "signal_retention_seconds": 120,
+    "close_codes": {
+      "4400": "Invalid query or frame encoding/size",
+      "4401": "Invalid or revoked bearer session",
+      "4403": "Call or device access unavailable",
+      "4429": "Socket frame limit exceeded",
+      "1013": "Temporary signaling service failure"
+    }
+  },
+  "oneOf": [
+    { "$ref": "#/$defs/clientSignal" },
+    { "$ref": "#/$defs/serverFrame" }
+  ],
+  "$defs": {
+    "sequence": { "type": "integer", "minimum": 1, "maximum": 96 },
+    "clientId": { "type": "string", "format": "uuid" },
+    "signalType": { "enum": ["offer", "answer", "candidate"] },
+    "sdp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sdp"],
+      "properties": {
+        "sdp": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384,
+          "description": "One audio m-line, DTLS-SRTP, RTCP mux, and masked origin/connection addresses. Use initial offer/answer SDP before ICE gathering completes and send relay candidates separately."
+        }
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidate", "sdpMid", "sdpMLineIndex"],
+      "properties": {
+        "candidate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^candidate:[A-Za-z0-9+/]{1,32} 1 (?:[Uu][Dd][Pp]|[Tt][Cc][Pp]) [0-9]+ [0-9A-Fa-f:.]+ [0-9]+ typ relay(?: |$)",
+          "description": "Only relay ICE addresses in the configured TURN networks are forwarded. Related address/port and other local metadata are removed. TCP candidates retain tcptype."
+        },
+        "sdpMid": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,16}$" },
+        "sdpMLineIndex": { "const": 0 },
+        "usernameFragment": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9+/]{1,256}$" }
+      }
+    },
+    "payloadRules": {
+      "if": { "properties": { "type": { "const": "candidate" } }, "required": ["type"] },
+      "then": { "properties": { "payload": { "$ref": "#/$defs/candidate" } } },
+      "else": { "properties": { "payload": { "$ref": "#/$defs/sdp" } } }
+    },
+    "clientSignal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["client_signal_id", "type", "payload"],
+      "properties": {
+        "client_signal_id": { "$ref": "#/$defs/clientId" },
+        "type": { "$ref": "#/$defs/signalType" },
+        "payload": { "type": "object" }
+      },
+      "allOf": [{ "$ref": "#/$defs/payloadRules" }]
+    },
+    "peerSignal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["client_signal_id", "type", "payload", "sequence"],
+      "properties": {
+        "client_signal_id": { "$ref": "#/$defs/clientId" },
+        "type": { "$ref": "#/$defs/signalType" },
+        "payload": { "type": "object" },
+        "sequence": { "$ref": "#/$defs/sequence" }
+      },
+      "allOf": [{ "$ref": "#/$defs/payloadRules" }]
+    },
+    "ack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["client_signal_id", "type", "sequence"],
+      "properties": {
+        "client_signal_id": { "$ref": "#/$defs/clientId" },
+        "type": { "const": "ack" },
+        "sequence": { "$ref": "#/$defs/sequence" }
+      }
+    },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "code"],
+      "properties": {
+        "type": { "const": "error" },
+        "code": { "enum": ["BAD_REQUEST", "INVALID_TRANSITION", "IDEMPOTENCY_CONFLICT", "RATE_LIMITED"] }
+      }
+    },
+    "serverFrame": {
+      "oneOf": [
+        { "$ref": "#/$defs/peerSignal" },
+        { "$ref": "#/$defs/ack" },
+        { "$ref": "#/$defs/error" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,130 @@
+name: hyzmat
+
+x-backend: &backend
+  build:
+    context: ../backend
+    dockerfile: ../infra/backend.Dockerfile
+  environment:
+    HYZMAT_ENV: development
+    HYZMAT_SECRET_KEY: ${HYZMAT_SECRET_KEY:?Set a development secret in infra/.env}
+    HYZMAT_ALLOWED_HOSTS: ${HYZMAT_ALLOWED_HOSTS:-127.0.0.1,localhost}
+    HYZMAT_DB_HOST: db
+    HYZMAT_DB_PORT: "5432"
+    HYZMAT_DB_NAME: ${HYZMAT_DB_NAME:-hyzmat}
+    HYZMAT_DB_USER: ${HYZMAT_DB_USER:-hyzmat}
+    HYZMAT_DB_PASSWORD: ${HYZMAT_DB_PASSWORD:?Set a development database password in infra/.env}
+    HYZMAT_REDIS_URL: redis://redis:6379/0
+    HYZMAT_SMS_BACKEND: ${HYZMAT_SMS_BACKEND:-disabled}
+    HYZMAT_MANUAL_SMS_ACK_RISK: ${HYZMAT_MANUAL_SMS_ACK_RISK:-false}
+    HYZMAT_MANUAL_SMS_PER_HOUR: ${HYZMAT_MANUAL_SMS_PER_HOUR:-120}
+    HYZMAT_MANUAL_SMS_TEST_PHONES: ${HYZMAT_MANUAL_SMS_TEST_PHONES:-}
+    HYZMAT_SMS_DIRECTORY: /var/lib/hyzmat/sms
+    HYZMAT_KYC_LOCAL_STORAGE: ${HYZMAT_KYC_LOCAL_STORAGE:-false}
+    HYZMAT_KYC_ROOT: /var/lib/hyzmat/kyc
+    HYZMAT_COMMUNICATIONS_LOCAL_STORAGE: ${HYZMAT_COMMUNICATIONS_LOCAL_STORAGE:-false}
+    HYZMAT_JOBS_CV_LOCAL_STORAGE: ${HYZMAT_JOBS_CV_LOCAL_STORAGE:-false}
+    HYZMAT_JOBS_CV_ROOT: /var/lib/hyzmat/cv
+    HYZMAT_PUSH_BACKEND: ${HYZMAT_PUSH_BACKEND:-disabled}
+    HYZMAT_PUSH_SMS_FALLBACK: ${HYZMAT_PUSH_SMS_FALLBACK:-false}
+    HYZMAT_PUSH_DIRECTORY: /var/lib/hyzmat/push
+    HYZMAT_CALL_TURN_URLS: ${HYZMAT_CALL_TURN_URLS:-}
+    HYZMAT_CALL_TURN_RELAY_NETWORKS: ${HYZMAT_CALL_TURN_RELAY_NETWORKS:-}
+    HYZMAT_CALL_TURN_SECRET: ${HYZMAT_CALL_TURN_SECRET:-}
+    HYZMAT_CASE_EVIDENCE_LOCAL_STORAGE: ${HYZMAT_CASE_EVIDENCE_LOCAL_STORAGE:-false}
+    HYZMAT_CASE_EVIDENCE_RETENTION_DAYS: ${HYZMAT_CASE_EVIDENCE_RETENTION_DAYS:-90}
+    HYZMAT_PAYMENT_BACKEND: ${HYZMAT_PAYMENT_BACKEND:-disabled}
+    HYZMAT_PAYMENT_TEST_SECRET: ${HYZMAT_PAYMENT_TEST_SECRET:-}
+    HYZMAT_PAYMENT_TEST_PAYEE: ${HYZMAT_PAYMENT_TEST_PAYEE:-}
+    HYZMAT_INSURANCE_BACKEND: ${HYZMAT_INSURANCE_BACKEND:-disabled}
+    HYZMAT_ROUTING_BACKEND: ${HYZMAT_ROUTING_BACKEND:-disabled}
+    HYZMAT_OSRM_URL: ${HYZMAT_OSRM_URL:-}
+    HYZMAT_ROUTING_DATASET_VERSION: ${HYZMAT_ROUTING_DATASET_VERSION:-}
+    HYZMAT_NOMINATIM_URL: ${HYZMAT_NOMINATIM_URL:-}
+    HYZMAT_MAP_TILE_URL_TEMPLATE: ${HYZMAT_MAP_TILE_URL_TEMPLATE:-}
+    HYZMAT_SMS_HTTP_URL: ${HYZMAT_SMS_HTTP_URL:-}
+    HYZMAT_SMS_HTTP_TOKEN: ${HYZMAT_SMS_HTTP_TOKEN:-}
+    HYZMAT_TAXI_DISPATCH_LEAD_SECONDS: ${HYZMAT_TAXI_DISPATCH_LEAD_SECONDS:-900}
+    HYZMAT_TAXI_RESERVATION_MINUTES: ${HYZMAT_TAXI_RESERVATION_MINUTES:-60}
+
+services:
+  db:
+    # PostgreSQL 17.11 + PostGIS 3.6.4. Upstream publishes this image for amd64.
+    image: postgis/postgis:17-3.6@sha256:1ac10b2551ba84ae05db8e7da477afcd0a3fede99bcb7705da2ee157390cb095
+    platform: linux/amd64
+    environment:
+      POSTGRES_DB: ${HYZMAT_DB_NAME:-hyzmat}
+      POSTGRES_USER: ${HYZMAT_DB_USER:-hyzmat}
+      POSTGRES_PASSWORD: ${HYZMAT_DB_PASSWORD:?Set a development database password in infra/.env}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:7.4.12-alpine3.21@sha256:c5d34a98396a4775e223c74e929162c35c5a2182901ba26b50ade939941ce14b
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+
+  migrate:
+    <<: *backend
+    command: ["python", "manage.py", "migrate", "--noinput"]
+    volumes:
+      - ../contracts:/contracts:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    <<: *backend
+    volumes:
+      - ../contracts:/contracts:ro
+      - private-dev-data:/var/lib/hyzmat
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:${HYZMAT_API_PORT:-8000}:8000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health/ready', timeout=3).close()"
+      interval: 5s
+      timeout: 4s
+      retries: 12
+
+  worker:
+    <<: *backend
+    command: ["python", "manage.py", "run_order_worker"]
+    volumes:
+      - ../contracts:/contracts:ro
+      - private-dev-data:/var/lib/hyzmat
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "manage.py", "check_order_worker"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  postgres-data:
+  private-dev-data:

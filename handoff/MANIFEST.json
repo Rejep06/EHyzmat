@@ -1,0 +1,126 @@
+{
+  "handoff_version": "0.9.0-stage8",
+  "api_version": "0.9.0",
+  "source_archive": "Hyzmat_Backend_Stage_8.zip",
+  "source_archive_sha256": "2383f27a259ccdf91595c8cdc9f57cf2cac773f4bdce1d8ec0253439d9f20a1b",
+  "contract_verified_at": "2026-11-13T21:35:00Z",
+  "contract_verified_command": "cd backend && uv run --no-sync python manage.py export_openapi --check",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "5a6e90b5c93ed7b64fef7b3a46ab1c8d157787be7f36cd314c7bc83e3e43c816"
+    },
+    {
+      "path": "contracts/CHANGELOG.md",
+      "sha256": "0f3f457764dab9416639444cc2141b714a3420a784c3e1bbf408c9effb0e876e"
+    },
+    {
+      "path": "contracts/call-signals.json",
+      "sha256": "baf06b5a1176c960b566ff2f7291d92ddb1970a3bf876932ddc6ab36e411515a"
+    },
+    {
+      "path": "contracts/events.json",
+      "sha256": "f5ad9a3ee80719e7c7f8d26dc08e05badd55fecbc8401cb73aa91967bb228573"
+    },
+    {
+      "path": "contracts/openapi.yaml",
+      "sha256": "1e59dd8845b344e8027e517fde691889a015a8cae48750552d01cf473a1b53ca"
+    },
+    {
+      "path": "contracts/vocabulary.json",
+      "sha256": "a7e4056940b1d36f0f82d757b0e7276bc0787bf50978628a421ca8a0ae6355fb"
+    },
+    {
+      "path": "docs/API_CHANGE_REQUESTS.md",
+      "sha256": "dbaaea48be22d33257185f02efb1e94fefab8fa9e047e8eb151e43df1967d44e"
+    },
+    {
+      "path": "docs/AUTH_AND_SECURITY.md",
+      "sha256": "8b4f82f41d87055d2bd657aa0e42ae88abeb5a06121b81dc6b414de96aaca716"
+    },
+    {
+      "path": "docs/CAPABILITIES_AND_SCOPES.md",
+      "sha256": "130cea841034ab9b481508b23e1e94f3f0b253942b26d90436efa1fc2f0c7df0"
+    },
+    {
+      "path": "docs/COMMANDS_AND_ERRORS.md",
+      "sha256": "54811eca1410ce4a0ea3eb7957ae73e524be0b3b37bd937b84283c7c70b9107b"
+    },
+    {
+      "path": "docs/FEATURE_STATUS.md",
+      "sha256": "5337894d64db907179e772580676d93a44d5223bb1c5ad8b518514ba58a34c3b"
+    },
+    {
+      "path": "docs/FILES_AND_PRIVACY.md",
+      "sha256": "5e68541eac06c8d6e9d182c8e5edde25536ac349f7a1d6469037905e18411051"
+    },
+    {
+      "path": "docs/FRONTEND_HANDOFF.md",
+      "sha256": "1ef73ab3fc8fc637e56ce868bb923343c90dcb959ab0d40c47767ecf6819b732"
+    },
+    {
+      "path": "docs/INTEGRATION_GAPS.md",
+      "sha256": "799b35335f2cd8dff340a0d9041cbccda9db268abcfe6b1de1f5cb163e7c8575"
+    },
+    {
+      "path": "docs/LOCAL_RUN.md",
+      "sha256": "8d3f94108692f8c17510127d637ecf342fa8f05bc574ccba867d74f1ded7677d"
+    },
+    {
+      "path": "docs/REALTIME_AND_CALLS.md",
+      "sha256": "9bdecc53c4adf4cd25ec5a28afb07c332bf7d8bc2579835b1db72eb092d5f814"
+    },
+    {
+      "path": "docs/TEST_DATA.md",
+      "sha256": "06b9aeda74280d5081c0af984a93381f97f74d56f5affbe23d1a5e91a6f72dd3"
+    },
+    {
+      "path": "docs/VALIDATION.md",
+      "sha256": "6631b91439bf1d123843496bcc3b3da464c79bcade5dbebbc17b7cdc902a08db"
+    },
+    {
+      "path": "examples/events/call-signal-ack.json",
+      "sha256": "a9959f58decea5a0d74ce41b85a50346086aa656904c2202fa1a5fce61a0dbd4"
+    },
+    {
+      "path": "examples/events/call-updated.json",
+      "sha256": "7a62b012193f9cf02c55f6edd5aa790f995f2cd1f781e48542f0beb68a44b9a9"
+    },
+    {
+      "path": "examples/events/order-published.json",
+      "sha256": "ed5d1d190eac635f46fefc27b946ab5b543df6f408069943df914d96f6f9325f"
+    },
+    {
+      "path": "examples/http/README.md",
+      "sha256": "2ec8c7b2a16de2b9ed2bd6f28f29363931e850f0fb6b8b4f717ac8e478cc66d4"
+    },
+    {
+      "path": "examples/http/create-home-order.request.json",
+      "sha256": "dc18722cc8ef995ad30bed78a7cdd7171261dc7d75849dfafc47fb3d7ad995f6"
+    },
+    {
+      "path": "examples/http/create-home-order.response.json",
+      "sha256": "8c96bdd5a5da500e37c206bcc56e222a9d17c99d8cde1c107112e47e69537e79"
+    },
+    {
+      "path": "examples/http/error-stale-version.response.json",
+      "sha256": "d5d9915a43f89499386aee4e37497cedb9436cf584f099129af094be8abe0902"
+    },
+    {
+      "path": "examples/http/otp-request.request.json",
+      "sha256": "45d5796df9b168fd4758964ce3b0a7e0fce341aae49f3fb2cc8ac523501b8b92"
+    },
+    {
+      "path": "scripts/pack.py",
+      "sha256": "c3e30d8ba5b860ae496d80d5f1d8dcb1b89390c20f709c32e85fee068f230fa3"
+    },
+    {
+      "path": "scripts/seed.py",
+      "sha256": "dc8450606fe923d420978a0ea96ce7d7fca7487f48ca2915f959593354dec1fe"
+    },
+    {
+      "path": "scripts/smoke.py",
+      "sha256": "86496d01f3da0413460bca0ebbaf191f9b7e546d4fdd59867d32491b57e55626"
+    }
+  ]
+}

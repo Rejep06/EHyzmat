@@ -1,0 +1,32 @@
+.op-page, .op-stack { display: grid; gap: 18px; min-width: 0; }
+.op-heading { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: flex-start; justify-content: space-between; }
+.op-heading h1 { margin-bottom: .32em; }
+.op-heading p, .op-muted { margin: 0; color: var(--muted); }
+.op-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+.op-panel { min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: clamp(13px, 2vw, 24px); }
+.op-panel h2 { margin: 0 0 14px; }
+.op-panel p:last-child { margin-bottom: 0; }
+.op-panel :is(th, td) { padding: 10px 12px; border-block-end: 1px solid var(--border); text-align: start; vertical-align: top; }
+.op-panel th { background: #edf5f2; color: var(--text); font-size: .85rem; }
+.op-panel table { width: 100%; border-collapse: collapse; }
+.op-table { overflow-x: auto; }
+.op-notice { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1px solid; border-radius: 9px; overflow-wrap: anywhere; }
+.op-notice svg { flex: 0 0 auto; margin-top: 2px; }
+.op-notice small { display: block; margin-top: 3px; }
+.op-error { background: #fff3ef; border-color: #f3cfca; color: var(--danger); }
+.op-blocked { background: #fffaec; border-color: #e6d6a6; color: #634a14; }
+.op-success { border-color: #aad1c4; background: #e3f2ed; color: #145545; }
+.op-form { display: grid; gap: 13px; max-width: 740px; }
+.op-form label { display: grid; gap: 4px; font-size: .94rem; font-weight: 600; }
+.op-form :is(input:not([type=checkbox]), select, textarea) { min-width: 0; max-width: 100%; border: 1px solid #bacac5; border-radius: 7px; padding: 8px 10px; min-height: 42px; color: var(--text); background: #fff; }
+.op-form textarea { resize: vertical; }
+.op-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; }
+.op-grid > div { min-width: 0; }
+.op-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px 15px; margin: 0; }
+.op-facts dt { color: var(--muted); font-size: .86rem; }
+.op-facts dd { margin: 3px 0 0; overflow-wrap: anywhere; }
+.op-crumb { width: fit-content; color: var(--accent-strong); font-weight: 650; }
+.op-private-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.op-card-link { display: grid; gap: 4px; padding: 14px; border: 1px solid var(--border); border-radius: 9px; color: var(--text); text-decoration: none; }
+.op-card-link:hover { background: var(--accent-bg); }
+.op-card-link span { color: var(--muted); }

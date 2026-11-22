@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+set -euo pipefail
+worktree=$(cd "$(dirname "$0")/../.." && pwd)
+stage=${HYZMAT_STAGE9_HOME:?}
+scripts="$worktree/checks/stage9"
+run="$HYZMAT_STAGE9_TEST_ROOT"
+export HYZMAT_KYC_LOCAL_STORAGE=true HYZMAT_JOBS_CV_LOCAL_STORAGE=true
+export HYZMAT_KYC_ROOT="$run/private/kyc" HYZMAT_JOBS_CV_ROOT="$run/private/cv"
+python_exec="$worktree/backend/.venv/bin/python"
+old_python_exec="$stage/baseline-deps/.venv/bin/python"
+mkdir -m 700 "$run/private"
+date -u
+(cd "$stage/baseline/backend" && "$old_python_exec" manage.py migrate --noinput && PYTHONPATH=$PWD "$old_python_exec" "$scripts/upgrade-fixture.py" seed)
+cd "$worktree/backend"
+export PYTHONPATH=$PWD
+"$python_exec" "$scripts/upgrade-fixture.py" before
+"$python_exec" manage.py migrate --noinput
+"$python_exec" manage.py migrate --check
+"$python_exec" manage.py makemigrations --check --dry-run
+"$python_exec" "$scripts/upgrade-fixture.py" compare
+"$python_exec" "$scripts/upgrade-fixture.py" stage9-snapshot
+umask 077
+pg_conn=(-h "$HYZMAT_DB_HOST" -p "$HYZMAT_DB_PORT" -U "$HYZMAT_DB_USER")
+"$stage/bin/age-keygen" -o "$run/identity" 2>"$run/keygen.log"
+"$stage/bin/age-keygen" -o "$run/wrong-identity" 2>"$run/wrong-keygen.log"
+pub=$("$stage/bin/age-keygen" -y "$run/identity")
+"$HYZMAT_STAGE9_PG" pg_dump "${pg_conn[@]}" --format=custom --no-owner --no-acl --dbname="$HYZMAT_DB_NAME" | "$stage/bin/age" -r "$pub" -o "$run/db.dump.age"
+tar -C "$run/private" -cf - . | "$stage/bin/age" -r "$pub" -o "$run/private.tar.age"
+if "$stage/bin/age" --decrypt -i "$run/wrong-identity" "$run/db.dump.age" > "$run/wrong-data" 2>"$run/wrong-decrypt.log"; then exit 1; fi
+"$python_exec" - "$run/private.tar.age" "$run/corrupt.age" <<'PY'
+import sys
+from pathlib import Path
+data=bytearray(Path(sys.argv[1]).read_bytes())
+data[-1] ^= 1
+Path(sys.argv[2]).write_bytes(data)
+PY
+if "$stage/bin/age" --decrypt -i "$run/identity" "$run/corrupt.age" > "$run/wrong-data" 2>"$run/tamper-decrypt.log"; then exit 1; fi
+"$stage/bin/age" --decrypt -i "$run/identity" "$run/db.dump.age" > "$run/db.dump"
+"$stage/bin/age" --decrypt -i "$run/identity" "$run/private.tar.age" > "$run/private.tar"
+source_db=$HYZMAT_DB_NAME
+export HYZMAT_DB_NAME="${source_db}_restored"
+"$HYZMAT_STAGE9_PG" createdb "${pg_conn[@]}" "$HYZMAT_DB_NAME"
+"$HYZMAT_STAGE9_PG" pg_restore "${pg_conn[@]}" --exit-on-error --single-transaction --no-owner --no-acl --dbname="$HYZMAT_DB_NAME" /data/db.dump
+mkdir -m 700 "$run/restore-private"
+tar -C "$run/restore-private" -xf "$run/private.tar"
+export HYZMAT_KYC_ROOT="$run/restore-private/kyc" HYZMAT_JOBS_CV_ROOT="$run/restore-private/cv"
+"$python_exec" "$scripts/upgrade-fixture.py" stage9-restore
+printf '%s\n' 'Encrypted backup and restore in independent empty DB and filesystem roots passed; wrong identity and tamper rejected.'
+date -u
