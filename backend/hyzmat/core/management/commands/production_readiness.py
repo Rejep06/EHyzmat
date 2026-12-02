@@ -34,7 +34,7 @@ class Command(BaseCommand):
             from hyzmat.access_control.models import Action, Role, RoleGrant
             now = timezone.now()
             checks["active_sms_operator"] = RoleGrant.objects.filter(
-                user__is_active=True, role__in=[Role.SUPER_ADMIN, Role.SUPPORT],
+                user__status="ACTIVE", role__in=[Role.SUPER_ADMIN, Role.SUPPORT],
                 permissions__code=Action.MANUAL_OTP_HANDOFF,
                 scope__region_id__isnull=True, scope__category_id__isnull=True,
                 starts_at__lte=now, revoked_at__isnull=True,

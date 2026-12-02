@@ -25,7 +25,7 @@ class Command(BaseCommand):
             raise CommandError("Invalid phone.") from exc
         now = timezone.now()
         grants = list(RoleGrant.objects.select_for_update().filter(
-            user__phone=phone, user__is_active=True, role__in=[Role.SUPER_ADMIN, Role.SUPPORT],
+            user__phone=phone, user__status="ACTIVE", role__in=[Role.SUPER_ADMIN, Role.SUPPORT],
             scope__region_id__isnull=True, scope__category_id__isnull=True,
             revoked_at__isnull=True, starts_at__lte=now,
         ))

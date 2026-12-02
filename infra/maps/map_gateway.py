@@ -84,7 +84,7 @@ class TileSource:
                 return found
         body = read_tile(self.path, *xyz) if self.path else None
         if body is None and self.renderer:
-            if not self.render_slots.acquire(blocking=False):
+            if not self.render_slots.acquire(timeout=6):
                 raise OSError("Renderer busy")
             try:
                 z, x, y = xyz
