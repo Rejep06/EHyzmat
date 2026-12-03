@@ -86,7 +86,7 @@ http {
         }
         # Connect your own/licensed XYZ raster server on the private network as `tiles`.
         # Never configure this as a generic proxy to tile.openstreetmap.org.
-        location ~ ^/maps/tiles/([0-9]{1,2})/([0-9]{1,7})/([0-9]{1,7})\.png$ {
+        location ~ "^/maps/tiles/([0-9]{1,2})/([0-9]{1,7})/([0-9]{1,7})\.png$" {
             limit_req zone=tiles burst=60 nodelay;
             proxy_set_header Cookie "";
             proxy_set_header Authorization "";

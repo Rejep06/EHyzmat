@@ -52,12 +52,12 @@ x-app: &app
     HYZMAT_DB_USER: hyzmat_app
     HYZMAT_DB_PASSWORD: ${HYZMAT_DB_APP_PASSWORD:?Set runtime database password}
     HYZMAT_REDIS_URL: redis://:${HYZMAT_REDIS_PASSWORD:?Set Redis password}@redis:6379/0
-    HYZMAT_TRUSTED_PROXY_CIDRS: 172.29.88.2/32
+    HYZMAT_TRUSTED_PROXY_CIDRS: 172.29.88.250/32
     HYZMAT_OSRM_URL: http://osrm:5000
   volumes:
     - ../../contracts:/contracts:ro
   read_only: true
-  tmpfs: [/tmp:size=64m,mode=1777]
+  tmpfs: [/tmp:size=64m]
   cap_drop: [ALL]
   security_opt: [no-new-privileges:true]
   init: true
@@ -133,17 +133,17 @@ services:
     healthcheck:
       test: [CMD, python, manage.py, check_order_worker]
       interval: 15s
-      timeout: 5s
+      timeout: 20s
       retries: 3
       start_period: 30s
   osrm:
     image: ${HYZMAT_OSRM_IMAGE:?Set the same digest used to prepare the road graph}
-    command: [osrm-routed, --algorithm, mld, --max-viaroute-size, "2", /data/turkmenistan.osrm]
+    command: [osrm-routed, --algorithm, mld, --max-viaroute-size, "3", /data/turkmenistan.osrm]
     volumes:
       - ${HYZMAT_OSRM_DATA_DIR:?Set an absolute path to the approved graph release}:/data:ro
     networks: [private]
     read_only: true
-    tmpfs: [/tmp:size=16m,mode=1777]
+    tmpfs: [/tmp:size=16m]
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     restart: unless-stopped
@@ -181,9 +181,9 @@ services:
     ports: ["80:8080", "443:8443"]
     networks:
       ingress:
-        ipv4_address: 172.29.88.2
+        ipv4_address: 172.29.88.250
     read_only: true
-    tmpfs: [/tmp:size=64m,mode=1777]
+    tmpfs: [/tmp:size=64m]
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     restart: unless-stopped

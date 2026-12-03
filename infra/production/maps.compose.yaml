@@ -29,7 +29,7 @@ services:
     networks: [private]
     restart: unless-stopped
     # Chromium/MapLibre native requires a writable temporary directory.
-    tmpfs: [/tmp:size=256m,mode=1777]
+    tmpfs: [/tmp:size=256m]
     security_opt: [no-new-privileges:true]
     logging: {driver: none}
   geocoder:
